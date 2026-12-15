@@ -5,14 +5,12 @@ import { Input } from '@/components/ui/Input'
 import { AuthLayout } from '@/features/auth/AuthLayout'
 import { GoogleAuthButton } from '@/features/auth/components/GoogleAuthButton'
 import { PasswordField } from '@/features/auth/components/PasswordField'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
 import { validateLogin, type FieldErrors } from '@/lib/authValidation'
-import { PREVIEW_REMEMBER_KEY } from '@/lib/previewSession'
+import { PREVIEW_REMEMBER_KEY, writePreviewPending } from '@/lib/previewSession'
 import { routes } from '@/lib/routes'
 
 export function LoginPage() {
   const navigate = useNavigate()
-  const { enterPreview } = usePreviewSession()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(false)
@@ -29,12 +27,14 @@ export function LoginPage() {
       localStorage.removeItem(PREVIEW_REMEMBER_KEY)
     }
     const handle = email.split('@')[0] || 'reader'
-    enterPreview({
+    writePreviewPending({
       email: email.trim(),
       handle,
       displayName: handle,
+      next: 'app',
+      source: 'login',
     })
-    navigate(routes.memberHome)
+    navigate(routes.previewAck)
   }
 
   return (

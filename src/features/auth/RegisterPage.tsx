@@ -6,13 +6,12 @@ import { AuthLayout } from '@/features/auth/AuthLayout'
 import { GoogleAuthButton } from '@/features/auth/components/GoogleAuthButton'
 import { PasswordField } from '@/features/auth/components/PasswordField'
 import { PasswordStrength } from '@/features/auth/components/PasswordStrength'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
 import { validateRegister, type FieldErrors } from '@/lib/authValidation'
+import { writePreviewPending } from '@/lib/previewSession'
 import { routes } from '@/lib/routes'
 
 export function RegisterPage() {
   const navigate = useNavigate()
-  const { enterPreview } = usePreviewSession()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -33,12 +32,14 @@ export function RegisterPage() {
     })
     setErrors(next)
     if (Object.keys(next).length > 0) return
-    enterPreview({
+    writePreviewPending({
       email: email.trim(),
       handle: handle.trim(),
       displayName: displayName.trim(),
+      next: 'onboarding',
+      source: 'signup',
     })
-    navigate(routes.onboarding)
+    navigate(routes.previewAck)
   }
 
   return (

@@ -14,6 +14,7 @@ import {
 import { AdminShell } from '@/features/admin/AdminShell'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { OnboardingPage } from '@/features/auth/OnboardingPage'
+import { PreviewAckPage } from '@/features/auth/PreviewAckPage'
 import { PreviewGate } from '@/features/auth/PreviewGate'
 import { RecoverPage } from '@/features/auth/RecoverPage'
 import { RegisterPage } from '@/features/auth/RegisterPage'
@@ -115,6 +116,7 @@ export function AppRouter() {
       <Route path="login" element={<LoginPage />} />
       <Route path="recover" element={<RecoverPage />} />
       <Route path="verify-email" element={<VerifyEmailPage />} />
+      <Route path="preview-ack" element={<PreviewAckPage />} />
       <Route path="onboarding" element={<OnboardingPage />} />
 
       <Route element={<PreviewGate />}>

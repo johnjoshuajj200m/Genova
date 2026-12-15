@@ -6,6 +6,7 @@ export const routes = {
   recover: '/recover',
   verifyEmail: '/verify-email',
   onboarding: '/onboarding',
+  previewAck: '/preview-ack',
   authSetup: '/auth-setup',
   memberHome: '/app',
   memberDiscover: '/app/discover',
