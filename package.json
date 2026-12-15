@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "description": "GENOVA — African Queer Stories & Community",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

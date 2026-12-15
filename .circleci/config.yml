@@ -1,6 +1,10 @@
 # CircleCI configuration for GENOVA.
-# Status: config reviewed and pushed to GitHub main — not claimed operational until
-# a real CircleCI project is linked and a pipeline succeeds (see docs/KNOWN_ISSUES.md).
+# Status: config on GitHub main — do not claim operational until a remote pipeline
+# is green (see docs/KNOWN_ISSUES.md / docs/CI_GITHUB_STATUS.md).
+#
+# Node runtime: cimg/node:22.23.4 (matches local Node 22.23.4).
+# Required because jsdom → undici@8.14.1 declares engines.node >= 22.19.0
+# (Zstandard decompress API). Node 22.14 caused Vitest fork failures in CI.
 #
 # Free-tier notes (verified 2026-12-15 against circleci.com/pricing):
 # - Free plan: no credit card required; monthly credits included.
@@ -15,7 +19,7 @@ jobs:
   verify:
     executor:
       name: node/default
-      tag: '22.14'
+      tag: '22.23.4'
       resource_class: medium
     steps:
       - checkout

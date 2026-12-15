@@ -80,12 +80,35 @@ gate, and avoids placeholder E2E that would invent coverage.
 ## ADR-007 — CircleCI free-tier executor sizing
 
 **Date:** 2026-12-15  
-**Status:** Accepted
+**Status:** Accepted (Node image superseded by ADR-008)
 
-**Decision:** Use `circleci/node@7.1.0` with `cimg/node:22.14` and explicitly
-set `resource_class: medium` (10 credits/min) instead of the orb default
-`large` (20 credits/min). Stay on CircleCI Free until paid usage is approved.
+**Decision:** Use `circleci/node@7.1.0` and explicitly set `resource_class: medium`
+(10 credits/min) instead of the orb default `large` (20 credits/min). Stay on
+CircleCI Free until paid usage is approved.
 
 **Why:** Free plan includes monthly credits with no card required (verified
 2026-12-15 on circleci.com/pricing). Medium is sufficient for current verify
 jobs and conserves credits.
+
+## ADR-008 — Node.js 22.23.4 for local and CircleCI
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Context:** First remote CircleCI run failed starting Vitest forks:
+
+`TypeError: Cannot read properties of undefined (reading 'bind')` in
+`undici/lib/interceptor/decompress.js` (zstd path).
+
+Verified chain: Vitest jsdom env → `jsdom@31.3.0` → `undici@8.14.1` with
+`engines.node >= 22.19.0`. CI used Node **22.14.0**; local used **22.23.4**.
+
+**Decision:**
+
+1. Run CircleCI on `cimg/node:22.23.4` (available on Docker Hub).
+2. Pin local expectation via `.nvmrc` `22.23.4`.
+3. Declare `engines.node: ">=22.19.0"` in `package.json`.
+4. Do not downgrade jsdom/undici or weaken tests to paper over the runtime gap.
+
+**Why:** Satisfies Undici’s documented engine requirement, keeps local and CI
+aligned, and fixes the observed remote failure without unrelated upgrades.

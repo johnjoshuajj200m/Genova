@@ -1,5 +1,34 @@
 # Daily Progress — GENOVA
 
+## 2026-12-15 — CircleCI undici/Node failure repair (KI-006)
+
+### Investigation
+
+- CI used Node **22.14**; local Node **22.23.4**.
+- Failure: `undici/.../decompress.js` `createZstdDecompress.bind` → undefined on Node &lt; 22.19.
+- Dependency chain: `jsdom@31.3.0` → `undici@8.14.1` (`engines.node >= 22.19.0`).
+
+### Fix
+
+- CircleCI tag → `22.23.4` (matches local; Docker Hub tag exists).
+- Added `engines.node >= 22.19.0` and `.nvmrc` `22.23.4`.
+- No unrelated dependency upgrades; tests unchanged.
+
+### Verification (local, actual)
+
+```text
+node -v                 → v22.23.4
+npm ci                  → exit 0
+npm run format:check    → pass
+npm run lint            → pass
+npm run typecheck       → pass
+npm run test            → 3 files / 4 tests passed
+npm run build           → pass
+npm run verify          → exit 0
+```
+
+Remote success **not claimed** until CircleCI is green.
+
 ## 2026-12-15 — Milestone 0 remediation (GitHub + CI)
 
 ### Completed
