@@ -1,4 +1,4 @@
-# Daily Progress — GENOVA
+﻿# Daily Progress — GENOVA
 
 ## 2026-12-15 — Milestone 2 UI: auth + illustrative member experience (1A)
 
@@ -22,7 +22,7 @@ npm run build         → pass
 npm run verify        → exit 0
 ```
 
-Remote CircleCI pending after push.
+Remote: CircleCI pipeline **#9** on `134bf7c` — **success**. **STOP**.
 
 ## 2026-12-15 — CircleCI pipeline #5 recovery (Phase 1)
 
