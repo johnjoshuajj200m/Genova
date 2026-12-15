@@ -8,6 +8,19 @@ import { ExplorePage } from '@/features/landing/ExplorePage'
 import { LandingPage } from '@/features/landing/LandingPage'
 import { StaticInfoPage } from '@/features/legal/StaticInfoPage'
 import { ReaderHomePage } from '@/features/reader/ReaderHomePage'
+import {
+  WireframeAccountRecoveryPage,
+  WireframeEmailVerificationPage,
+  WireframeLoginPage,
+  WireframeOnboardingPage,
+  WireframePasswordRecoveryPage,
+  WireframeRegisterPage,
+} from '@/features/wireframes/AuthWireframePages'
+import {
+  WireframeDashboardDesktopPage,
+  WireframeDashboardMobilePage,
+} from '@/features/wireframes/DashboardWireframePages'
+import { WireframesIndexPage } from '@/features/wireframes/WireframesIndexPage'
 import { routes } from '@/lib/routes'
 
 export function AppRouter() {
@@ -16,6 +29,7 @@ export function AppRouter() {
       <Route element={<PublicShell />}>
         <Route index element={<LandingPage />} />
         <Route path="explore" element={<ExplorePage />} />
+        <Route path="wireframes" element={<WireframesIndexPage />} />
         <Route
           path="about"
           element={
@@ -56,6 +70,15 @@ export function AppRouter() {
           }
         />
       </Route>
+
+      <Route path="wireframes/register" element={<WireframeRegisterPage />} />
+      <Route path="wireframes/login" element={<WireframeLoginPage />} />
+      <Route path="wireframes/password-recovery" element={<WireframePasswordRecoveryPage />} />
+      <Route path="wireframes/email-verification" element={<WireframeEmailVerificationPage />} />
+      <Route path="wireframes/account-recovery" element={<WireframeAccountRecoveryPage />} />
+      <Route path="wireframes/onboarding" element={<WireframeOnboardingPage />} />
+      <Route path="wireframes/dashboard" element={<WireframeDashboardDesktopPage />} />
+      <Route path="wireframes/dashboard-mobile" element={<WireframeDashboardMobilePage />} />
 
       <Route path="app" element={<ReaderShell />}>
         <Route index element={<ReaderHomePage />} />

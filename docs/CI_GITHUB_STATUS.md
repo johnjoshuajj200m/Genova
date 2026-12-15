@@ -64,4 +64,17 @@ Checking formatting...
 Exited with code exit status 1
 ```
 
-**Repair:** Reformat `docs/screenshots/README.md` (and ship pending Milestone 1 design-revision assets with verify-green local tree). Re-verify remotely before claiming success.
+**Repair:** Reformat `docs/screenshots/README.md` and ship Milestone 1 design revision in commit `3b65640`.
+
+### Remote proof (pipeline #6)
+
+| Item         | Result                                                                                                                        |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Pipeline     | [#6](https://app.circleci.com/pipelines/github/johnjoshuajj200m/Genova/6)                                                     |
+| Commit       | `3b65640` — `fix: recover CircleCI #5 by formatting screenshots README`                                                       |
+| Workflow     | `continuous-integration` — **success**                                                                                        |
+| Job          | `verify` — **success**                                                                                                        |
+| GitHub check | `ci/circleci: verify` — **success**                                                                                           |
+| Job URL      | [verify job](https://app.circleci.com/workflow/39e3f524-1c2a-49bc-ae1b-6de0f93e58ee/job/9aca0b9a-701b-4d77-9f32-94ce46d38d8c) |
+
+**Operational status:** Remote CircleCI is green again after KI-007. Phase 2 architecture may proceed.

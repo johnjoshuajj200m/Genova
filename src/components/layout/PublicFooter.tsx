@@ -37,6 +37,11 @@ export function PublicFooter() {
                   Creator Studio
                 </Link>
               </li>
+              <li>
+                <Link className="hover:underline" to={routes.wireframes}>
+                  Architecture wireframes
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -62,7 +67,7 @@ export function PublicFooter() {
         </div>
       </Container>
       <Container className="border-ivory/15 text-ivory/70 border-t py-4 text-xs">
-        © 2026 {brand.wordmark}. Milestone 1 visual foundation.
+        © 2026 {brand.wordmark}. Literary publishing platform — auth not live yet.
       </Container>
     </footer>
   )

@@ -8,7 +8,6 @@
 | KI-003 | Info     | Cloudflare not activated | Example config only; no Workers/D1/R2 resources created.                                                    |
 | KI-004 | Info     | ESLint not installed     | Vite 8 scaffold uses Oxlint; Prettier covers formatting. Recommendation: keep Oxlint for now (see ADR-006). |
 | KI-005 | Info     | `gh` CLI missing locally | Optional; GitHub work used `git` + REST API.                                                                |
-| KI-007 | High     | CircleCI pipeline #5 red | Format check failed on `docs/screenshots/README.md` at `d4966b3`. Repair in progress — await remote green.  |
 
 ## Resolved
 
@@ -17,6 +16,7 @@
 | KI-000 | Medium   | `origin/main [gone]`                          | Empty GitHub repo had no branches. Fixed 2026-12-15 by pushing `main`. Tracking is healthy.                           |
 | KI-001 | High     | Remote CircleCI not green                     | Project linked; pipeline **#2** on commit `3120d22` succeeded (`ci/circleci: verify`).                                |
 | KI-006 | High     | Vitest forks failed on CircleCI (undici/zstd) | CI Node `22.14` incompatible with `undici@8.14.1` (`>=22.19.0`). Fixed with `cimg/node:22.23.4`. Remote verify green. |
+| KI-007 | High     | CircleCI pipeline #5 red                      | Format check failed on `docs/screenshots/README.md`. Fixed in `3b65640`; pipeline **#6** `verify` **success**.        |
 
 ## KI-006 — Failure record (kept for audit)
 

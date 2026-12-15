@@ -3,38 +3,83 @@
 ## Principle
 
 Privacy and safety are fundamental. Genova serves a potentially vulnerable
-community. Never assume frontend restrictions provide security.
+community. **Never assume frontend restrictions provide security.**
 
-## Requirements to plan for
+## Requirements (architecture baseline)
 
-- Pseudonymous accounts
-- Private profile settings
-- Protected user information
-- Server-side authorization
-- Secure file access
-- Blocking and reporting
-- Moderation capabilities
-- Rate limiting
+- Pseudonymous public identities
+- Private profile settings and protected personal information
+- Server-side authorization on every privileged API
+- Secure sessions (HttpOnly / Secure / SameSite cookies — planned)
+- Rate limiting on auth, messaging, posting, reporting
 - Account deletion
-- Appropriate data retention
+- Blocking and reporting
+- Moderation tooling
+- Secure file access (no open private R2 buckets)
 
-## Milestone 0 baseline
+## Current baseline (Milestone 1 / Phase 2 docs)
 
 - Secrets are not embedded in frontend source.
 - `.env` files are gitignored; `.env.example` contains non-secret placeholders only.
-- No authentication claims are made yet because auth is not implemented.
-- Cloudflare credentials are not configured.
-- CircleCI project is not linked yet; when linking, grant least privilege and do
-  not store production secrets in CircleCI until a later approved milestone.
-- Do not claim a security feature complete until it has been tested.
+- No live authentication; wireframes must not pretend to authenticate.
+- Cloudflare resources are not activated for production data.
+- CircleCI is linked; do not store production secrets in CI until an approved milestone.
+
+## Authentication & sessions (planned)
+
+1. Passwords hashed with a modern KDF (e.g. Argon2id) on the server only.
+2. Session identifiers stored server-side; rotatable on privilege change.
+3. Email verification before elevated social/publishing powers.
+4. Password reset and recovery tokens hashed at rest, single-use, short TTL.
+5. Neutral responses on login/reset to reduce account enumeration where practical.
+
+## Authorization
+
+- Enforce on Workers for every mutation and private read.
+- Public catalogue DTOs are allow-listed field sets.
+- Creator actions require ownership (or delegated role).
+- Message delivery requires an accepted request or existing thread.
+- Blocks suppress visibility and messaging in both directions as designed.
+
+## Data exposure rules
+
+| Data                        | Public API  | Owner API    | Moderator  |
+| --------------------------- | ----------- | ------------ | ---------- |
+| Handle / public bio         | Yes*        | Yes          | Yes        |
+| Email                       | Never       | Yes          | Limited    |
+| Password hashes             | Never       | Never        | Never      |
+| Reading progress            | Per setting | Yes          | No         |
+| Message contents            | Never       | Participants | Audit only |
+| Reports (reporter identity) | Never       | Never        | Yes        |
+
+\*Subject to profile visibility.
+
+## Messaging privacy
+
+Private messaging uses **message requests**. A user must not enter another
+user’s private inbox without permission.
+
+## Media
+
+- Upload grants are authenticated and short-lived.
+- Download paths check entitlement/visibility before signed URL or proxy.
+- Avatars/covers intended as public still go through controlled URLs.
+
+## Abuse & safety
+
+- Rate limits on auth, post, comment, reaction, message request, report.
+- Block lists enforced server-side.
+- Reports create moderation queue items; retain audit trail.
+- Threat-relevant decisions recorded in `docs/DECISIONS.md`.
 
 ## Rules for contributors and AI agents
 
 1. Never commit API keys, tokens, private keys or production credentials.
 2. Never put privileged credentials in `VITE_*` variables.
-3. Prefer least privilege for future Worker bindings and tokens.
-4. Document threat-relevant decisions in `docs/DECISIONS.md`.
-5. Treat unresolved security defects as blockers in `docs/KNOWN_ISSUES.md`.
+3. Prefer least privilege for Worker bindings and tokens.
+4. Do not implement fake authentication that stores “logged in” only in the client.
+5. Do not claim a security feature complete until tested.
+6. Treat unresolved security defects as blockers in `docs/KNOWN_ISSUES.md`.
 
 ## Incident posture (future)
 

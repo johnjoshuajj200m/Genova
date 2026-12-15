@@ -14,7 +14,27 @@
 
 - Reformatted screenshot README; local `npm ci` + `npm run verify` green.
 - Documented as KI-007 in `docs/KNOWN_ISSUES.md` / `docs/CI_GITHUB_STATUS.md`.
-- Pushing repair + Milestone 1 design revision; remote green required before Phase 2.
+- Pushed `3b65640` (design revision + format fix).
+
+### Remote verification (actual)
+
+- Pipeline **#6** on `3b65640`: workflow `continuous-integration` **success**
+- Job `verify`: **success**
+- GitHub status `ci/circleci: verify`: **success**
+- KI-007 closed
+
+Phase 2 (authenticated product architecture) authorized after this green result.
+
+## 2026-12-15 — Phase 2 authenticated product architecture
+
+### Completed (in progress toward remote checkpoint)
+
+- Added `docs/PRODUCT_ARCHITECTURE.md`, `USER_FLOWS.md`, `ROUTE_MAP.md`.
+- Updated `DATABASE_SCHEMA.md`, `SECURITY_POLICY.md`, `ARCHITECTURE.md`, ADR-012.
+- Shipped design-system wireframes at `/wireframes/*` (auth + desktop/mobile dashboards).
+- No live authentication; forms disabled / non-submitting.
+- Local `npm run verify` green (8 tests).
+- Next: commit → push → remote CircleCI green → STOP for approval.
 
 ## 2026-12-15 — Milestone 1 design revision (visual acceptance)
 

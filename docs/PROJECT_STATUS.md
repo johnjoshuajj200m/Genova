@@ -1,14 +1,25 @@
 # Project Status — GENOVA
 
-**Current milestone:** Milestone 1 — Visual redesign (design revision)  
-**Status:** Design revision complete locally (verify green); **STOP — await visual approval**  
+**Current milestone:** Phase 2 — Authenticated product architecture & wireframes  
+**Status:** Architecture + wireframes in progress; Phase 1 CI recovered (pipeline #6 green)  
 **Last updated:** 2026-12-15
 
 ## Active assignment
 
-Milestone 1 design revision shipped (transparent logo, original covers, rewritten
-copy, strengthened landing/explore/reader/studio visuals). Do **not** begin
-Milestone 2 until explicitly approved.
+Document the authenticated Genova product and ship design-system wireframes.
+Do **not** implement live authentication or activate paid Cloudflare services
+until explicitly approved after this phase’s remote CI checkpoint.
+
+## Checkpoints
+
+| Phase   | Item                                         | Status                   |
+| ------- | -------------------------------------------- | ------------------------ |
+| M1      | Visual redesign on `main` (`3b65640`)        | Done + CI green (#6)     |
+| Phase 1 | CircleCI #5 Prettier failure (KI-007)        | Fixed / closed           |
+| Phase 2 | Product / flows / routes / schema / security | In progress              |
+| Phase 2 | Auth + dashboard wireframes (`/wireframes`)  | In progress              |
+| Phase 2 | Commit → push → remote CI green              | Pending                  |
+| Next    | Live auth / Workers / D1 / R2                | Blocked — needs approval |
 
 ## Quality gate checklist
 
@@ -16,21 +27,13 @@ Milestone 2 until explicitly approved.
 | ------------------------------- | ------------------------------------------------ |
 | Transparent PNG logo + mark     | Done (`genova-logo.png`, compact, mark; ADR-011) |
 | Original sample book covers (6) | Done — distinct themes, labelled sample          |
-| Landing editorial redesign      | Done                                             |
-| Explore bookstore grid          | Done                                             |
-| Reader + Creator visual upgrade | Done                                             |
-| Brand colours / fonts preserved | Done                                             |
-| Sample content labelled         | Done                                             |
-| Component tests                 | Done — 5 files / 7 tests                         |
-| Local `npm run verify`          | Passed (2026-12-15 redesign)                     |
-| Screenshots (`m1r-*`)           | Done — `docs/screenshots/`                       |
-| Auth / payments / messaging     | Not started (out of scope)                       |
-| Milestone 2                     | Not started                                      |
-
-## Blockers
-
-None for design-revision local completion. Awaiting stakeholder visual approval.
+| CircleCI remote green           | Pipeline **#6** success on `3b65640`             |
+| Auth architecture docs          | In progress (`PRODUCT_ARCHITECTURE.md` et al.)   |
+| Wireframes (no fake auth)       | In progress                                      |
+| Live authentication             | Not started                                      |
+| Payments                        | Not started                                      |
 
 ## Next
 
-Await explicit visual approval. Do not start Milestone 2.
+Finish Phase 2 docs/wireframes, verify locally, push, confirm remote CI, then
+**STOP** for approval before implementing authentication.

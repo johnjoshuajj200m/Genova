@@ -147,3 +147,22 @@ transparent PNGs with alpha channel for production use:
 
 Do not recreate the logo as plain text. Do not leave an ivory rectangle behind
 the artwork. Favicons derive from the transparent mark.
+
+## ADR-012 — Authenticated product architecture before backend activation
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Decision:** Document the authenticated Genova product (literary social +
+publishing) and ship design-system **wireframes** under `/wireframes/*` before
+implementing authentication or activating Cloudflare Workers/D1/R2.
+
+**Why:**
+
+- Separates product architecture from premature backend spend.
+- Prevents fake client-only “auth”.
+- Locks navigation, privacy (message requests), and module boundaries early.
+- CircleCI must stay green between phases (KI-007 closed via pipeline #6).
+
+**Follow-ups require explicit approval:** live auth, Worker API, D1 migrations,
+R2 buckets, payments.

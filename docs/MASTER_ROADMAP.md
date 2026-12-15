@@ -37,9 +37,13 @@ Exit criteria:
 
 ## Milestone 2 — Auth & identity foundations (planned)
 
-Secure authentication architecture, pseudonymous-capable accounts and
-server-side authorization boundaries (Cloudflare activation may be required;
-must be explicitly approved).
+**Phase 2 (architecture only, 2026-12-15):** Product architecture, schema
+proposal, security policy, route map, user flows and design-system wireframes
+under `/wireframes/*`. No live auth; no Workers/D1/R2 activation.
+
+**Later (requires approval):** Secure authentication implementation,
+pseudonymous-capable accounts and server-side authorization boundaries
+(Cloudflare activation may be required).
 
 ## Milestone 3 — Content publishing foundations (planned)
 

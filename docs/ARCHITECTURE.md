@@ -5,14 +5,14 @@
 **Modular monolith.** Keep feature modules logically separated while shipping as
 one application until scale or team boundaries justify extraction.
 
-## Current runtime (Milestone 1)
+## Current runtime
 
 ```text
 Browser
   └── Vite + React + TypeScript SPA + React Router
         ├── app/              PublicShell, ReaderShell, CreatorShell, router
         ├── components/
-        │     brand/          Logo (approved artwork)
+        │     brand/          Logo (transparent PNG artwork)
         │     layout/         Headers, footers, app nav
         │     ui/             Design system primitives
         ├── features/
@@ -20,12 +20,16 @@ Browser
         │     reader/         Reader home shell
         │     creator/        Studio dashboard + create book placeholder
         │     legal/          About / privacy / safety copy pages
+        │     wireframes/     Auth + dashboard architecture layouts (no live auth)
         ├── lib/              Brand, routes, illustrative sample data
         └── test/             Test helpers
 ```
 
 Static assets live in `public/`: transparent brand PNGs under `public/brand/`,
 sample covers/authors/hero art under `public/images/`. Build output is `dist/`.
+
+Authenticated product architecture (modules, schema, security, roadmap) is
+documented in `docs/PRODUCT_ARCHITECTURE.md`. Wireframes: `/wireframes`.
 
 ## Planned backend (not activated)
 
@@ -68,7 +72,6 @@ server. Frontend validation is UX only.
 ## CI/CD
 
 - Config: `.circleci/config.yml` on GitHub `main`
-- GitHub remote: `https://github.com/johnjoshuajj200m/Genova.git` (connected;
-  empty-repo `[gone]` issue resolved 2026-12-15)
-- CircleCI project linkage: **not done yet** (API 404) — see `CI_GITHUB_STATUS.md`
-- Operational status requires a successful remote pipeline run after project setup
+- GitHub remote: `https://github.com/johnjoshuajj200m/Genova.git`
+- CircleCI: operational; latest recovery proof is pipeline **#6** (`3b65640`)
+- Policy: IMPLEMENT → local verify → commit → push → remote green → next task
