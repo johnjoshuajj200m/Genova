@@ -51,14 +51,15 @@ security controls.
 
 ## Stack (current)
 
-- Frontend: React, TypeScript, Vite, Tailwind CSS
+- Frontend: React, TypeScript, Vite, Tailwind CSS, React Router
 - Tests: Vitest, React Testing Library (Playwright planned later — ADR-006)
 - Lint/format: Oxlint, Prettier (ESLint not used — ADR-006)
-- Planned backend: Cloudflare Workers, D1, R2 (not activated in Milestone 0)
-- CI: CircleCI on GitHub `main`; remote `verify` succeeded (pipeline #2, Node 22.23.4)
+- Planned backend: Cloudflare Workers, D1, R2 (not activated)
+- CI: CircleCI on GitHub `main`; remote `verify` succeeded (Node 22.23.4)
 - VCS: Git + GitHub (`johnjoshuajj200m/Genova`)
-- Remote/CI notes: `docs/CI_GITHUB_STATUS.md`, `docs/KNOWN_ISSUES.md`
+- Brand logo: `public/brand/genova-logo.jpg` (approved artwork — ADR-010)
 - Node: `>=22.19.0` (`.nvmrc` / CI: `22.23.4`) because `jsdom` → `undici@8.14.1`
+- Current milestone: see `docs/PROJECT_STATUS.md` (do not skip ahead)
 
 ## Documentation map
 

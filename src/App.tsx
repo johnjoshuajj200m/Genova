@@ -1,11 +1,11 @@
-import { AppShell } from '@/app/AppShell'
-import { HomePage } from '@/features/home/HomePage'
+import { BrowserRouter } from 'react-router-dom'
+import { AppRouter } from '@/app/router'
 
 function App() {
   return (
-    <AppShell>
-      <HomePage />
-    </AppShell>
+    <BrowserRouter>
+      <AppRouter />
+    </BrowserRouter>
   )
 }
 

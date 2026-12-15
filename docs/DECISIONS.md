@@ -112,3 +112,23 @@ Verified chain: Vitest jsdom env → `jsdom@31.3.0` → `undici@8.14.1` with
 
 **Why:** Satisfies Undici’s documented engine requirement, keeps local and CI
 aligned, and fixes the observed remote failure without unrelated upgrades.
+
+## ADR-009 — React Router for Milestone 1 shells
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Decision:** Add `react-router-dom` (MIT, free) for public / reader / creator
+route shells. No backend routing or auth guards.
+
+**Why:** Milestone 1 requires multiple interfaces and navigation without inventing
+a bespoke router. Free open-source dependency; no paid activation.
+
+## ADR-010 — Approved logo artwork asset
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Decision:** Ship the supplied Genova logo JPG at `public/brand/genova-logo.jpg`.
+Use the full lockup on the landing hero; crop the same file to the G mark in
+navigation via CSS `object-cover` (no redesign / substitute logo).

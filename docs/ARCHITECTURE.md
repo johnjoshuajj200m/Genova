@@ -5,19 +5,27 @@
 **Modular monolith.** Keep feature modules logically separated while shipping as
 one application until scale or team boundaries justify extraction.
 
-## Current runtime (Milestone 0)
+## Current runtime (Milestone 1)
 
 ```text
 Browser
-  └── Vite + React + TypeScript SPA
-        ├── app/            Application shell
-        ├── components/     Shared presentational components
-        ├── features/       Feature modules (home foundation only)
-        ├── lib/            Shared pure logic / brand tokens
-        └── test/           Test setup
+  └── Vite + React + TypeScript SPA + React Router
+        ├── app/              PublicShell, ReaderShell, CreatorShell, router
+        ├── components/
+        │     brand/          Logo (approved artwork)
+        │     layout/         Headers, footers, app nav
+        │     ui/             Design system primitives
+        ├── features/
+        │     landing/        Landing + explore
+        │     reader/         Reader home shell
+        │     creator/        Studio dashboard + create book placeholder
+        │     legal/          About / privacy / safety copy pages
+        ├── lib/              Brand, routes, illustrative sample data
+        └── test/             Test helpers
 ```
 
-Static assets live in `public/`. Build output is `dist/`.
+Static assets live in `public/` (including `public/brand/genova-logo.jpg`).
+Build output is `dist/`.
 
 ## Planned backend (not activated)
 

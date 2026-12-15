@@ -4,6 +4,7 @@
  */
 export const brand = {
   name: 'GENOVA',
+  wordmark: 'Genova',
   tagline: 'African Queer Stories & Community',
   colors: {
     forest: '#253D35',
@@ -12,6 +13,8 @@ export const brand = {
     charcoal: '#292725',
     sand: '#E6DDD0',
   },
+  logoSrc: '/brand/genova-logo.jpg',
+  logoAlt: 'Genova — African Queer Stories & Community logo',
 } as const
 
 export type BrandColor = keyof typeof brand.colors

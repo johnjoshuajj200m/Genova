@@ -3,7 +3,7 @@
 Milestones are sequential. Do not start the next milestone without explicit
 approval after the current quality gate passes.
 
-## Milestone 0 — Project foundation (current)
+## Milestone 0 — Project foundation (complete)
 
 Establish a clean repository, frontend toolchain, documentation system, CI
 configuration and Cloudflare preparation without paid activation.
@@ -20,10 +20,17 @@ Exit criteria:
 Remediation note (2026-12-15): GitHub push completed; CircleCI project linkage
 still required from the repository owner (KI-001).
 
-## Milestone 1 — Application shell & routing (planned)
+## Milestone 1 — Visual foundation & application shell (complete)
 
-Stable app shell, routing, shared UI primitives and accessibility baseline.
-Details to be assigned after Milestone 0 approval.
+Public landing page, reader shell, creator studio shell, shared design system,
+approved logo integration, React Router navigation and illustrative sample data.
+
+Exit criteria:
+
+- Landing, reader and studio interfaces implemented (no fake auth/payments)
+- Design system components + tests
+- Local verify green; screenshots recorded
+- Stop for approval before Milestone 2
 
 ## Milestone 2 — Auth & identity foundations (planned)
 

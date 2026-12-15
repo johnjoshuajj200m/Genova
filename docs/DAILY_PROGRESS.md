@@ -1,5 +1,35 @@
 # Daily Progress — GENOVA
 
+## 2026-12-15 — Milestone 1 visual foundation & shells
+
+### Completed
+
+- Integrated approved Genova logo (`public/brand/genova-logo.jpg`).
+- Added `react-router-dom` for public / reader / creator shells (ADR-009).
+- Built design system: Button, Card, Badge, Input, TextArea, Container,
+  SectionHeading, EmptyState, LoadingState, SampleNotice, Logo, AppNav.
+- Landing page with hero, CTAs, featured sample book, community, authors, footer links.
+- Reader shell: feed, discovery, authors, profile empty state; Groups/Messages Coming Soon.
+- Creator studio: dashboard, illustrative analytics, books/drafts, create-book placeholder;
+  Publishing tools Coming Soon.
+- Legal info pages: About, Privacy, Safety.
+- Screenshots in `docs/screenshots/`.
+
+### Verification (actual)
+
+```text
+npm run format:check  → pass
+npm run lint          → pass
+npm run typecheck     → pass
+npm run test          → 5 files / 7 tests passed
+npm run build         → pass
+npm run verify        → exit 0
+```
+
+### Remains
+
+- Milestone 2 awaits explicit approval.
+
 ## 2026-12-15 — CircleCI undici/Node failure repair (KI-006)
 
 ### Investigation
