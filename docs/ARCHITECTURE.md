@@ -34,19 +34,20 @@ sample covers/authors/hero art under `public/images/`. Build output is `dist/`.
 Authenticated product architecture (modules, schema, security, roadmap) is
 documented in `docs/PRODUCT_ARCHITECTURE.md`. Wireframes: `/wireframes`.
 
-## Planned backend (not activated)
+## Backend (Milestone 3 Phase 1–2 scaffolding)
 
 ```text
-Clients
-  └── Cloudflare Worker API
-        ├── D1 (relational data)
-        ├── R2 (object storage)
-        └── Auth / authorization (server-side)
+Clients (SPA — preview sessions until Phase 6)
+  └── workers/api  (Cloudflare Worker: health-only for now)
+        └── D1 binding DB
+              ├── genova-dev        (Wrangler env: dev)
+              └── genova-prod       (Wrangler env: production)
 ```
 
-Preparation files live under `infra/cloudflare/`. Worker source will be added in
-a later approved milestone. Do not create paid Cloudflare resources without
-approval.
+Active config: root `wrangler.jsonc`. Migrations: `workers/api/migrations/`.
+R2 and live authentication are deferred (see `docs/INFRASTRUCTURE_PLAN.md`,
+ADR-015). Stay on Workers Free; do not create paid resources without approval.
+Remote D1 create requires authenticated `wrangler login`.
 
 ## Boundaries
 

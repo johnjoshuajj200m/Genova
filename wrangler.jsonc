@@ -1,0 +1,51 @@
+/**
+ * Genova API Worker — Milestone 3 Phase 1 scaffolding.
+ * Remote D1 IDs below are local placeholders until `wrangler login` +
+ * `wrangler d1 create` (see docs/INFRASTRUCTURE_PLAN.md).
+ * Secrets: use .dev.vars / `wrangler secret put` — never commit them.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "genova-api",
+  "main": "workers/api/src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+    },
+  },
+  "env": {
+    "dev": {
+      "name": "genova-api-dev",
+      "vars": {
+        "APP_ENV": "development",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "genova-dev",
+          // Local-only placeholder UUID — replace after remote `wrangler d1 create genova-dev`
+          "database_id": "00000000-0000-4000-8000-000000000001",
+          "migrations_dir": "workers/api/migrations",
+        },
+      ],
+    },
+    "production": {
+      "name": "genova-api-production",
+      "vars": {
+        "APP_ENV": "production",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "genova-prod",
+          // Local-only placeholder UUID — replace after remote `wrangler d1 create genova-prod`
+          "database_id": "00000000-0000-4000-8000-000000000002",
+          "migrations_dir": "workers/api/migrations",
+        },
+      ],
+    },
+  },
+}

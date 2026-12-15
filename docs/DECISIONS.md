@@ -201,3 +201,29 @@ honouring security policy (no client-trusted “logged in” claims).
 literary social platform rather than one undifferentiated dashboard feed.
 
 **Exit:** Unchanged — live auth / Workers still require approval.
+
+## ADR-015 — Milestone 3 Workers + D1 scaffolding on free tier
+
+**Date:** 2026-12-15  
+**Status:** Accepted  
+**Supersedes (partial):** ADR-004 deferred activation — scaffolding is now approved;
+remote resource creation still requires authenticated Cloudflare access.
+
+**Decision:**
+
+1. Add a health-only Cloudflare Worker (`genova-api`) with Wrangler environments
+   `dev` and `production`, each bound to a separate D1 database name
+   (`genova-dev`, `genova-prod`).
+2. Stay on **Workers Free** for Phase 1–2. Do not subscribe to Workers Paid and
+   do not create R2 buckets in this boundary.
+3. Ship versioned D1 SQL migrations in-repo; apply locally in CI/dev. Remote
+   `d1 create` / remote migrate only after `wrangler login` and an inventory
+   check for duplicate resources.
+4. Live authentication remains deferred until the infrastructure/database
+   milestone is reviewed and approved (Phases 3+).
+
+**Why:** Milestone 3 authorizes real backend foundations without inventing
+credentials, creating paid plans, or deleting unknown existing resources.
+
+**Exit:** Stop before live auth; stop before remote D1 create if account access
+is missing.

@@ -16,10 +16,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -b --pretty false",
+    "typecheck:worker": "tsc -p workers/api/tsconfig.json --pretty false",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
+    "worker:dry-run": "wrangler deploy --dry-run --outdir=.wrangler/dry-run -e dev",
+    "db:migrations:list": "wrangler d1 migrations list genova-dev --local -e dev",
+    "db:migrate:local": "wrangler d1 migrations apply genova-dev --local -e dev",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run typecheck:worker && npm run test && npm run build && npm run worker:dry-run"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -27,6 +31,7 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -43,6 +48,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   }
 }
