@@ -27,7 +27,12 @@ npm run build           → pass
 npm run verify          → exit 0
 ```
 
-Remote success **not claimed** until CircleCI is green.
+### Remote verification (actual)
+
+- CircleCI pipeline **#2** on `3120d22`: workflow `continuous-integration` **success**
+- Job `verify`: **success** (12s)
+- GitHub status `ci/circleci: verify`: **success**
+- Job: https://app.circleci.com/workflow/9e6fbb37-f646-4e51-bfe8-9bc1a552cf02/job/74feeef8-2a1f-4afb-a757-a1bf3161d0b1
 
 ## 2026-12-15 — Milestone 0 remediation (GitHub + CI)
 
