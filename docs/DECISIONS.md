@@ -181,3 +181,23 @@ keep the control disabled and document requirements in `docs/AUTH_SETUP.md`.
 honouring security policy (no client-trusted “logged in” claims).
 
 **Exit:** Live auth still requires a later approved milestone.
+
+## ADR-014 — Preview acknowledgement gate + Community ≠ Following
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Decision:**
+
+1. Validated `/signup` and `/login` forms write a pending preview profile and
+   route to `/preview-ack`. Only an explicit “Enter illustrative preview
+   session” action creates the `sessionStorage` preview session. Forms never
+   claim a real account was created.
+2. `/app` is literary discovery (shelves). `/app/community` is the open social
+   feed. `/app/following` is personalized activity only. The two feeds must
+   not be mixed.
+
+**Why:** Keeps auth honesty and makes the member product feel like a coherent
+literary social platform rather than one undifferentiated dashboard feed.
+
+**Exit:** Unchanged — live auth / Workers still require approval.

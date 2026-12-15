@@ -1,5 +1,28 @@
 ﻿# Daily Progress — GENOVA
 
+## 2026-12-15 — Member experience refinement (shell → discovery → social → library)
+
+### Completed (incremental, each with remote CircleCI green)
+
+1. **Shell/nav** (`abb5c73`, pipeline **#11**): Community + Settings routes, icon chrome, mobile bottom nav (Home / Discover / Community / Bookshelf / Profile).
+2. **Home discovery** (`89c3435`, pipeline **#12**): Cover shelves + six new sample covers.
+3. **Community / Following** (`b589189`, pipeline **#13**): Separate social feed vs personalized activity.
+4. **Bookshelf / reader** (`ae12b6b`, pipeline **#14**): Library tabs, progress, chapter reader.
+5. **Search polish** (`bbadc40`, pipeline **#15**): Unified search results; Discover/Profile/Groups polish.
+6. **Preview ack** (`dd738ad`, pipeline **#16**): `/preview-ack` after signup/login validation; honesty banner on auth layouts.
+
+### Verification (local, final feature commit)
+
+```text
+npm run verify → exit 0 (14 test files / 23 tests)
+```
+
+Public landing unchanged. No Workers/D1/R2/live auth.
+
+### Screenshots
+
+`docs/screenshots/m2-*` — home, community, following, bookshelf, reader, signup, mobile.
+
 ## 2026-12-15 — Milestone 2 UI: auth + illustrative member experience (1A)
 
 ### Completed

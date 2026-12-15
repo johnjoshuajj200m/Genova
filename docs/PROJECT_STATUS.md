@@ -1,26 +1,28 @@
 ﻿# Project Status — GENOVA
 
-**Current milestone:** Milestone 2 UI — Auth screens & illustrative member experience  
-**Status:** Complete + remote CI green (pipeline #9); **STOP — await approval**  
+**Current milestone:** Member experience refinement (shell, discovery, community, bookshelf)  
+**Status:** Complete + remote CI green through pipeline **#16**; docs/screenshots closeout on this commit  
 **Last updated:** 2026-12-15
 
 ## Active assignment
 
-1A / §§1–7 shipped on `main` (`134bf7c`). Do **not** implement live authentication
-or activate Cloudflare Workers/D1/R2 until explicitly approved.
+Polished illustrative member experience on `main`. Do **not** implement live
+authentication or activate Cloudflare Workers/D1/R2 until explicitly approved.
+Public landing remains preserved.
 
 ## Checkpoints
 
-| Item                       | Status                               |
-| -------------------------- | ------------------------------------ |
-| Auth UI + AUTH_SETUP.md    | Done                                 |
-| Preview sessions (ADR-013) | Done                                 |
-| Member shell + pages       | Done                                 |
-| Messages + notifications   | Done (sample)                        |
-| Creator studio + admin UI  | Done                                 |
-| Local `npm run verify`     | Passed (14 tests)                    |
-| Remote CircleCI            | Pipeline **#9** success on `134bf7c` |
-| Live auth / Workers        | Blocked — needs approval             |
+| Item                            | Status                            |
+| ------------------------------- | --------------------------------- |
+| Consistent MemberShell + icons  | Done — pipeline **#11** `abb5c73` |
+| Home literary discovery shelves | Done — pipeline **#12** `89c3435` |
+| Community ≠ Following feeds     | Done — pipeline **#13** `b589189` |
+| Bookshelf + reading UI          | Done — pipeline **#14** `ae12b6b` |
+| Search / profile / discover     | Done — pipeline **#15** `bbadc40` |
+| Explicit `/preview-ack` gate    | Done — pipeline **#16** `dd738ad` |
+| Local `npm run verify`          | Passed (23 tests)                 |
+| Screenshots `m2-*`              | Captured                          |
+| Live auth / Workers             | Blocked — needs approval          |
 
 ## Next
 

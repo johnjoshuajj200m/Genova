@@ -35,14 +35,16 @@ Exit criteria:
 - Local verify green; redesign screenshots (`m1r-*`) recorded
 - Stop for visual approval before Milestone 2
 
-## Milestone 2 — Auth & identity foundations (in progress)
+## Milestone 2 — Auth & identity foundations (UI complete; live auth blocked)
 
 **Architecture (done):** Product architecture, schema proposal, security policy,
 route map, user flows and `/wireframes/*`.
 
-**UI preview (1A, 2026-12-15):** Editorial auth screens, illustrative preview
-sessions, member social shell, messaging/notifications UI, creator studio
-upgrade, separate admin console UI. No live auth; no Workers/D1/R2.
+**UI preview (1A + member refinement, 2026-12-15):** Editorial auth screens with
+`/preview-ack`, illustrative preview sessions, coherent MemberShell, literary
+discovery home, separate Community vs Following, bookshelf + reader, search,
+messaging/notifications UI, creator studio upgrade, separate admin console UI.
+No live auth; no Workers/D1/R2. Public landing preserved.
 
 **Later (requires approval):** Secure authentication implementation,
 pseudonymous-capable accounts and server-side authorization boundaries
