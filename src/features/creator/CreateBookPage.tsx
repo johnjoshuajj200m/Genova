@@ -12,8 +12,8 @@ export function CreateBookPage() {
       <Container className="max-w-2xl">
         <SectionHeading
           eyebrow="Create book"
-          title="New manuscript placeholder"
-          description="This form demonstrates studio controls only. Submitting does not create a book or call a backend."
+          title="Start a manuscript"
+          description="Studio form preview only. Submitting does not create a book or call a backend."
         />
         <SampleNotice className="mt-4" />
         <form

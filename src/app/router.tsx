@@ -23,8 +23,8 @@ export function AppRouter() {
               eyebrow="About"
               title="About Genova"
               paragraphs={[
-                'Genova is a digital publishing and community platform dedicated to African queer writers, readers and communities.',
-                'This Milestone 1 release establishes the visual foundation and application shells. Authentication, catalogue systems and messaging are not active yet.',
+                'Genova is an independent publishing platform for African queer literature—built so writers can publish carefully, readers can find work that matters, and communities can gather with privacy taken seriously.',
+                'This Milestone 1 release is a visual and structural foundation. Authentication, live catalogue systems and messaging are not active yet.',
               ]}
             />
           }

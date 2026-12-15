@@ -1,24 +1,23 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { renderWithRouter } from '@/test/renderWithRouter'
 import { AppRouter } from '@/app/router'
+import { renderWithRouter } from '@/test/renderWithRouter'
 
 describe('LandingPage', () => {
   it('renders logo, hero and primary CTAs', () => {
     renderWithRouter(<AppRouter />, { initialEntries: ['/'] })
 
-    expect(
-      screen.getAllByRole('img', { name: /Genova — African Queer Stories & Community logo/i })
-        .length,
-    ).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByRole('img', { name: /Genova/i }).length).toBeGreaterThanOrEqual(1)
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /A home for African queer stories/i,
+        name: /Independent publishing for stories that deserve a careful home/i,
       }),
     ).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Explore Stories' }).length).toBeGreaterThan(0)
-    expect(screen.getByRole('link', { name: 'Start Writing' })).toBeInTheDocument()
-    expect(screen.getAllByText(/Illustrative sample content/i).length).toBeGreaterThan(0)
+    expect(
+      screen.getAllByRole('link', { name: /Browse the sample catalogue/i }).length,
+    ).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: /Open Creator Studio/i })).toBeInTheDocument()
+    expect(screen.getAllByText(/Sample catalogue for design review/i).length).toBeGreaterThan(0)
   })
 })

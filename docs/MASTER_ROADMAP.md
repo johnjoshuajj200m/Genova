@@ -20,17 +20,20 @@ Exit criteria:
 Remediation note (2026-12-15): GitHub push completed; CircleCI project linkage
 still required from the repository owner (KI-001).
 
-## Milestone 1 — Visual foundation & application shell (complete)
+## Milestone 1 — Visual foundation & application shell (complete; design revision)
 
 Public landing page, reader shell, creator studio shell, shared design system,
-approved logo integration, React Router navigation and illustrative sample data.
+transparent logo PNGs, original sample covers, React Router navigation and
+illustrative sample data. Design revision strengthened editorial composition and
+copy without changing architecture or beginning Milestone 2.
 
 Exit criteria:
 
 - Landing, reader and studio interfaces implemented (no fake auth/payments)
+- Transparent logo + original demonstration covers
 - Design system components + tests
-- Local verify green; screenshots recorded
-- Stop for approval before Milestone 2
+- Local verify green; redesign screenshots (`m1r-*`) recorded
+- Stop for visual approval before Milestone 2
 
 ## Milestone 2 — Auth & identity foundations (planned)
 

@@ -127,8 +127,23 @@ a bespoke router. Free open-source dependency; no paid activation.
 ## ADR-010 — Approved logo artwork asset
 
 **Date:** 2026-12-15  
-**Status:** Accepted
+**Status:** Superseded by ADR-011
 
 **Decision:** Ship the supplied Genova logo JPG at `public/brand/genova-logo.jpg`.
 Use the full lockup on the landing hero; crop the same file to the G mark in
 navigation via CSS `object-cover` (no redesign / substitute logo).
+
+## ADR-011 — Transparent PNG logo variants (design revision)
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Decision:** Keep the original JPG as the source archive. Export genuine
+transparent PNGs with alpha channel for production use:
+
+- `public/brand/genova-logo.png` — full lockup (high-resolution)
+- `public/brand/genova-logo-compact.png` — mark + wordmark for hero / tight layouts
+- `public/brand/genova-mark.png` — G mark for nav / favicons
+
+Do not recreate the logo as plain text. Do not leave an ivory rectangle behind
+the artwork. Favicons derive from the transparent mark.

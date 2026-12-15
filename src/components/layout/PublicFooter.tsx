@@ -9,12 +9,13 @@ export function PublicFooter() {
     <footer className="border-sand bg-forest text-ivory border-t">
       <Container className="grid gap-8 py-10 sm:grid-cols-[1.2fr_1fr]">
         <div>
-          <div className="bg-ivory inline-block rounded-md p-2">
-            <Logo variant="nav" to={routes.home} />
+          <div className="bg-ivory inline-flex items-center gap-3 rounded-md px-3 py-2">
+            <Logo variant="mark" to={routes.home} />
+            <span className="font-display text-forest text-lg">{brand.wordmark}</span>
           </div>
           <p className="text-ivory/85 mt-4 max-w-md text-sm leading-relaxed">
-            {brand.wordmark} is a publishing and community home for African queer writers, readers
-            and communities. Privacy and safety come first.
+            An independent publishing home for African queer literature—built for craft, privacy and
+            writers who deserve to earn from their work.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-6 text-sm">

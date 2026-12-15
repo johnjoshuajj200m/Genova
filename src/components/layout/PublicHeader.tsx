@@ -14,7 +14,10 @@ export function PublicHeader() {
   return (
     <header className="border-sand bg-ivory/95 border-b">
       <Container className="flex items-center justify-between gap-4 py-3">
-        <Logo variant="nav" />
+        <div className="flex items-center gap-3">
+          <Logo variant="mark" />
+          <span className="font-display text-forest text-lg sm:text-xl">Genova</span>
+        </div>
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
           <NavLink to={routes.home} className={navLinkClass} end>
             Home

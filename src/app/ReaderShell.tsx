@@ -12,8 +12,11 @@ export function ReaderShell() {
       <header className="border-sand bg-ivory border-b">
         <Container className="flex items-center justify-between gap-4 py-3">
           <div className="flex items-center gap-4">
-            <Logo variant="nav" to={routes.home} />
-            <p className="text-charcoal/70 hidden text-sm sm:block">Reader</p>
+            <Logo variant="mark" to={routes.home} />
+            <div className="hidden sm:block">
+              <p className="font-display text-forest text-lg">Genova</p>
+              <p className="text-charcoal/70 text-xs">Reader</p>
+            </div>
           </div>
           <ButtonLink to={routes.creator} variant="secondary">
             Creator Studio

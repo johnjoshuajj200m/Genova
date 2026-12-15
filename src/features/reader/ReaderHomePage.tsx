@@ -1,3 +1,5 @@
+import { AuthorCard } from '@/components/authors/AuthorCard'
+import { BookCover } from '@/components/books/BookCover'
 import { ButtonLink } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
@@ -8,14 +10,16 @@ import { routes } from '@/lib/routes'
 import { sampleAuthors, sampleBooks, sampleFeedItems } from '@/lib/sampleData'
 
 export function ReaderHomePage() {
+  const bookById = Object.fromEntries(sampleBooks.map((book) => [book.id, book]))
+
   return (
     <div>
       <section className="border-sand border-b py-10">
         <Container>
           <SectionHeading
             eyebrow="Reader"
-            title="Your reading home"
-            description="A responsive reader shell with feed, discovery and profile navigation. Groups and Messages remain Coming Soon."
+            title="Your shelf, carefully arranged."
+            description="A reading home with recommendations, covers and author pages. Groups and Messages stay Coming Soon."
           />
           <SampleNotice className="mt-4" />
         </Container>
@@ -24,18 +28,26 @@ export function ReaderHomePage() {
       <section className="py-10" aria-labelledby="feed-heading">
         <Container>
           <h2 id="feed-heading" className="text-2xl">
-            Home feed
+            For you
           </h2>
           <ul className="mt-5 grid gap-4">
-            {sampleFeedItems.map((item) => (
-              <li key={item.id}>
-                <Card>
-                  <h3 className="text-xl">{item.title}</h3>
-                  <p className="text-charcoal/70 mt-1 text-sm">{item.author}</p>
-                  <p className="text-charcoal/85 mt-3 text-sm leading-relaxed">{item.excerpt}</p>
-                </Card>
-              </li>
-            ))}
+            {sampleFeedItems.map((item) => {
+              const book = item.bookId ? bookById[item.bookId] : undefined
+              return (
+                <li key={item.id}>
+                  <Card className="grid gap-4 sm:grid-cols-[7rem_1fr] sm:items-center">
+                    {book ? <BookCover book={book} showMeta={false} /> : null}
+                    <div>
+                      <h3 className="text-xl">{item.title}</h3>
+                      <p className="text-charcoal/70 mt-1 text-sm">{item.author}</p>
+                      <p className="text-charcoal/85 mt-3 text-sm leading-relaxed">
+                        {item.excerpt}
+                      </p>
+                    </div>
+                  </Card>
+                </li>
+              )
+            })}
           </ul>
         </Container>
       </section>
@@ -43,17 +55,13 @@ export function ReaderHomePage() {
       <section id="discover" className="border-sand bg-sand/30 border-y py-10">
         <Container>
           <SectionHeading
-            title="Book discovery"
-            description="Illustrative titles arranged for browsing patterns."
+            title="Recommended sample titles"
+            description="Cover-led discovery for the demonstration catalogue."
           />
-          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          <ul className="mt-6 grid gap-6 sm:grid-cols-3 lg:grid-cols-6">
             {sampleBooks.map((book) => (
               <li key={book.id}>
-                <Card className="h-full">
-                  <p className="text-terracotta text-xs tracking-wide uppercase">{book.genre}</p>
-                  <h3 className="mt-2 text-lg">{book.title}</h3>
-                  <p className="text-charcoal/70 mt-1 text-sm">{book.author}</p>
-                </Card>
+                <BookCover book={book} />
               </li>
             ))}
           </ul>
@@ -62,17 +70,11 @@ export function ReaderHomePage() {
 
       <section id="authors" className="py-10">
         <Container>
-          <SectionHeading
-            title="Featured authors"
-            description="Sample author cards for discovery."
-          />
-          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-            {sampleAuthors.map((author) => (
+          <SectionHeading title="Authors to follow" description="Sample portraits and bios." />
+          <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+            {sampleAuthors.slice(0, 3).map((author) => (
               <li key={author.id}>
-                <Card>
-                  <h3 className="text-lg">{author.displayName}</h3>
-                  <p className="text-charcoal/80 mt-2 text-sm">{author.focus}</p>
-                </Card>
+                <AuthorCard author={author} />
               </li>
             ))}
           </ul>
@@ -83,12 +85,12 @@ export function ReaderHomePage() {
         <Container>
           <SectionHeading
             title="Profile"
-            description="Profile settings and authentication arrive in Milestone 2. This shell only reserves navigation."
+            description="Accounts and privacy controls arrive in Milestone 2. This shell only reserves the space."
           />
           <div className="mt-6">
             <EmptyState
-              title="Sign-in not available yet"
-              description="Pseudonymous accounts and private profile controls are planned. No fake authentication is presented here."
+              title="Sign-in is not available yet"
+              description="Pseudonymous accounts and private profile settings are planned. No fake authentication is shown here."
               action={
                 <ButtonLink to={routes.home} variant="secondary">
                   Return to landing

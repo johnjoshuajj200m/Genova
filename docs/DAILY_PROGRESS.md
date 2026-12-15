@@ -1,5 +1,49 @@
 # Daily Progress — GENOVA
 
+## 2026-12-15 — CircleCI pipeline #5 recovery (Phase 1)
+
+### Investigation (actual)
+
+- Pipeline **#5** / job `verify` / commit `d4966b3` **failed**.
+- Previous success: pipeline **#4** on `4060588`.
+- Failed step: **Format check** (`npm run format:check`), exit 1.
+- Log evidence: Prettier warned on `docs/screenshots/README.md` only.
+- Install, lint, typecheck, test, and build did not run after the format failure.
+
+### Repair
+
+- Reformatted screenshot README; local `npm ci` + `npm run verify` green.
+- Documented as KI-007 in `docs/KNOWN_ISSUES.md` / `docs/CI_GITHUB_STATUS.md`.
+- Pushing repair + Milestone 1 design revision; remote green required before Phase 2.
+
+## 2026-12-15 — Milestone 1 design revision (visual acceptance)
+
+### Completed
+
+- Transparent PNG logo export with alpha (`genova-logo.png`, `genova-logo-compact.png`,
+  `genova-mark.png` + favicons); verified on checkerboard; ivory rectangle removed.
+- Six original fictional covers + author portraits + hero/community/studio visuals.
+- Landing redesigned as editorial full-bleed hero; explore/reader/studio upgraded.
+- Copy rewritten for a literary publishing voice; sample content clearly labelled.
+- Brand colours and Playfair Display / Inter preserved (ADR-011).
+- Acceptance screenshots: `docs/screenshots/m1r-*.png`.
+- Docs checkpoint updated; Milestone 2 not started.
+
+### Verification (actual)
+
+```text
+npm run format:check  → pass
+npm run lint          → pass
+npm run typecheck     → pass
+npm run test          → 5 files / 7 tests passed
+npm run build         → pass
+npm run verify        → exit 0
+```
+
+### Remains
+
+- Await visual approval. Do not begin Milestone 2.
+
 ## 2026-12-15 — Milestone 1 visual foundation & shells
 
 ### Completed

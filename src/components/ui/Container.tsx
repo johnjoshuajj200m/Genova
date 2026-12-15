@@ -7,5 +7,5 @@ type ContainerProps = {
 }
 
 export function Container({ children, className = '', as: Tag = 'div' }: ContainerProps) {
-  return <Tag className={`mx-auto w-full max-w-5xl px-6 ${className}`}>{children}</Tag>
+  return <Tag className={`mx-auto w-full max-w-6xl px-6 ${className}`}>{children}</Tag>
 }

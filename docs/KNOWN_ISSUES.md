@@ -8,6 +8,7 @@
 | KI-003 | Info     | Cloudflare not activated | Example config only; no Workers/D1/R2 resources created.                                                    |
 | KI-004 | Info     | ESLint not installed     | Vite 8 scaffold uses Oxlint; Prettier covers formatting. Recommendation: keep Oxlint for now (see ADR-006). |
 | KI-005 | Info     | `gh` CLI missing locally | Optional; GitHub work used `git` + REST API.                                                                |
+| KI-007 | High     | CircleCI pipeline #5 red | Format check failed on `docs/screenshots/README.md` at `d4966b3`. Repair in progress — await remote green.  |
 
 ## Resolved
 

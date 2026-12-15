@@ -12,9 +12,10 @@ describe('brand', () => {
     })
   })
 
-  it('exposes the product identity and logo asset path', () => {
+  it('exposes the product identity and transparent logo assets', () => {
     expect(brand.name).toBe('GENOVA')
     expect(brand.tagline).toBe('African Queer Stories & Community')
-    expect(brand.logoSrc).toBe('/brand/genova-logo.jpg')
+    expect(brand.logoSrc).toBe('/brand/genova-logo.png')
+    expect(brand.markSrc).toBe('/brand/genova-mark.png')
   })
 })

@@ -24,8 +24,8 @@ Browser
         └── test/             Test helpers
 ```
 
-Static assets live in `public/` (including `public/brand/genova-logo.jpg`).
-Build output is `dist/`.
+Static assets live in `public/`: transparent brand PNGs under `public/brand/`,
+sample covers/authors/hero art under `public/images/`. Build output is `dist/`.
 
 ## Planned backend (not activated)
 
