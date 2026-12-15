@@ -1,0 +1,40 @@
+# CircleCI configuration for GENOVA.
+# Status: authored for Milestone 0 — not claimed operational until a real pipeline
+# has successfully executed against this repository on CircleCI.
+version: 2.1
+
+orbs:
+  node: circleci/node@7.1.0
+
+jobs:
+  verify:
+    executor:
+      name: node/default
+      tag: '22.14'
+    steps:
+      - checkout
+      - node/install-packages:
+          pkg-manager: npm
+      - run:
+          name: Format check
+          command: npm run format:check
+      - run:
+          name: Lint
+          command: npm run lint
+      - run:
+          name: Typecheck
+          command: npm run typecheck
+      - run:
+          name: Unit tests
+          command: npm run test
+      - run:
+          name: Production build
+          command: npm run build
+      - store_artifacts:
+          path: dist
+          destination: dist
+
+workflows:
+  continuous-integration:
+    jobs:
+      - verify

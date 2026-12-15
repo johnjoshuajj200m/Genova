@@ -1,0 +1,20 @@
+# Example Cloudflare Workers configuration for GENOVA.
+# Copy to wrangler.toml only after explicit approval to activate Cloudflare.
+# Do not commit secrets. Use .dev.vars locally and Worker secrets in deploy.
+
+name = "genova-api"
+main = "workers/src/index.ts"
+compatibility_date = "2026-12-15"
+
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "genova"
+# database_id = "REPLACE_AFTER_CREATION"
+# migrations_dir = "migrations"
+
+# [[r2_buckets]]
+# binding = "ASSETS"
+# bucket_name = "genova-assets"
+
+# [vars]
+# APP_ENV = "development"
