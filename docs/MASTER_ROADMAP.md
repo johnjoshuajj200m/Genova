@@ -47,19 +47,28 @@ messaging/notifications UI, creator studio upgrade, separate admin console UI.
 No live auth; no Workers/D1/R2. Public landing preserved.
 
 **Later (requires approval):** Secure authentication implementation,
-pseudonymous-capable accounts and server-side authorization boundaries
-(Cloudflare activation may be required).
+pseudonymous-capable accounts and server-side authorization boundaries.
 
-## Milestone 3 — Content publishing foundations (planned)
+## Milestone 3 — Real backend, Cloudflare infrastructure & authentication (in progress)
+
+**Phase 1–2 (this boundary):** Workers health scaffold (`genova-api`), Wrangler
+`dev`/`production` D1 bindings, versioned `0001_init.sql`, free-tier cost posture
+(ADR-015, `docs/INFRASTRUCTURE_PLAN.md`). Remote D1 create blocked on login.
+Live auth deferred until review after schema CI green.
+
+**Later phases (require approval):** Phase 3 auth, Phase 4 authorization,
+Phase 5 R2, Phase 6 frontend session switch-over.
+
+## Milestone 4 — Content publishing foundations (planned)
 
 Core content models, draft/publish flows and reading experience scaffolding.
 
-## Milestone 4 — Community safety foundations (planned)
+## Milestone 5 — Community safety foundations (planned)
 
 Profiles privacy controls, blocking/reporting, moderation primitives and rate
 limiting foundations.
 
-## Milestone 5+ — Marketplace, messaging, payments, AI (planned)
+## Milestone 6+ — Marketplace, messaging, payments, AI (planned)
 
 Deferred. Not to be implemented until earlier milestones are complete and
 approved.

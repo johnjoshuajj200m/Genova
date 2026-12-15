@@ -17,15 +17,18 @@ community. **Never assume frontend restrictions provide security.**
 - Moderation tooling
 - Secure file access (no open private R2 buckets)
 
-## Current baseline (Milestone 2 UI preview)
+## Current baseline (Milestone 3 Phase 1–2)
 
 - Secrets are not embedded in frontend source.
-- `.env` files are gitignored; `.env.example` contains non-secret placeholders only.
-- No live authentication. Member UI uses labelled **illustrative preview sessions** only
-  (see ADR-013). Google OAuth control is disabled until Worker setup (`docs/AUTH_SETUP.md`).
-- Admin console UI does not grant privileges; server-side roles are mandatory later.
-- Cloudflare resources are not activated for production data.
-- CircleCI is linked; do not store production secrets in CI until an approved milestone.
+- `.env` files and `.dev.vars` are gitignored; `.env.example` contains non-secret placeholders only.
+- Worker `genova-api` exists as **health-only** scaffolding (`wrangler.jsonc`, ADR-015).
+- D1 schema migration `0001_init.sql` is applied **locally** in verify; remote D1 databases
+  are not created until authenticated Cloudflare access and inventory approval.
+- No live authentication. Member UI still uses labelled **illustrative preview sessions**
+  (ADR-013/014). Google OAuth remains disabled (`docs/AUTH_SETUP.md`).
+- Admin console UI does not grant privileges; `user_roles` is server-trusted only.
+- R2 is not activated; `media_objects` reserves private-by-default metadata.
+- CircleCI must stay green; do not store production secrets in CI yet.
 
 ## Authentication & sessions (planned)
 

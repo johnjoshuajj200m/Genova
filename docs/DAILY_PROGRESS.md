@@ -1,5 +1,28 @@
 ﻿# Daily Progress — GENOVA
 
+## 2026-12-15 — Milestone 3 Phase 1–2 (Workers + D1 schema)
+
+### Audit
+
+- No prior Cloudflare resources from this repo; Wrangler was not a dependency.
+- `npx wrangler whoami` → **not authenticated** (remote create blocked).
+- Free-tier posture documented in `docs/INFRASTRUCTURE_PLAN.md` (Workers Free; no Paid; no R2 yet).
+
+### Phase 1 (`6e41cc8`, CircleCI **#19** success)
+
+- Health-only `workers/api`, `wrangler.jsonc` env.dev / env.production, ADR-015.
+- Local verify includes worker typecheck + dry-run.
+
+### Phase 2 (this increment)
+
+- `workers/api/migrations/0001_init.sql` — identity, catalogue, social, messaging, safety tables.
+- Local `npm run db:migrate:local` applied successfully (56 statements).
+- Schema docs + security notes updated.
+
+### STOP
+
+Await review + `wrangler login` before remote D1 create and before live authentication.
+
 ## 2026-12-15 — Member experience refinement (shell → discovery → social → library)
 
 ### Completed (incremental, each with remote CircleCI green)

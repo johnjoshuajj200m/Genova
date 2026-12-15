@@ -2,11 +2,19 @@
 
 ## Current state
 
-No application database is active. Cloudflare D1 is the planned relational
-store. R2 holds binary objects. This document is the **Phase 2 relationship
-proposal** only — no migrations created yet.
+Cloudflare D1 is the relational store. Initial migration:
 
-## Migration discipline (mandatory once D1 begins)
+| Item                 | State                                                |
+| -------------------- | ---------------------------------------------------- |
+| Migrations directory | `workers/api/migrations/`                            |
+| Initial migration    | `0001_init.sql`                                      |
+| Local apply          | `npm run db:migrate:local`                           |
+| Remote D1 databases  | **Not created** — blocked on `wrangler login`        |
+| R2 buckets           | Deferred (Phase 5); `media_objects` stores keys only |
+
+See `docs/INFRASTRUCTURE_PLAN.md` and ADR-015.
+
+## Migration discipline
 
 1. Every schema change ships as a versioned SQL migration.
 2. No silent or ad-hoc production schema edits.
@@ -16,73 +24,61 @@ proposal** only — no migrations created yet.
 
 ## Storage split
 
-| Store | Use                                                              |
-| ----- | ---------------------------------------------------------------- |
-| D1    | Accounts, profiles, social graph, catalogue metadata, moderation |
-| R2    | Covers, chapter files, avatars (keys stored in D1)               |
+| Store      | Use                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------- |
+| D1         | Users, profiles, roles, sessions, catalogue metadata, social, messaging, moderation |
+| R2 (later) | Covers, avatars, community media binaries — keys in `media_objects`                 |
 
-## Core entities (proposed)
+## Entity map (`0001_init`)
 
 ```text
-accounts                 private identity (email, password hash, status)
-profiles                 public/pseudonymous face of an account
-sessions                 server sessions
-email_tokens             verify / reset / recovery (hashed tokens)
-follows                  profile → profile
-blocks                   account → account
-posts                    social posts (optional book/chapter refs)
-comments                 on posts or chapters
-reactions                emoji/type on post|comment|chapter
-groups                   community spaces
-group_members            membership + role
-message_requests         A requests to message B
-message_threads          accepted conversations
-messages                 thread messages
-notifications            in-app notifications
-books                    catalogue titles
-chapters                 ordered chapter records + access tier
-reading_progress         account × chapter/book
-bookmarks                account × chapter/book
-entitlements             future paid access (no payment processor yet)
-media_objects            R2 key, owner, visibility, kind
-reports                  moderation reports
-moderation_actions       audit of moderator decisions
+users                        private identity (email, password hash, status)
+user_profiles                public/pseudonymous face (handle, visibility)
+user_roles                   member | author | moderator | administrator
+sessions                     server sessions (token_hash only)
+email_verification_tokens    hashed, single-use, TTL
+password_reset_tokens        hashed, single-use, TTL
+media_objects                R2 key metadata (no public bucket by default)
+books / book_chapters        catalogue (creator_profile_id → user_profiles)
+follows                      profile → profile
+community_posts / comments   literary social feed
+likes / bookmarks            engagement
+bookshelf_items              currently_reading | want_to_read | completed | saved
+reading_progress             profile × book (+ optional chapter)
+message_requests             required before private inbox access
+conversations / participants accepted threads
+messages                     thread messages
+notifications                in-app notifications (recipient = user id)
+reports                      moderation queue (reporter never public)
 ```
 
-## Relationship highlights
+**Authors:** no separate `authors` table. Authorship = `user_roles.role = 'author'`
+plus `books.creator_profile_id`.
 
-- `accounts` 1—1 `profiles` (profile is public; account is private).
-- `books.creator_profile_id` → `profiles`.
-- `chapters.book_id` → `books` (ordered by `position`).
-- `follows` / `blocks` are directed edges with uniqueness constraints.
-- `message_requests` must be accepted before `message_threads` + `messages`.
-- `reports` reference a target type/id; never expose reporter identity publicly.
-- `media_objects.owner_account_id` required for authorization checks.
+## Privacy & security implications
 
-## Privacy fields (profiles)
+| Data                           | Public API                  | Owner        | Moderator  |
+| ------------------------------ | --------------------------- | ------------ | ---------- |
+| Handle / public bio            | Yes\*                       | Yes          | Yes        |
+| Email                          | Never                       | Yes          | Limited    |
+| `password_hash` / token hashes | Never                       | Never        | Never      |
+| Reading progress               | Per `show_reading_activity` | Yes          | No         |
+| Message bodies                 | Never                       | Participants | Audit only |
+| Report reporter identity       | Never                       | Never        | Yes        |
 
-Suggested columns:
+\*Subject to `user_profiles.visibility`.
 
-- `handle` (unique, public)
-- `display_name` (public)
-- `bio` (public or limited)
-- `visibility` (`public` | `private` | `followers`)
-- `show_reading_activity` (bool)
-- `allow_message_requests` (bool)
+- Roles live only in `user_roles` — never trust a role claim from the client.
+- Soft-delete via `deleted_at` / `status` where applicable; unique email ignores soft-deleted rows.
+- `message_requests` must be `accepted` before treating a conversation as an open inbox (SECURITY_POLICY).
+- `media_objects.visibility` defaults to `private`; Phase 5 must not open private R2 objects publicly.
 
-Private account fields (`email`, password material, recovery) stay on `accounts`
-and never join into public profile DTOs.
+## Environments
 
-## Chapter access (future monetization-ready)
+| Wrangler env | D1 name       | Notes                                                       |
+| ------------ | ------------- | ----------------------------------------------------------- |
+| `dev`        | `genova-dev`  | Local + future remote development                           |
+| `production` | `genova-prod` | Production only — never point local tools at it by accident |
 
-- `access_tier`: `free` | `paid` | `subscribers` (enum TBD)
-- Entitlements table reserved; **no payment processing** in near-term milestones.
-
-## Status
-
-| Item                 | State                              |
-| -------------------- | ---------------------------------- |
-| Schema design        | Proposed (this document)           |
-| Migrations directory | Not created                        |
-| D1 binding           | Example only (`infra/cloudflare/`) |
-| R2 binding           | Example only                       |
+Placeholder `database_id` values in `wrangler.jsonc` must be replaced after remote
+`wrangler d1 create` (requires authentication).

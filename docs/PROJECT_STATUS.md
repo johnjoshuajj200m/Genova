@@ -1,29 +1,28 @@
 ﻿# Project Status — GENOVA
 
-**Current milestone:** Member experience refinement (shell, discovery, community, bookshelf)  
-**Status:** Complete + remote CI green through pipeline **#17** (docs/screenshots closeout `36761cf`)  
+**Current milestone:** Milestone 3 — Phase 1–2 infrastructure & D1 schema  
+**Status:** In progress — Phase 1 remote CI green (pipeline **#19** / `6e41cc8`); Phase 2 schema pending this push  
 **Last updated:** 2026-12-15
 
 ## Active assignment
 
-Polished illustrative member experience on `main`. Do **not** implement live
-authentication or activate Cloudflare Workers/D1/R2 until explicitly approved.
-Public landing remains preserved.
+Scaffold Cloudflare Workers + D1 on the free tier. Ship versioned schema migrations
+locally. **Do not** implement live authentication, create remote D1 without login
+inventory, activate R2, or subscribe to Workers Paid without approval.
 
 ## Checkpoints
 
-| Item                            | Status                            |
-| ------------------------------- | --------------------------------- |
-| Consistent MemberShell + icons  | Done — pipeline **#11** `abb5c73` |
-| Home literary discovery shelves | Done — pipeline **#12** `89c3435` |
-| Community ≠ Following feeds     | Done — pipeline **#13** `b589189` |
-| Bookshelf + reading UI          | Done — pipeline **#14** `ae12b6b` |
-| Search / profile / discover     | Done — pipeline **#15** `bbadc40` |
-| Explicit `/preview-ack` gate    | Done — pipeline **#16** `dd738ad` |
-| Local `npm run verify`          | Passed (23 tests)                 |
-| Screenshots `m2-*`              | Done — pipeline **#17** `36761cf` |
-| Live auth / Workers             | Blocked — needs approval          |
+| Item                             | Status                                  |
+| -------------------------------- | --------------------------------------- |
+| Infrastructure audit + plan      | Done — `docs/INFRASTRUCTURE_PLAN.md`    |
+| Workers health scaffold          | Done — pipeline **#19** `6e41cc8`       |
+| D1 `0001_init` migration (local) | In this increment                       |
+| Remote D1 create                 | **Blocked** — `wrangler login` required |
+| Live auth / OAuth                | Blocked — needs post-schema approval    |
+| R2 / Workers Paid                | Not started — deferred                  |
 
 ## Next
 
-**STOP.** Await approval before connecting authentication backends.
+After Phase 2 CI green: **STOP** for review. Operator must run `npx wrangler login`,
+inventory existing D1 resources, then approve remote `genova-dev` / `genova-prod`
+creation before Phase 3 authentication.
