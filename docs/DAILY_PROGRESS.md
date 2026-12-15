@@ -1,5 +1,28 @@
 # Daily Progress — GENOVA
 
+## 2026-12-15 — Milestone 0 remediation (GitHub + CI)
+
+### Completed
+
+- Diagnosed `origin/main [gone]`: GitHub repo existed but was empty (no branches).
+- Verified remote URL `https://github.com/johnjoshuajj200m/Genova.git` (public).
+- Pushed `main` to origin; tracking is healthy (`main...origin/main`).
+- Confirmed `.circleci/config.yml` is present on GitHub `main`.
+- Reviewed CircleCI config; pinned `resource_class: medium` for free-tier credit use.
+- Documented ESLint (Oxlint deviation) and Playwright deferral in ADR-006.
+- Confirmed CircleCI project is **not** linked yet (API 404) — manual steps recorded.
+
+### Verification
+
+- GitHub contents API: `.circleci/config.yml` on `main` — OK
+- `git status`: `main...origin/main` (no `[gone]`) — OK
+- CircleCI project API `gh/johnjoshuajj200m/Genova` — **404** (expected until setup)
+
+### Remains
+
+- You must link CircleCI to the GitHub repo and obtain a green pipeline (KI-001).
+- Milestone 1 still awaits explicit approval after remote CI is green.
+
 ## 2026-12-15 — Milestone 0 foundation
 
 ### Completed
@@ -24,8 +47,3 @@ npm run test          → Test Files 3 passed | Tests 4 passed
 npm run build         → vite build OK (dist produced)
 npm run verify        → exit 0
 ```
-
-### Remains
-
-- Confirm CircleCI with a real pipeline execution after GitHub project linkage.
-- Milestone 1 awaits explicit approval.

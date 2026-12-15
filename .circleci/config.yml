@@ -1,6 +1,11 @@
 # CircleCI configuration for GENOVA.
-# Status: authored for Milestone 0 — not claimed operational until a real pipeline
-# has successfully executed against this repository on CircleCI.
+# Status: config reviewed and pushed to GitHub main — not claimed operational until
+# a real CircleCI project is linked and a pipeline succeeds (see docs/KNOWN_ISSUES.md).
+#
+# Free-tier notes (verified 2026-12-15 against circleci.com/pricing):
+# - Free plan: no credit card required; monthly credits included.
+# - node orb default resource_class is "large" (20 credits/min); we pin "medium"
+#   (10 credits/min) to conserve free-plan credits.
 version: 2.1
 
 orbs:
@@ -11,6 +16,7 @@ jobs:
     executor:
       name: node/default
       tag: '22.14'
+      resource_class: medium
     steps:
       - checkout
       - node/install-packages:

@@ -49,3 +49,9 @@ rainbow backgrounds.
 Clean architecture. Modular monolith. Strict TypeScript. Tested changes.
 Documented decisions. No silent database changes. No unpaid-to-paid service
 activation without explicit approval.
+
+## Repository & CI (Milestone 0)
+
+- GitHub: `https://github.com/johnjoshuajj200m/Genova`
+- Local verify gate is green; remote CircleCI requires owner setup (see
+  `docs/CI_GITHUB_STATUS.md` and KI-001).

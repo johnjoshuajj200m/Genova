@@ -53,9 +53,14 @@ server. Frontend validation is UX only.
 ## Testing layers
 
 - Unit/component: Vitest + React Testing Library (active)
-- End-to-end: Playwright (planned; not installed in Milestone 0)
+- Lint: Oxlint (active; ESLint not installed — see ADR-006)
+- Format: Prettier (active)
+- End-to-end: Playwright (planned; not installed — see ADR-006 / KI-002)
 
 ## CI/CD
 
-CircleCI config in `.circleci/config.yml` runs format, lint, typecheck, test and
-build. Operational status requires a successful remote pipeline run.
+- Config: `.circleci/config.yml` on GitHub `main`
+- GitHub remote: `https://github.com/johnjoshuajj200m/Genova.git` (connected;
+  empty-repo `[gone]` issue resolved 2026-12-15)
+- CircleCI project linkage: **not done yet** (API 404) — see `CI_GITHUB_STATUS.md`
+- Operational status requires a successful remote pipeline run after project setup

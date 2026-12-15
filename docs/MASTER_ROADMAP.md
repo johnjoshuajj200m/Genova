@@ -13,8 +13,12 @@ Exit criteria:
 - React + TypeScript + Vite + Tailwind configured
 - Lint, format, typecheck, Vitest and production build pass locally
 - Documentation set and `AI_INSTRUCTIONS.md` present
-- CircleCI config authored (operational status only after a real run)
+- GitHub remote connected with `main` published
+- CircleCI config on `main` **and** a successful remote pipeline (project linked)
 - No bookstore/social/messaging/payments/AI product features
+
+Remediation note (2026-12-15): GitHub push completed; CircleCI project linkage
+still required from the repository owner (KI-001).
 
 ## Milestone 1 — Application shell & routing (planned)
 

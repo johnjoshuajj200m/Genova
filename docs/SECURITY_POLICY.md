@@ -24,6 +24,8 @@ community. Never assume frontend restrictions provide security.
 - `.env` files are gitignored; `.env.example` contains non-secret placeholders only.
 - No authentication claims are made yet because auth is not implemented.
 - Cloudflare credentials are not configured.
+- CircleCI project is not linked yet; when linking, grant least privilege and do
+  not store production secrets in CircleCI until a later approved milestone.
 - Do not claim a security feature complete until it has been tested.
 
 ## Rules for contributors and AI agents

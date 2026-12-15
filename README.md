@@ -7,10 +7,14 @@ readers and communities.
 
 ## Current milestone
 
-**Milestone 0 — Project foundation**
+**Milestone 0 — Project foundation** (GitHub connected; remote CircleCI setup pending)
 
 Application product features (bookstore, social, messaging, payments, AI) are
 intentionally not started.
+
+Repository: [github.com/johnjoshuajj200m/Genova](https://github.com/johnjoshuajj200m/Genova)
+
+CI/GitHub status: [`docs/CI_GITHUB_STATUS.md`](./docs/CI_GITHUB_STATUS.md)
 
 ## Stack
 

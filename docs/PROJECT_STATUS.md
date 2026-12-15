@@ -1,39 +1,42 @@
 # Project Status — GENOVA
 
-**Current milestone:** Milestone 0 — Project foundation  
-**Status:** Complete (local quality gate passed)  
+**Current milestone:** Milestone 0 — Project foundation (remediation)  
+**Status:** Local + GitHub complete; **remote CircleCI still blocked on manual setup**  
 **Last updated:** 2026-12-15
 
 ## Active assignment
 
-Milestone 0 foundation is complete. **STOP** — wait for explicit approval before
-Milestone 1.
+Resolve remaining Milestone 0 issues (Git remote, GitHub connection, CircleCI
+readiness, tooling deviation review). **Do not start Milestone 1.**
 
 ## Quality gate checklist
 
-| Gate                                    | Status                                      |
-| --------------------------------------- | ------------------------------------------- |
-| Repository initialized                  | Done                                        |
-| React + TypeScript + Vite               | Done                                        |
-| Tailwind with approved brand tokens     | Done                                        |
-| Oxlint + Prettier                       | Done                                        |
-| Vitest + RTL                            | Done                                        |
-| Documentation system                    | Done                                        |
-| `AI_INSTRUCTIONS.md`                    | Done                                        |
-| CircleCI config authored                | Done (not yet proven on CircleCI)           |
-| Cloudflare prep without paid activation | Done                                        |
-| Local `format:check`                    | Passed (2026-12-15)                         |
-| Local `lint`                            | Passed (2026-12-15)                         |
-| Local `typecheck`                       | Passed (2026-12-15)                         |
-| Local `test`                            | Passed — 3 files, 4 tests (2026-12-15)      |
-| Local `build`                           | Passed — Vite production build (2026-12-15) |
-| Production deploy                       | Not started (intentionally deferred)        |
+| Gate                                | Status                                             |
+| ----------------------------------- | -------------------------------------------------- |
+| Repository initialized              | Done                                               |
+| React + TypeScript + Vite           | Done                                               |
+| Tailwind with approved brand tokens | Done                                               |
+| Oxlint + Prettier                   | Done (ESLint deviation documented — ADR-006)       |
+| Vitest + RTL                        | Done                                               |
+| Playwright                          | Not installed (recommendation: defer — ADR-006)    |
+| Documentation system                | Done                                               |
+| `AI_INSTRUCTIONS.md`                | Done                                               |
+| GitHub remote connected             | Done — `johnjoshuajj200m/Genova`                   |
+| `origin/main [gone]`                | **Resolved** — `main` pushed and tracking healthy  |
+| `.circleci/config.yml` on `main`    | Done — verified via GitHub API                     |
+| CircleCI config reviewed            | Done — Node 22.14 + medium resource class          |
+| CircleCI project linked             | **Blocked** — requires your authorization (KI-001) |
+| Remote CircleCI pipeline green      | **Not yet**                                        |
+| Local `npm run verify`              | Passed (2026-12-15)                                |
+| Production deploy                   | Not started (intentionally deferred)               |
 
 ## Blockers
 
-None for Milestone 0 local foundation. CircleCI remains unproven remotely
-(see `KNOWN_ISSUES.md` KI-001).
+**KI-001:** CircleCI project not created/linked for this GitHub repo. Exact
+manual steps are in `docs/KNOWN_ISSUES.md`.
 
-## Next after Milestone 0 approval
+## Next
 
-Await explicit approval, then begin Milestone 1 (application shell & routing).
+1. You complete CircleCI project setup (steps in KI-001).
+2. Confirm a green remote pipeline.
+3. Only then approve Milestone 1.

@@ -55,3 +55,37 @@ activation.
 and `src/lib/brand.ts`. Changes require an ADR.
 
 **Why:** Prevents drift into unapproved palettes or generic AI visual defaults.
+
+## ADR-006 — Oxlint instead of ESLint; Playwright deferred
+
+**Date:** 2026-12-15  
+**Status:** Accepted (pending explicit override)
+
+**Context:** Original Milestone 0 direction called for linting/formatting and
+listed Vitest, React Testing Library and Playwright. The Vite 8 React-TS
+scaffold ships **Oxlint** (not ESLint). Playwright was not installed because
+there is no multi-page product flow yet.
+
+**Decision:**
+
+1. **Keep Oxlint + Prettier now.** Do not add ESLint in this remediation pass.
+2. **Do not install Playwright now.** Add it when routing/UI flows exist
+   (recommended: Milestone 1 or immediately after), with at least one smoke E2E.
+3. Revisit ESLint only if Oxlint blocks a required rule ecosystem; prefer a
+   single linter to avoid duplicate noise.
+
+**Why:** Matches “no unnecessary dependencies,” preserves a green local/CI
+gate, and avoids placeholder E2E that would invent coverage.
+
+## ADR-007 — CircleCI free-tier executor sizing
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Decision:** Use `circleci/node@7.1.0` with `cimg/node:22.14` and explicitly
+set `resource_class: medium` (10 credits/min) instead of the orb default
+`large` (20 credits/min). Stay on CircleCI Free until paid usage is approved.
+
+**Why:** Free plan includes monthly credits with no card required (verified
+2026-12-15 on circleci.com/pricing). Medium is sufficient for current verify
+jobs and conserves credits.

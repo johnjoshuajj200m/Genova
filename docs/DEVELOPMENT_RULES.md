@@ -32,6 +32,15 @@
 - Never fabricate test results.
 - Never mark untested features as completed.
 - Never present placeholders as completed product functionality.
+- Current lint tool is **Oxlint** (not ESLint). Do not add a second linter
+  without an ADR.
+- Playwright is planned but not installed; do not claim E2E coverage yet.
+
+## GitHub / CI
+
+- Remote: `origin` → `https://github.com/johnjoshuajj200m/Genova.git`
+- Do not claim CircleCI operational until a real remote pipeline is green.
+- Setup status and manual steps: `docs/CI_GITHUB_STATUS.md`, `docs/KNOWN_ISSUES.md`
 
 ## Database
 

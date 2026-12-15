@@ -52,11 +52,12 @@ security controls.
 ## Stack (current)
 
 - Frontend: React, TypeScript, Vite, Tailwind CSS
-- Tests: Vitest, React Testing Library (Playwright planned later)
-- Lint/format: Oxlint, Prettier
+- Tests: Vitest, React Testing Library (Playwright planned later — ADR-006)
+- Lint/format: Oxlint, Prettier (ESLint not used — ADR-006)
 - Planned backend: Cloudflare Workers, D1, R2 (not activated in Milestone 0)
-- CI: CircleCI config present; do not claim operational until a real pipeline succeeds
-- VCS: Git + GitHub
+- CI: CircleCI config on GitHub `main`; project link + green pipeline still required
+- VCS: Git + GitHub (`johnjoshuajj200m/Genova`)
+- Remote/CI notes: `docs/CI_GITHUB_STATUS.md`, `docs/KNOWN_ISSUES.md`
 
 ## Documentation map
 
