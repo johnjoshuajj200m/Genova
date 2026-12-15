@@ -84,6 +84,141 @@ export const sampleContinueReading = {
   progressLabel: 'Illustrative progress 34%',
 }
 
+export type CommunityPost = {
+  id: string
+  authorName: string
+  handle: string
+  portraitSrc: string
+  body: string
+  timeLabel: string
+  bookId?: string
+  imageSrc?: string
+  likeCount: number
+  commentCount: number
+}
+
+export type FollowingUpdate = {
+  id: string
+  kind: 'chapter' | 'publication' | 'author_update' | 'discussion' | 'community'
+  actorName: string
+  portraitSrc: string
+  title: string
+  body: string
+  timeLabel: string
+  bookId?: string
+}
+
+export const sampleCommunityPosts: CommunityPost[] = [
+  {
+    id: 'post-1',
+    authorName: sampleAuthors[0]!.displayName,
+    handle: 'amina.okoro',
+    portraitSrc: sampleAuthors[0]!.portraitSrc,
+    body: 'Chapter 4 of Letters from the Orange Grove is up. If you annotate diaspora romance, I’d love to hear how you mark distance on the page.',
+    timeLabel: '2h',
+    bookId: 'sample-book-1',
+    likeCount: 24,
+    commentCount: 6,
+  },
+  {
+    id: 'post-2',
+    authorName: 'Adaeze Nwosu (sample)',
+    handle: 'adaeze.reads',
+    portraitSrc: sampleAuthors[2]!.portraitSrc,
+    body: 'Soft Armour made me pause on the bus. Essays that treat the body as a home you are still furnishing.',
+    timeLabel: '5h',
+    bookId: 'sample-book-3',
+    likeCount: 41,
+    commentCount: 11,
+  },
+  {
+    id: 'post-3',
+    authorName: sampleAuthors[1]!.displayName,
+    handle: 'kofi.maps',
+    portraitSrc: sampleAuthors[1]!.portraitSrc,
+    body: 'Starting a discussion: what maps do you trust in queer speculative fiction? Night Market Cartography is my current answer.',
+    timeLabel: 'Yesterday',
+    bookId: 'sample-book-2',
+    likeCount: 18,
+    commentCount: 9,
+  },
+  {
+    id: 'post-4',
+    authorName: 'Jordan Mensah (sample)',
+    handle: 'jordan.pages',
+    portraitSrc: sampleAuthors[5]!.portraitSrc,
+    body: 'Recommendation circle: if you loved Salt on the Mango Leaf, try Two Chairs, One Mango Tree for a quieter aftertaste.',
+    timeLabel: 'Yesterday',
+    bookId: 'sample-book-12',
+    likeCount: 33,
+    commentCount: 4,
+  },
+  {
+    id: 'post-5',
+    authorName: sampleAuthors[4]!.displayName,
+    handle: 'esi.harbour',
+    portraitSrc: sampleAuthors[4]!.portraitSrc,
+    body: 'Harbour notes from Cape Coast — Tide Against the Fort drafts are living in the margins of the colonial archive this week.',
+    timeLabel: '2d',
+    bookId: 'sample-book-10',
+    imageSrc: '/images/covers/tide-fort.jpg',
+    likeCount: 57,
+    commentCount: 14,
+  },
+]
+
+export const sampleFollowingUpdates: FollowingUpdate[] = [
+  {
+    id: 'follow-1',
+    kind: 'chapter',
+    actorName: sampleAuthors[0]!.displayName,
+    portraitSrc: sampleAuthors[0]!.portraitSrc,
+    title: 'New chapter from an author you follow',
+    body: 'Letters from the Orange Grove — Chapter 4 published (sample).',
+    timeLabel: '1h',
+    bookId: 'sample-book-1',
+  },
+  {
+    id: 'follow-2',
+    kind: 'publication',
+    actorName: sampleAuthors[4]!.displayName,
+    portraitSrc: sampleAuthors[4]!.portraitSrc,
+    title: 'Publication update',
+    body: 'Tide Against the Fort is now in the sample catalogue.',
+    timeLabel: '4h',
+    bookId: 'sample-book-10',
+  },
+  {
+    id: 'follow-3',
+    kind: 'author_update',
+    actorName: sampleAuthors[2]!.displayName,
+    portraitSrc: sampleAuthors[2]!.portraitSrc,
+    title: 'Author update',
+    body: 'Naledi shared process notes on Soft Armour’s essay sequence.',
+    timeLabel: 'Yesterday',
+    bookId: 'sample-book-3',
+  },
+  {
+    id: 'follow-4',
+    kind: 'discussion',
+    actorName: 'Annotating diaspora romance (sample)',
+    portraitSrc: sampleAuthors[1]!.portraitSrc,
+    title: 'Community you follow',
+    body: 'New replies in the diaspora romance annotation circle.',
+    timeLabel: 'Yesterday',
+  },
+  {
+    id: 'follow-5',
+    kind: 'community',
+    actorName: sampleAuthors[5]!.displayName,
+    portraitSrc: sampleAuthors[5]!.portraitSrc,
+    title: 'Reader you follow',
+    body: 'Ifeanyi saved Woven Stories to a public collection.',
+    timeLabel: '2d',
+    bookId: 'sample-book-9',
+  },
+]
+
 export const sampleThreads: SampleThread[] = [
   {
     id: 'thread-1',
