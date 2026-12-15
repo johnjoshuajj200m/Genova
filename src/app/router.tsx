@@ -24,12 +24,15 @@ import { ExplorePage } from '@/features/landing/ExplorePage'
 import { LandingPage } from '@/features/landing/LandingPage'
 import { StaticInfoPage } from '@/features/legal/StaticInfoPage'
 import { MemberBookshelfPage } from '@/features/member/MemberBookshelfPage'
+import { MemberCommunityPage } from '@/features/member/MemberCommunityPage'
 import { MemberDiscoverPage } from '@/features/member/MemberDiscoverPage'
 import { MemberFollowingPage } from '@/features/member/MemberFollowingPage'
 import { MemberGroupsPage } from '@/features/member/MemberGroupsPage'
 import { MemberHomePage } from '@/features/member/MemberHomePage'
 import { MemberMessagesPage } from '@/features/member/MemberMessagesPage'
 import { MemberProfilePage } from '@/features/member/MemberProfilePage'
+import { MemberReadPage } from '@/features/member/MemberReadPage'
+import { MemberSettingsPage } from '@/features/member/MemberSettingsPage'
 import { MemberShell } from '@/features/member/MemberShell'
 import {
   WireframeAccountRecoveryPage,
@@ -118,11 +121,14 @@ export function AppRouter() {
         <Route path="app" element={<MemberShell />}>
           <Route index element={<MemberHomePage />} />
           <Route path="discover" element={<MemberDiscoverPage />} />
+          <Route path="community" element={<MemberCommunityPage />} />
           <Route path="bookshelf" element={<MemberBookshelfPage />} />
           <Route path="following" element={<MemberFollowingPage />} />
           <Route path="groups" element={<MemberGroupsPage />} />
           <Route path="messages" element={<MemberMessagesPage />} />
           <Route path="profile" element={<MemberProfilePage />} />
+          <Route path="settings" element={<MemberSettingsPage />} />
+          <Route path="read/:bookId" element={<MemberReadPage />} />
         </Route>
         <Route path="studio" element={<CreatorShell />}>
           <Route index element={<CreatorDashboardPage />} />
