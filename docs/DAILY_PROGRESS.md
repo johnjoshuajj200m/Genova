@@ -13,7 +13,7 @@
 - Health-only `workers/api`, `wrangler.jsonc` env.dev / env.production, ADR-015.
 - Local verify includes worker typecheck + dry-run.
 
-### Phase 2 (this increment)
+### Phase 2 (`897f67b`, CircleCI **#20** success)
 
 - `workers/api/migrations/0001_init.sql` — identity, catalogue, social, messaging, safety tables.
 - Local `npm run db:migrate:local` applied successfully (56 statements).

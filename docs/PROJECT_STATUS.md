@@ -1,7 +1,7 @@
 ﻿# Project Status — GENOVA
 
 **Current milestone:** Milestone 3 — Phase 1–2 infrastructure & D1 schema  
-**Status:** In progress — Phase 1 remote CI green (pipeline **#19** / `6e41cc8`); Phase 2 schema pending this push  
+**Status:** Phase 1–2 complete + remote CI green through pipeline **#20** (`897f67b`); **STOP**  
 **Last updated:** 2026-12-15
 
 ## Active assignment
