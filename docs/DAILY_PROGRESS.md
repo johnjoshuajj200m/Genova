@@ -23,6 +23,8 @@ Public landing unchanged. No Workers/D1/R2/live auth.
 
 `docs/screenshots/m2-*` — home, community, following, bookshelf, reader, signup, mobile.
 
+Docs closeout commit `36761cf` — CircleCI pipeline **#17** **success**. **STOP**.
+
 ## 2026-12-15 — Milestone 2 UI: auth + illustrative member experience (1A)
 
 ### Completed

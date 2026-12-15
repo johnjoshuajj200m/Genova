@@ -1,7 +1,7 @@
 ﻿# Project Status — GENOVA
 
 **Current milestone:** Member experience refinement (shell, discovery, community, bookshelf)  
-**Status:** Complete + remote CI green through pipeline **#16**; docs/screenshots closeout on this commit  
+**Status:** Complete + remote CI green through pipeline **#17** (docs/screenshots closeout `36761cf`)  
 **Last updated:** 2026-12-15
 
 ## Active assignment
@@ -21,7 +21,7 @@ Public landing remains preserved.
 | Search / profile / discover     | Done — pipeline **#15** `bbadc40` |
 | Explicit `/preview-ack` gate    | Done — pipeline **#16** `dd738ad` |
 | Local `npm run verify`          | Passed (23 tests)                 |
-| Screenshots `m2-*`              | Captured                          |
+| Screenshots `m2-*`              | Done — pipeline **#17** `36761cf` |
 | Live auth / Workers             | Blocked — needs approval          |
 
 ## Next
