@@ -393,3 +393,111 @@ export const continueReadingShelf = {
   bookId: sampleContinueReading.bookId,
   meta: `${sampleContinueReading.chapterLabel} · ${sampleContinueReading.progressLabel}`,
 }
+
+export type BookshelfShelfId =
+  'currently-reading' | 'want-to-read' | 'completed' | 'saved' | 'history' | 'collections'
+
+export const bookshelfShelves: {
+  id: BookshelfShelfId
+  title: string
+  description: string
+  bookIds: string[]
+  progress?: Record<string, number>
+}[] = [
+  {
+    id: 'currently-reading',
+    title: 'Currently reading',
+    description: 'In-progress sample titles with illustrative progress.',
+    bookIds: ['sample-book-5', 'sample-book-1', 'sample-book-2'],
+    progress: {
+      'sample-book-5': 34,
+      'sample-book-1': 62,
+      'sample-book-2': 18,
+    },
+  },
+  {
+    id: 'want-to-read',
+    title: 'Want to read',
+    description: 'Queued from Discover and recommendations.',
+    bookIds: ['sample-book-8', 'sample-book-11', 'sample-book-12', 'sample-book-9'],
+  },
+  {
+    id: 'completed',
+    title: 'Completed',
+    description: 'Finished in this preview library.',
+    bookIds: ['sample-book-3', 'sample-book-6'],
+  },
+  {
+    id: 'saved',
+    title: 'Saved books',
+    description: 'Bookmarked covers kept for later.',
+    bookIds: ['sample-book-4', 'sample-book-7', 'sample-book-10'],
+  },
+  {
+    id: 'history',
+    title: 'Reading history',
+    description: 'Recently opened sample chapters.',
+    bookIds: ['sample-book-5', 'sample-book-1', 'sample-book-3', 'sample-book-2'],
+  },
+  {
+    id: 'collections',
+    title: 'Personal collections',
+    description: 'Harbour nights — illustrative curated set.',
+    bookIds: ['sample-book-5', 'sample-book-8', 'sample-book-10', 'sample-book-2'],
+  },
+]
+
+export type SampleChapter = {
+  id: string
+  title: string
+  body: string
+}
+
+export const sampleChaptersByBook: Record<string, SampleChapter[]> = {
+  'sample-book-5': [
+    {
+      id: 'ch-1',
+      title: 'Chapter 1 — Low water',
+      body: 'The tide left a mirror on the Cape Coast sand, and in it Esi thought she saw a name the archive had refused to keep. She walked the jetty with a notebook already damp at the corners, counting lanterns instead of minutes.\n\nSomewhere behind the fort wall, a cartographer she was not supposed to love folded maps that only told the truth after dark.',
+    },
+    {
+      id: 'ch-2',
+      title: 'Chapter 2 — Tide tables',
+      body: 'By the second morning the tide tables felt like correspondence. Each high-water mark was a sentence someone had risked writing. She copied them carefully, then closed the book before the clerk returned.\n\nIllustrative preview text only — not a published chapter.',
+    },
+    {
+      id: 'ch-3',
+      title: 'Chapter 3 — The fort light',
+      body: 'When the fort light swung across the water, the two of them stood apart on purpose. Distance was a language they had learned from the colonial record; tenderness was the dialect they invented anyway.',
+    },
+  ],
+  'sample-book-1': [
+    {
+      id: 'ch-1',
+      title: 'Chapter 1 — Orange blossom',
+      body: 'Lagos arrived in the letter as heat and orange blossom. Berlin answered with train schedules and a careful handwriting that never quite said stay.\n\nSample chapter text for the Genova reading preview.',
+    },
+    {
+      id: 'ch-2',
+      title: 'Chapter 2 — Two clocks',
+      body: 'They kept two clocks on the desk: one for the grove, one for the flat above the Spree. Love, they discovered, was a problem of simultaneous presence.',
+    },
+  ],
+}
+
+export function chaptersForBook(bookId: string): SampleChapter[] {
+  return (
+    sampleChaptersByBook[bookId] ?? [
+      {
+        id: 'ch-1',
+        title: 'Chapter 1 — Opening',
+        body: 'This sample title includes a short reading preview. Full manuscripts will arrive with live publishing.\n\nIllustrative text only — authentication and content servers are not connected.',
+      },
+      {
+        id: 'ch-2',
+        title: 'Chapter 2 — Continuation',
+        body: 'A second sample chapter so navigation and progress controls can be exercised in preview mode.',
+      },
+    ]
+  )
+}
