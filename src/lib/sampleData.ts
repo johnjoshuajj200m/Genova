@@ -164,6 +164,77 @@ export const sampleBooks: SampleBook[] = [
     coverSrc: '/images/covers/salt-on-the-mango-leaf.jpg',
     coverAlt: 'Sample cover for Salt on the Mango Leaf',
   },
+  {
+    id: 'sample-book-7',
+    title: 'Dusk Letters',
+    author: 'Amina Okoro (sample)',
+    authorId: 'sample-author-1',
+    blurb: 'A novella of messages left under orange trees when two women cannot yet say stay.',
+    genre: 'Romance',
+    theme: 'Contemporary African romance',
+    coverSrc: '/images/covers/dusk-letters.jpg',
+    coverAlt: 'Sample cover for Dusk Letters',
+  },
+  {
+    id: 'sample-book-8',
+    title: 'Lantern at the Jetty',
+    author: 'Esi Boateng (sample)',
+    authorId: 'sample-author-5',
+    blurb:
+      'A harbour mystery unfolds when a vanished cartographer leaves only tide tables and a warm lantern.',
+    genre: 'Mystery',
+    theme: 'Mystery and suspense',
+    coverSrc: '/images/covers/lantern-harbour.jpg',
+    coverAlt: 'Sample cover for Lantern at the Jetty',
+  },
+  {
+    id: 'sample-book-9',
+    title: 'Woven Stories',
+    author: 'Naledi Dube (sample)',
+    authorId: 'sample-author-3',
+    blurb:
+      'Twelve short pieces on cloth, kinship and the queer futures threaded through ordinary rooms.',
+    genre: 'Short stories',
+    theme: 'Short stories',
+    coverSrc: '/images/covers/woven-stories.jpg',
+    coverAlt: 'Sample cover for Woven Stories',
+  },
+  {
+    id: 'sample-book-10',
+    title: 'Tide Against the Fort',
+    author: 'Esi Boateng (sample)',
+    authorId: 'sample-author-5',
+    blurb:
+      'Historical fiction recovering loves that the colonial archive tried to erase along the Cape Coast.',
+    genre: 'Historical fiction',
+    theme: 'African queer literature',
+    coverSrc: '/images/covers/tide-fort.jpg',
+    coverAlt: 'Sample cover for Tide Against the Fort',
+  },
+  {
+    id: 'sample-book-11',
+    title: 'Rain on the Night Market',
+    author: 'Kofi Mensah (sample)',
+    authorId: 'sample-author-2',
+    blurb:
+      'Suspense through Accra after midnight—puddles, neon stalls and a map that should not exist.',
+    genre: 'Mystery',
+    theme: 'Mystery and suspense',
+    coverSrc: '/images/covers/rain-market.jpg',
+    coverAlt: 'Sample cover for Rain on the Night Market',
+  },
+  {
+    id: 'sample-book-12',
+    title: 'Two Chairs, One Mango Tree',
+    author: 'Ifeanyi Chukwuma (sample)',
+    authorId: 'sample-author-6',
+    blurb:
+      'A quiet romance about waiting under the same tree until courage arrives with the salt breeze.',
+    genre: 'Romance',
+    theme: 'Romance and relationships',
+    coverSrc: '/images/covers/mango-chairs.jpg',
+    coverAlt: 'Sample cover for Two Chairs, One Mango Tree',
+  },
 ]
 
 export const sampleFeaturedBook = sampleBooks[0]!

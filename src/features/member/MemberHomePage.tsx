@@ -1,12 +1,18 @@
 import { useMemo, useState } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { AuthorCard } from '@/components/authors/AuthorCard'
-import { BookCover } from '@/components/books/BookCover'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { BookShelfRow } from '@/components/books/BookShelfRow'
 import { SampleNotice } from '@/components/ui/SampleNotice'
-import { authorById, bookById, sampleFeed, MEMBER_SAMPLE_DISCLAIMER } from '@/lib/sampleMemberData'
-import { sampleAuthors } from '@/lib/sampleData'
+import {
+  bookById,
+  continueReadingShelf,
+  discoveryShelves,
+  MEMBER_SAMPLE_DISCLAIMER,
+  sampleChapterMeta,
+  shelfBooks,
+} from '@/lib/sampleMemberData'
+import { sampleAuthors, sampleBooks } from '@/lib/sampleData'
+import { routes } from '@/lib/routes'
 
 type OutletCtx = { search: string }
 
@@ -14,103 +20,127 @@ export function MemberHomePage() {
   const { search = '' } = useOutletContext<OutletCtx>() || { search: '' }
   const [liked, setLiked] = useState<Record<string, boolean>>({})
   const [saved, setSaved] = useState<Record<string, boolean>>({})
-  const [following, setFollowing] = useState<Record<string, boolean>>({})
 
-  const feed = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    if (!q) return sampleFeed
-    return sampleFeed.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.body.toLowerCase().includes(q) ||
-        (item.authorId && authorById(item.authorId)?.displayName.toLowerCase().includes(q)),
-    )
-  }, [search])
+  const q = search.trim().toLowerCase()
+
+  const shelfRows = useMemo(() => {
+    return discoveryShelves
+      .map((shelf) => {
+        const books = shelfBooks(shelf.id).filter(
+          (b) =>
+            !q ||
+            b.title.toLowerCase().includes(q) ||
+            b.author.toLowerCase().includes(q) ||
+            b.genre.toLowerCase().includes(q) ||
+            b.theme.toLowerCase().includes(q),
+        )
+        return { shelf, books }
+      })
+      .filter((row) => row.books.length > 0)
+  }, [q])
+
+  const continueBook = bookById(continueReadingShelf.bookId)
+  const featuredAuthors = sampleAuthors.slice(0, 4)
+
+  function toggleLike(id: string) {
+    setLiked((s) => ({ ...s, [id]: !s[id] }))
+  }
+
+  function toggleSave(id: string) {
+    setSaved((s) => ({ ...s, [id]: !s[id] }))
+  }
 
   return (
-    <div>
-      <h1 className="text-3xl">Home</h1>
-      <p className="text-charcoal/75 mt-1 text-sm">
-        Community posts, chapters and discussions — literary social preview.
+    <div className="flex flex-col gap-10">
+      <header>
+        <h1 className="font-display text-forest text-3xl">Discover stories</h1>
+        <p className="text-charcoal/75 mt-1 max-w-2xl text-sm">
+          A literary home for African queer publishing — shelves of sample covers for design review.
+          Community posts live under Community; Following stays personal.
+        </p>
+        <SampleNotice className="mt-4" />
+        <p className="text-charcoal/60 mt-2 text-xs">{MEMBER_SAMPLE_DISCLAIMER}</p>
+      </header>
+
+      {q ? (
+        <p className="text-charcoal/70 text-sm" role="status">
+          Filtering shelves for “{search.trim()}” ·{' '}
+          <Link to={routes.memberDiscover} className="text-terracotta">
+            Open Discover
+          </Link>
+        </p>
+      ) : null}
+
+      {!q && continueBook ? (
+        <BookShelfRow
+          id="continue-reading"
+          title="Continue reading"
+          description="Pick up where the preview left off."
+          books={[continueBook]}
+          metaFor={() => continueReadingShelf.meta}
+          liked={liked}
+          saved={saved}
+          onLike={toggleLike}
+          onSave={toggleSave}
+        />
+      ) : null}
+
+      {shelfRows.map(({ shelf, books }) => {
+        const metaFor =
+          shelf.id === 'updated-chapters'
+            ? (book: (typeof books)[number]) => sampleChapterMeta[book.id]
+            : shelf.id === 'most-discussed'
+              ? () => 'Sample discussion activity'
+              : shelf.id === 'trending'
+                ? () => 'Illustrative trend score'
+                : undefined
+        return (
+          <BookShelfRow
+            key={shelf.id}
+            id={shelf.id}
+            title={shelf.title}
+            description={shelf.description}
+            books={books}
+            {...(metaFor ? { metaFor } : {})}
+            liked={liked}
+            saved={saved}
+            onLike={toggleLike}
+            onSave={toggleSave}
+          />
+        )
+      })}
+
+      {!q || featuredAuthors.some((a) => a.displayName.toLowerCase().includes(q)) ? (
+        <section aria-labelledby="featured-authors">
+          <h2 id="featured-authors" className="font-display text-forest text-xl sm:text-2xl">
+            Featured authors
+          </h2>
+          <p className="text-charcoal/65 mt-1 text-sm">Sample portraits from the preview roster.</p>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            {featuredAuthors
+              .filter((a) => !q || a.displayName.toLowerCase().includes(q))
+              .map((author) => (
+                <li key={author.id}>
+                  <AuthorCard author={author} />
+                </li>
+              ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {q && shelfRows.length === 0 ? (
+        <p className="text-charcoal/70 text-sm">
+          No sample books matched. Browse all {sampleBooks.length} catalogue titles in{' '}
+          <Link to={routes.memberDiscover} className="text-terracotta">
+            Discover
+          </Link>
+          .
+        </p>
+      ) : null}
+
+      <p className="text-charcoal/55 text-xs">
+        Like and save stay in this browser preview only — they do not write to a server.
       </p>
-      <SampleNotice className="mt-4" />
-      <p className="text-charcoal/60 mt-2 text-xs">{MEMBER_SAMPLE_DISCLAIMER}</p>
-
-      <ul className="mt-6 flex flex-col gap-4">
-        {feed.map((item) => {
-          const book = item.bookId ? bookById(item.bookId) : undefined
-          const author = item.authorId ? authorById(item.authorId) : undefined
-          return (
-            <li key={item.id}>
-              <Card>
-                <p className="text-terracotta text-xs tracking-wide uppercase">{item.kind}</p>
-                <div className="mt-3 grid gap-4 sm:grid-cols-[7rem_1fr]">
-                  {book ? (
-                    <BookCover book={book} showMeta={false} className="max-w-[7rem]" />
-                  ) : (
-                    <div className="bg-sand aspect-[3/4] max-w-[7rem] rounded-md" aria-hidden />
-                  )}
-                  <div>
-                    <h2 className="text-xl">{item.title}</h2>
-                    <p className="text-charcoal/80 mt-2 text-sm leading-relaxed">{item.body}</p>
-                    {author ? (
-                      <p className="text-charcoal/65 mt-2 text-xs">{author.displayName}</p>
-                    ) : null}
-                    <p className="text-charcoal/50 mt-1 text-xs">{item.timeLabel}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <Button
-                        type="button"
-                        size="md"
-                        variant={liked[item.id] ? 'primary' : 'secondary'}
-                        onClick={() => setLiked((s) => ({ ...s, [item.id]: !s[item.id] }))}
-                      >
-                        {liked[item.id] ? 'Liked' : 'Like'}
-                      </Button>
-                      <Button
-                        type="button"
-                        size="md"
-                        variant="secondary"
-                        onClick={() => setSaved((s) => ({ ...s, [item.id]: !s[item.id] }))}
-                      >
-                        {saved[item.id] ? 'Saved' : 'Save'}
-                      </Button>
-                      {author ? (
-                        <Button
-                          type="button"
-                          size="md"
-                          variant="ghost"
-                          onClick={() =>
-                            setFollowing((s) => ({
-                              ...s,
-                              [author.id]: !s[author.id],
-                            }))
-                          }
-                        >
-                          {following[author.id] ? 'Following' : 'Follow'}
-                        </Button>
-                      ) : null}
-                    </div>
-                    <p className="text-charcoal/55 mt-2 text-xs">
-                      Interactions stay in this browser preview only.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            </li>
-          )
-        })}
-      </ul>
-
-      <section className="mt-10">
-        <h2 className="text-2xl">Suggested authors</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-          {sampleAuthors.slice(0, 2).map((author) => (
-            <li key={author.id}>
-              <AuthorCard author={author} />
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   )
 }

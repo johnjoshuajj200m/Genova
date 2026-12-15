@@ -167,3 +167,94 @@ export function bookById(id: string) {
 export function authorById(id: string) {
   return sampleAuthors.find((a) => a.id === id)
 }
+
+function booksByIds(ids: string[]) {
+  return ids.map((id) => bookById(id)).filter((b): b is NonNullable<typeof b> => Boolean(b))
+}
+
+/** Home discovery shelves — illustrative groupings, not live rankings. */
+export const discoveryShelves = [
+  {
+    id: 'recommended',
+    title: 'Recommended for you',
+    description: 'A personal shelf shaped from sample preferences.',
+    bookIds: ['sample-book-1', 'sample-book-7', 'sample-book-2', 'sample-book-12', 'sample-book-5'],
+  },
+  {
+    id: 'trending',
+    title: 'Trending this week',
+    description: 'Illustrative engagement leaders in the preview catalogue.',
+    bookIds: ['sample-book-2', 'sample-book-11', 'sample-book-8', 'sample-book-1'],
+  },
+  {
+    id: 'popular',
+    title: 'Popular books',
+    description: 'Frequently opened sample titles.',
+    bookIds: ['sample-book-1', 'sample-book-3', 'sample-book-6', 'sample-book-4', 'sample-book-9'],
+  },
+  {
+    id: 'new-releases',
+    title: 'New releases',
+    description: 'Recently added sample covers.',
+    bookIds: [
+      'sample-book-12',
+      'sample-book-11',
+      'sample-book-10',
+      'sample-book-9',
+      'sample-book-8',
+    ],
+  },
+  {
+    id: 'most-discussed',
+    title: 'Most discussed books',
+    description: 'Titles with active sample conversation cards.',
+    bookIds: ['sample-book-1', 'sample-book-3', 'sample-book-2', 'sample-book-5'],
+  },
+  {
+    id: 'romance',
+    title: 'Romance and relationships',
+    description: 'Intimate stories of choosing each other.',
+    bookIds: ['sample-book-1', 'sample-book-7', 'sample-book-12', 'sample-book-2'],
+  },
+  {
+    id: 'african-queer',
+    title: 'African queer literature',
+    description: 'Work centred in African queer lives and histories.',
+    bookIds: ['sample-book-5', 'sample-book-10', 'sample-book-4', 'sample-book-6', 'sample-book-3'],
+  },
+  {
+    id: 'mystery',
+    title: 'Mystery and suspense',
+    description: 'Maps, harbours and night markets.',
+    bookIds: ['sample-book-8', 'sample-book-11', 'sample-book-2'],
+  },
+  {
+    id: 'short-stories',
+    title: 'Short stories',
+    description: 'Compact pieces for a single sitting.',
+    bookIds: ['sample-book-9', 'sample-book-3'],
+  },
+  {
+    id: 'updated-chapters',
+    title: 'Recently updated chapters',
+    description: 'Sample chapter drops from followed creators.',
+    bookIds: ['sample-book-1', 'sample-book-5', 'sample-book-2', 'sample-book-10'],
+  },
+] as const
+
+export function shelfBooks(shelfId: (typeof discoveryShelves)[number]['id']) {
+  const shelf = discoveryShelves.find((s) => s.id === shelfId)
+  return shelf ? booksByIds([...shelf.bookIds]) : []
+}
+
+export const sampleChapterMeta: Record<string, string> = {
+  'sample-book-1': 'Chapter 4 · illustrative',
+  'sample-book-5': 'Chapter 2 · illustrative',
+  'sample-book-2': 'Chapter 6 · illustrative',
+  'sample-book-10': 'Chapter 1 · illustrative',
+}
+
+export const continueReadingShelf = {
+  bookId: sampleContinueReading.bookId,
+  meta: `${sampleContinueReading.chapterLabel} · ${sampleContinueReading.progressLabel}`,
+}
