@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import { BookCover } from '@/components/books/BookCover'
@@ -18,6 +18,7 @@ import {
 import { PreviewBanner } from '@/features/auth/PreviewBanner'
 import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
 import { NotificationsPanel } from '@/features/member/NotificationsPanel'
+import { MemberSearchResults } from '@/features/member/MemberSearchResults'
 import {
   authorById,
   bookById,
@@ -80,6 +81,7 @@ export function MemberShell() {
   const { session, exitPreview } = usePreviewSession()
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
   const [notesOpen, setNotesOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
@@ -100,7 +102,7 @@ export function MemberShell() {
           <Logo variant="mark" to={routes.memberHome} className="h-9 w-9 shrink-0" />
           <span className="font-display text-forest hidden text-lg md:inline">Genova</span>
 
-          <div className="mx-1 hidden min-w-0 flex-1 sm:block">
+          <div className="relative mx-1 hidden min-w-0 flex-1 sm:block">
             <label className="sr-only" htmlFor="member-search">
               Search books, authors, genres and discussions
             </label>
@@ -109,11 +111,25 @@ export function MemberShell() {
               <input
                 id="member-search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value)
+                  setSearchOpen(true)
+                }}
+                onFocus={() => setSearchOpen(true)}
                 placeholder="Search books, authors, genres…"
                 className="border-forest/15 bg-sand/40 placeholder:text-charcoal/45 focus-visible:outline-terracotta w-full rounded-md border py-2 pr-3 pl-9 text-sm"
+                aria-expanded={searchOpen}
+                aria-controls="member-search-results"
               />
             </div>
+            {searchOpen ? (
+              <div
+                id="member-search-results"
+                className="border-forest/15 bg-ivory absolute inset-x-0 top-full z-30 mt-2 max-h-[70vh] overflow-y-auto rounded-md border shadow-sm"
+              >
+                <MemberSearchResults query={search} onNavigate={() => setSearchOpen(false)} />
+              </div>
+            ) : null}
           </div>
 
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
@@ -226,7 +242,13 @@ export function MemberShell() {
               <IconClose className="h-5 w-5" />
             </IconButton>
           </div>
-          <MobileSearchResults query={search} onNavigate={() => setMobileSearchOpen(false)} />
+          <div className="flex-1 overflow-y-auto">
+            <MemberSearchResults
+              query={search}
+              compact
+              onNavigate={() => setMobileSearchOpen(false)}
+            />
+          </div>
         </div>
       ) : null}
 
@@ -280,73 +302,6 @@ export function MemberShell() {
           })}
         </ul>
       </nav>
-    </div>
-  )
-}
-
-function MobileSearchResults({ query, onNavigate }: { query: string; onNavigate: () => void }) {
-  const q = query.trim().toLowerCase()
-  const books = useMemo(() => {
-    if (!q) return sampleBooks.slice(0, 4)
-    return sampleBooks.filter(
-      (b) =>
-        b.title.toLowerCase().includes(q) ||
-        b.author.toLowerCase().includes(q) ||
-        b.genre.toLowerCase().includes(q),
-    )
-  }, [q])
-  const authors = useMemo(() => {
-    if (!q) return sampleAuthors.slice(0, 3)
-    return sampleAuthors.filter((a) => a.displayName.toLowerCase().includes(q))
-  }, [q])
-
-  return (
-    <div className="flex-1 overflow-y-auto px-4 py-4">
-      <p className="text-charcoal/55 text-xs">
-        {q ? 'Matching sample catalogue' : 'Suggested from sample catalogue'}
-      </p>
-      <ul className="mt-3 flex flex-col gap-3">
-        {books.map((book) => (
-          <li key={book.id}>
-            <Link
-              to={routes.memberDiscover}
-              className="flex gap-3 no-underline"
-              onClick={onNavigate}
-            >
-              <img
-                src={book.coverSrc}
-                alt=""
-                className="border-forest/10 h-16 w-12 rounded object-cover"
-              />
-              <span>
-                <span className="text-forest block text-sm font-medium">{book.title}</span>
-                <span className="text-charcoal/65 block text-xs">{book.author}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {authors.length > 0 ? (
-        <>
-          <p className="text-charcoal/55 mt-6 text-xs">Authors</p>
-          <ul className="mt-2 flex flex-col gap-2">
-            {authors.map((author) => (
-              <li key={author.id}>
-                <Link
-                  to={routes.memberFollowing}
-                  className="text-forest text-sm no-underline"
-                  onClick={onNavigate}
-                >
-                  {author.displayName}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
-      {q && books.length === 0 && authors.length === 0 ? (
-        <p className="text-charcoal/70 mt-6 text-sm">No sample matches for “{query}”.</p>
-      ) : null}
     </div>
   )
 }

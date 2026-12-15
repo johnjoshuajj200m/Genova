@@ -74,6 +74,12 @@ export function MemberCommunityPage() {
           <p className="text-charcoal/75 mt-1 text-sm">
             A literary social feed — separate from Following. Interactions stay in this browser.
           </p>
+          <p className="text-charcoal/60 mt-1 text-xs">
+            Looking for reading circles?{' '}
+            <Link to={routes.memberGroups} className="text-terracotta">
+              Browse groups
+            </Link>
+          </p>
         </div>
         <Button type="button" size="md" onClick={() => setComposerOpen((v) => !v)}>
           Create post
