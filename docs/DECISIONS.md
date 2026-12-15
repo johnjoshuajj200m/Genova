@@ -166,3 +166,18 @@ implementing authentication or activating Cloudflare Workers/D1/R2.
 
 **Follow-ups require explicit approval:** live auth, Worker API, D1 migrations,
 R2 buckets, payments.
+
+## ADR-013 — Illustrative preview sessions for member UI (no live auth)
+
+**Date:** 2026-12-15  
+**Status:** Accepted
+
+**Decision:** Ship production-quality auth UI and member/creator/admin shells
+using an explicit **illustrative preview session** (`sessionStorage` + banner).
+Do not activate Cloudflare Workers/D1/R2. Do not implement fake Google OAuth —
+keep the control disabled and document requirements in `docs/AUTH_SETUP.md`.
+
+**Why:** Delivers the literary social experience for design review while
+honouring security policy (no client-trusted “logged in” claims).
+
+**Exit:** Live auth still requires a later approved milestone.

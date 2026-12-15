@@ -1,5 +1,29 @@
 # Daily Progress — GENOVA
 
+## 2026-12-15 — Milestone 2 UI: auth + illustrative member experience (1A)
+
+### Completed
+
+- Editorial `/signup`, `/login`, `/recover`, `/verify-email`, `/onboarding`.
+- Disabled Google button + `docs/AUTH_SETUP.md`; ADR-013 preview sessions.
+- Member shell (desktop + mobile), feed, discover, bookshelf, following, groups,
+  messages, notifications, profile.
+- Creator studio upgrades; separate `/admin` console UI with server-role disclaimer.
+- Public landing preserved; header CTAs → Sign up / Log in.
+
+### Verification (local)
+
+```text
+npm run format:check  → pass
+npm run lint          → pass (1 oxlint refresh warning)
+npm run typecheck     → pass
+npm run test          → 9 files / 14 tests passed
+npm run build         → pass
+npm run verify        → exit 0
+```
+
+Remote CircleCI pending after push.
+
 ## 2026-12-15 — CircleCI pipeline #5 recovery (Phase 1)
 
 ### Investigation (actual)

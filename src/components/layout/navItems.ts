@@ -7,19 +7,13 @@ export type AppNavItem = {
   comingSoon?: boolean
 }
 
-export const readerNavItems: AppNavItem[] = [
-  { to: routes.reader, label: 'Home feed' },
-  { href: '#discover', label: 'Discover' },
-  { href: '#authors', label: 'Authors' },
-  { href: '#profile', label: 'Profile' },
-  { label: 'Groups', comingSoon: true },
-  { label: 'Messages', comingSoon: true },
-]
-
 export const creatorNavItems: AppNavItem[] = [
   { to: routes.creator, label: 'Dashboard' },
-  { href: '#books', label: 'Books & drafts' },
+  { href: '#books', label: 'My Books' },
+  { href: '#drafts', label: 'Drafts' },
+  { href: '#published', label: 'Published' },
   { href: '#analytics', label: 'Analytics' },
   { to: routes.createBook, label: 'Create book' },
+  { href: '#settings', label: 'Publication settings' },
   { label: 'Publishing tools', comingSoon: true },
 ]

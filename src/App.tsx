@@ -1,10 +1,13 @@
 import { BrowserRouter } from 'react-router-dom'
 import { AppRouter } from '@/app/router'
+import { PreviewSessionProvider } from '@/features/auth/PreviewSessionContext'
 
 function App() {
   return (
     <BrowserRouter>
-      <AppRouter />
+      <PreviewSessionProvider>
+        <AppRouter />
+      </PreviewSessionProvider>
     </BrowserRouter>
   )
 }

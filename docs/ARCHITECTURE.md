@@ -20,7 +20,10 @@ Browser
         │     reader/         Reader home shell
         │     creator/        Studio dashboard + create book placeholder
         │     legal/          About / privacy / safety copy pages
-        │     wireframes/     Auth + dashboard architecture layouts (no live auth)
+        │     auth/           Signup/login UI + preview session context
+        │     member/         Literary social member shell
+        │     admin/          Admin console UI (not authorization)
+        │     wireframes/     Archived architecture layouts
         ├── lib/              Brand, routes, illustrative sample data
         └── test/             Test helpers
 ```

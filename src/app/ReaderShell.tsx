@@ -1,7 +1,8 @@
+/**
+ * Legacy reader shell kept for reference. Live member experience uses MemberShell.
+ */
 import { Outlet } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
-import { AppNav } from '@/components/layout/AppNav'
-import { readerNavItems } from '@/components/layout/navItems'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
 import { routes } from '@/lib/routes'
@@ -15,15 +16,14 @@ export function ReaderShell() {
             <Logo variant="mark" to={routes.home} />
             <div className="hidden sm:block">
               <p className="font-display text-forest text-lg">Genova</p>
-              <p className="text-charcoal/70 text-xs">Reader</p>
+              <p className="text-charcoal/70 text-xs">Reader (legacy)</p>
             </div>
           </div>
-          <ButtonLink to={routes.creator} variant="secondary">
-            Creator Studio
+          <ButtonLink to={routes.memberHome} variant="secondary">
+            Member home
           </ButtonLink>
         </Container>
       </header>
-      <AppNav items={readerNavItems} ariaLabel="Reader sections" />
       <main id="main-content" className="flex-1">
         <Outlet />
       </main>

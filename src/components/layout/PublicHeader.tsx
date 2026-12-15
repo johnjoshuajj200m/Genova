@@ -28,14 +28,11 @@ export function PublicHeader() {
           <NavLink to={routes.about} className={navLinkClass}>
             About
           </NavLink>
-          <NavLink to={routes.reader} className={navLinkClass}>
-            Reader
+          <NavLink to={routes.login} className={navLinkClass}>
+            Log in
           </NavLink>
-          <NavLink to={routes.creator} className={navLinkClass}>
-            Studio
-          </NavLink>
-          <ButtonLink to={routes.explore} size="md">
-            Explore Stories
+          <ButtonLink to={routes.signup} size="md">
+            Sign up
           </ButtonLink>
         </nav>
         <button
@@ -64,14 +61,11 @@ export function PublicHeader() {
             <NavLink to={routes.about} className={navLinkClass} onClick={() => setOpen(false)}>
               About
             </NavLink>
-            <NavLink to={routes.reader} className={navLinkClass} onClick={() => setOpen(false)}>
-              Reader
+            <NavLink to={routes.login} className={navLinkClass} onClick={() => setOpen(false)}>
+              Log in
             </NavLink>
-            <NavLink to={routes.creator} className={navLinkClass} onClick={() => setOpen(false)}>
-              Studio
-            </NavLink>
-            <ButtonLink to={routes.explore} onClick={() => setOpen(false)}>
-              Explore Stories
+            <ButtonLink to={routes.signup} onClick={() => setOpen(false)}>
+              Sign up
             </ButtonLink>
           </Container>
         </nav>

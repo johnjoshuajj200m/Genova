@@ -73,8 +73,8 @@ export function CreatorDashboardPage() {
       <section id="books" className="border-sand bg-sand/25 border-t py-10">
         <Container>
           <SectionHeading
-            title="Books and drafts"
-            description="Sample manuscripts with cover thumbnails for studio layout review."
+            title="My Books"
+            description="Sample manuscripts with cover thumbnails. You only see illustrative titles you “own” in this preview."
           />
           <ul className="mt-6 grid gap-4">
             {sampleBooks.slice(0, 4).map((book, index) => (
@@ -87,13 +87,45 @@ export function CreatorDashboardPage() {
                       <p className="text-charcoal/70 mt-1 text-sm">
                         {index === 0 ? 'Published (sample)' : 'Draft (sample)'} · {book.genre}
                       </p>
+                      <p className="text-charcoal/55 mt-1 text-xs">
+                        Chapters · Comments · Engagement — UI stubs until the API ships.
+                      </p>
                     </div>
-                    <span className="text-charcoal/55 text-sm">Editing tools coming later</span>
+                    <span className="text-charcoal/55 text-sm">Local preview</span>
                   </div>
                 </Card>
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section id="drafts" className="py-10">
+        <Container>
+          <h2 className="text-2xl">Drafts</h2>
+          <p className="text-charcoal/75 mt-2 text-sm">
+            {sampleBooks.slice(1, 4).length} illustrative drafts — not stored on a server.
+          </p>
+        </Container>
+      </section>
+
+      <section id="published" className="border-sand border-t py-10">
+        <Container>
+          <h2 className="text-2xl">Published books</h2>
+          <p className="text-charcoal/75 mt-2 text-sm">
+            1 sample published title in this preview catalogue.
+          </p>
+        </Container>
+      </section>
+
+      <section id="settings" className="border-sand bg-sand/25 border-t py-10">
+        <Container>
+          <h2 className="text-2xl">Publication settings</h2>
+          <p className="text-charcoal/75 mt-2 max-w-2xl text-sm">
+            Visibility defaults, pen name and notification preferences will sync from your account
+            when authentication is activated. Analytics above are labelled illustrative and are not
+            production statistics.
+          </p>
         </Container>
       </section>
     </div>

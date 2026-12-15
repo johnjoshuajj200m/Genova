@@ -1,81 +1,33 @@
-# Route Map — GENOVA
+﻿# Route Map — GENOVA
 
-## Current (Milestone 1 — live shells)
+## Public
 
-| Path             | Shell   | Notes                         |
-| ---------------- | ------- | ----------------------------- |
-| `/`              | Public  | Landing                       |
-| `/explore`       | Public  | Sample bookstore grid         |
-| `/about`         | Public  | Static info                   |
-| `/privacy`       | Public  | Static info                   |
-| `/safety`        | Public  | Static info                   |
-| `/app`           | Reader  | Illustrative reader shell     |
-| `/studio`        | Creator | Illustrative studio dashboard |
-| `/studio/create` | Creator | Create-book placeholder       |
+| Path                                                        | Notes                      |
+| ----------------------------------------------------------- | -------------------------- |
+| `/`                                                         | Landing (preserved)        |
+| `/explore`                                                  | Sample bookstore           |
+| `/about` `/privacy` `/safety`                               | Static info                |
+| `/auth-setup`                                               | What real auth requires    |
+| `/signup` `/login` `/recover` `/verify-email` `/onboarding` | Auth UI to preview session |
 
-## Architecture wireframes (Phase 2 — no live auth)
+## Member (illustrative preview session required)
 
-| Path                             | Purpose                          |
-| -------------------------------- | -------------------------------- |
-| `/wireframes`                    | Index of architecture wireframes |
-| `/wireframes/register`           | Registration layout              |
-| `/wireframes/login`              | Login layout                     |
-| `/wireframes/password-recovery`  | Password recovery layout         |
-| `/wireframes/email-verification` | Email verification layout        |
-| `/wireframes/account-recovery`   | Account recovery layout          |
-| `/wireframes/onboarding`         | Post-verify onboarding layout    |
-| `/wireframes/dashboard`          | Desktop authenticated app shell  |
-| `/wireframes/dashboard-mobile`   | Mobile authenticated app shell   |
+| Path             | Notes                       |
+| ---------------- | --------------------------- |
+| `/app`           | Home feed                   |
+| `/app/discover`  | Catalogue                   |
+| `/app/bookshelf` | Library                     |
+| `/app/following` | Following                   |
+| `/app/groups`    | Groups                      |
+| `/app/messages`  | Messages                    |
+| `/app/profile`   | Profile                     |
+| `/studio`        | Creator dashboard           |
+| `/studio/create` | Create book (local preview) |
 
-These routes render design-system layouts only. They do **not** create sessions.
+## Admin (UI only — not authorization)
 
-## Planned authenticated routes (not implemented)
+`/admin/*` — overview, users, publications, reports, verification, safety, analytics, settings.
 
-| Path                         | Purpose                                   |
-| ---------------------------- | ----------------------------------------- |
-| `/signup` `/login`           | Live auth (replace wireframes when ready) |
-| `/verify-email`              | Verification                              |
-| `/recover`                   | Password / account recovery               |
-| `/onboarding`                | First-run                                 |
-| `/app`                       | Home feed                                 |
-| `/app/discover`              | Discovery                                 |
-| `/app/bookshelf`             | Library / progress                        |
-| `/app/following`             | Following feed                            |
-| `/app/groups`                | Groups                                    |
-| `/app/groups/:id`            | Group detail                              |
-| `/app/messages`              | Inbox (accepted threads)                  |
-| `/app/messages/requests`     | Message requests                          |
-| `/app/messages/:threadId`    | Conversation                              |
-| `/app/notifications`         | Notifications                             |
-| `/app/profile`               | Own profile settings                      |
-| `/app/u/:handle`             | Public profile                            |
-| `/app/books/:bookId`         | Book page                                 |
-| `/app/books/:bookId/c/:ch`   | Chapter reader                            |
-| `/studio`                    | Creator dashboard                         |
-| `/studio/books`              | Books & drafts                            |
-| `/studio/books/:id`          | Book manage                               |
-| `/studio/books/:id/chapters` | Chapter editor                            |
-| `/studio/analytics`          | Analytics                                 |
-| `/studio/earnings`           | Future — not built                        |
+## Archive wireframes
 
-## Navigation architecture
-
-### Desktop authenticated shell
-
-- **Top bar:** logo, global search, messages, notifications, avatar
-- **Left sidebar:** Home, Discover, Bookshelf, Following, Groups, Messages, My Profile, Creator Studio
-- **Centre:** primary feed / page
-- **Right sidebar:** Continue reading, suggested authors, trending, recently published
-
-### Mobile authenticated shell
-
-- Compact top bar (logo + search + overflow)
-- Single column content
-- Bottom nav: Home, Discover, Library, Messages, Profile
-- Studio via Profile / dedicated entry
-
-## CTA mapping (public → auth)
-
-Public header/footer should eventually deep-link Sign up / Log in to live auth
-routes. Until implementation approval, public CTAs may link to wireframes with
-clear “architecture preview” labelling.
+`/wireframes/*` retained for architecture reference.

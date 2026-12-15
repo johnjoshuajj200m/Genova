@@ -2,7 +2,7 @@ import type { InputHTMLAttributes } from 'react'
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
-  hint?: string
+  hint?: string | undefined
 }
 
 export function Input({ label, hint, id, className = '', ...props }: InputProps) {

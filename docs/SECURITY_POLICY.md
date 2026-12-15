@@ -17,11 +17,13 @@ community. **Never assume frontend restrictions provide security.**
 - Moderation tooling
 - Secure file access (no open private R2 buckets)
 
-## Current baseline (Milestone 1 / Phase 2 docs)
+## Current baseline (Milestone 2 UI preview)
 
 - Secrets are not embedded in frontend source.
 - `.env` files are gitignored; `.env.example` contains non-secret placeholders only.
-- No live authentication; wireframes must not pretend to authenticate.
+- No live authentication. Member UI uses labelled **illustrative preview sessions** only
+  (see ADR-013). Google OAuth control is disabled until Worker setup (`docs/AUTH_SETUP.md`).
+- Admin console UI does not grant privileges; server-side roles are mandatory later.
 - Cloudflare resources are not activated for production data.
 - CircleCI is linked; do not store production secrets in CI until an approved milestone.
 
