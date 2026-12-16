@@ -1,5 +1,22 @@
 ﻿# Daily Progress — GENOVA
 
+## 2026-12-16 — Milestone 4: remote `genova-dev` migration verified
+
+### Remote schema
+
+- `0001_init.sql` applied on `genova-dev` (`9b1d1da9-6536-4104-afae-e6cae24a85c8`) at `2026-12-16 00:12:12`.
+- Migration list: no pending migrations.
+- Application tables: **22/22** present; named indexes present; `PRAGMA foreign_key_check` clean; row counts empty.
+- `genova-prod` not migrated. No Worker deploy. Existing Worker `genova` untouched.
+
+### Docs / CI
+
+Documentation updated after verification; local `npm run verify` then push — record CircleCI below when green.
+
+### STOP
+
+Await approval before `genova-prod` migration or live authentication.
+
 ## 2026-12-15 — Milestone 3 Phase 1–2 (Workers + D1 schema)
 
 ### Audit

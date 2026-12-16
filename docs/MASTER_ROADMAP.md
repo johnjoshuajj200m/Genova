@@ -51,10 +51,9 @@ pseudonymous-capable accounts and server-side authorization boundaries.
 
 ## Milestone 3 — Real backend, Cloudflare infrastructure & authentication (in progress)
 
-**Phase 1–2 (this boundary):** Workers health scaffold (`genova-api`), Wrangler
-`dev`/`production` D1 bindings, versioned `0001_init.sql`, free-tier cost posture
-(ADR-015, `docs/INFRASTRUCTURE_PLAN.md`). Remote D1 create blocked on login.
-Live auth deferred until review after schema CI green.
+**Phase 1–2 + M4 schema:** Workers health scaffold (`genova-api`), Wrangler
+`dev`/`production` D1 bindings, versioned `0001_init.sql` applied on remote
+`genova-dev` (Workers Free). `genova-prod` not migrated. Live auth still deferred.
 
 **Later phases (require approval):** Phase 3 auth, Phase 4 authorization,
 Phase 5 R2, Phase 6 frontend session switch-over.

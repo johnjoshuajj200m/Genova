@@ -1,29 +1,35 @@
 ﻿# Project Status — GENOVA
 
-**Current milestone:** Milestone 3 — Phase 1–2 infrastructure & D1 schema  
-**Status:** Phase 1–2 complete + remote CI green through pipeline **#21** (`a90667f`); **STOP**  
-**Last updated:** 2026-12-15
+**Current milestone:** Milestone 4 — remote D1 development schema  
+**Status:** `0001_init` applied on remote `genova-dev`; verified; **STOP** before prod migrate / auth  
+**Last updated:** 2026-12-16
 
 ## Active assignment
 
-Scaffold Cloudflare Workers + D1 on the free tier. Ship versioned schema migrations
-locally. **Do not** implement live authentication, create remote D1 without login
-inventory, activate R2, or subscribe to Workers Paid without approval.
+Development D1 schema is live on Cloudflare (Workers Free). Do **not** migrate
+`genova-prod`, deploy `genova-api-*`, activate authentication, or create R2
+without explicit approval. Do **not** modify the existing Worker named `genova`.
 
 ## Checkpoints
 
-| Item                             | Status                                  |
-| -------------------------------- | --------------------------------------- |
-| Infrastructure audit + plan      | Done — `docs/INFRASTRUCTURE_PLAN.md`    |
-| Workers health scaffold          | Done — pipeline **#19** `6e41cc8`       |
-| D1 `0001_init` migration (local) | Done — pipeline **#20** `897f67b`       |
-| Docs status record               | Done — pipeline **#21** `a90667f`       |
-| Remote D1 create                 | **Blocked** — `wrangler login` required |
-| Live auth / OAuth                | Blocked — needs post-schema approval    |
-| R2 / Workers Paid                | Not started — deferred                  |
+| Item                                           | Status                               |
+| ---------------------------------------------- | ------------------------------------ |
+| Remote D1 `genova-dev` / `genova-prod` created | Done                                 |
+| `wrangler.jsonc` real UUIDs                    | Done — pipeline **#23** `5657690`    |
+| Remote migrate `0001_init` on `genova-dev`     | Done — applied `2026-12-16 00:12:12` |
+| Post-migration verification (22 tables)        | Done                                 |
+| Remote migrate `genova-prod`                   | Blocked — needs approval             |
+| Live auth / OAuth                              | Blocked                              |
+| R2 / Workers Paid                              | Not started                          |
+
+## Resources
+
+| Resource      | ID                                                           |
+| ------------- | ------------------------------------------------------------ |
+| Account       | `a8095668d26a41271e86e73a776f6abe`                           |
+| `genova-dev`  | `9b1d1da9-6536-4104-afae-e6cae24a85c8`                       |
+| `genova-prod` | `17ccbdc6-38c8-4bb6-ba50-2054d4585bda` (empty; not migrated) |
 
 ## Next
 
-**STOP** for review. Operator must run `npx wrangler login`, inventory existing D1
-resources, then approve remote `genova-dev` / `genova-prod` creation before Phase 3
-authentication.
+Await approval before production migration or Phase 3 authentication.

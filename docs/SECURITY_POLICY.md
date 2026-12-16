@@ -22,8 +22,8 @@ community. **Never assume frontend restrictions provide security.**
 - Secrets are not embedded in frontend source.
 - `.env` files and `.dev.vars` are gitignored; `.env.example` contains non-secret placeholders only.
 - Worker `genova-api` exists as **health-only** scaffolding (`wrangler.jsonc`, ADR-015).
-- D1 schema migration `0001_init.sql` is applied **locally** in verify; remote D1 databases
-  are not created until authenticated Cloudflare access and inventory approval.
+- D1 schema migration `0001_init.sql` is applied locally in verify and on remote
+  **`genova-dev` only**. `genova-prod` remains unmigrated until approved.
 - No live authentication. Member UI still uses labelled **illustrative preview sessions**
   (ADR-013/014). Google OAuth remains disabled (`docs/AUTH_SETUP.md`).
 - Admin console UI does not grant privileges; `user_roles` is server-trusted only.

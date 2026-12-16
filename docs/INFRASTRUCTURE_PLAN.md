@@ -77,11 +77,12 @@ Private identity vs public face remains separated:
 
 Remote `wrangler d1 create` / deploy requires authenticated Cloudflare access.
 
-**Blocked until the operator runs `npx wrangler login` (or authenticates Cloudflare MCP)** and confirms:
+**Completed:** Account authenticated; `genova-dev` and `genova-prod` created on
+Workers Free; `wrangler.jsonc` UUIDs bound; `0001_init` applied **only** on
+remote `genova-dev` (verified 2026-12-16).
 
-1. Account ID and whether Workers Free is active
-2. No duplicate D1 databases named `genova-dev` / `genova-prod`
-3. Approval to create those two databases on the free plan (no Paid upgrade)
+**Still blocked without approval:** remote migrate `genova-prod`, deploy
+`genova-api-*`, live auth, R2, touching Worker `genova`.
 
 ## Explicitly deferred
 

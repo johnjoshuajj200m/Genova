@@ -4,13 +4,14 @@
 
 Cloudflare D1 is the relational store. Initial migration:
 
-| Item                 | State                                                |
-| -------------------- | ---------------------------------------------------- |
-| Migrations directory | `workers/api/migrations/`                            |
-| Initial migration    | `0001_init.sql`                                      |
-| Local apply          | `npm run db:migrate:local`                           |
-| Remote D1 databases  | **Not created** — blocked on `wrangler login`        |
-| R2 buckets           | Deferred (Phase 5); `media_objects` stores keys only |
+| Item                 | State                                                                            |
+| -------------------- | -------------------------------------------------------------------------------- |
+| Migrations directory | `workers/api/migrations/`                                                        |
+| Initial migration    | `0001_init.sql`                                                                  |
+| Local apply          | `npm run db:migrate:local`                                                       |
+| Remote `genova-dev`  | UUID `9b1d1da9-6536-4104-afae-e6cae24a85c8` — `0001_init` **applied** 2026-12-16 |
+| Remote `genova-prod` | UUID `17ccbdc6-38c8-4bb6-ba50-2054d4585bda` — **not migrated**                   |
+| R2 buckets           | Deferred; `media_objects` stores keys only                                       |
 
 See `docs/INFRASTRUCTURE_PLAN.md` and ADR-015.
 
@@ -80,5 +81,6 @@ plus `books.creator_profile_id`.
 | `dev`        | `genova-dev`  | Local + future remote development                           |
 | `production` | `genova-prod` | Production only — never point local tools at it by accident |
 
-Placeholder `database_id` values in `wrangler.jsonc` must be replaced after remote
-`wrangler d1 create` (requires authentication).
+`wrangler.jsonc` binds the verified remote UUIDs for both environments. Apply
+further migrations to `genova-dev` first; never migrate `genova-prod` without
+explicit approval.
