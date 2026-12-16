@@ -20,9 +20,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "worker:dry-run": "wrangler deploy --dry-run --outdir=.wrangler/dry-run -e dev",
-    "db:migrations:list": "wrangler d1 migrations list genova-dev --local -e dev",
-    "db:migrate:local": "wrangler d1 migrations apply genova-dev --local -e dev",
+    "worker:dry-run": "node scripts/worker-deploy.mjs dev --dry-run",
+    "worker:deploy:dev": "node scripts/worker-deploy.mjs dev",
+    "worker:deploy:production": "node scripts/worker-deploy.mjs production",
+    "db:migrations:list": "wrangler d1 migrations list genova-dev --local -c workers/api/wrangler.jsonc -e dev",
+    "db:migrate:local": "wrangler d1 migrations apply genova-dev --local -c workers/api/wrangler.jsonc -e dev",
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm run typecheck:worker && npm run test && npm run build && npm run worker:dry-run && npm run db:migrate:local"
   },
   "dependencies": {

@@ -2,12 +2,12 @@
 
 ## Open
 
-| ID     | Severity | Issue                    | Notes                                                                                                                                |
-| ------ | -------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| KI-002 | Info     | Playwright not installed | Original roadmap lists Playwright; deferred until UI flows exist. Recommendation: Milestone 1+.                                      |
-| KI-003 | Info     | Cloudflare partial       | D1 `genova-dev` migrated; `genova-api` identity code local-only (not deployed). R2 unused. Worker `genova` separate — do not modify. |
-| KI-004 | Info     | ESLint not installed     | Vite 8 scaffold uses Oxlint; Prettier covers formatting. Recommendation: keep Oxlint for now (see ADR-006).                          |
-| KI-005 | Info     | `gh` CLI missing locally | Optional; GitHub work used `git` + REST API.                                                                                         |
+| ID     | Severity | Issue                    | Notes                                                                                                                                                                                                                                           |
+| ------ | -------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| KI-002 | Info     | Playwright not installed | Original roadmap lists Playwright; deferred until UI flows exist. Recommendation: Milestone 1+.                                                                                                                                                 |
+| KI-003 | Medium   | Cloudflare partial       | D1 `genova-dev` migrated. Worker `genova` was Git-deployed with API source before ADR-017 (builds now disabled; its content/rollback state unverified). A stray top-level Worker `genova-api` exists with 0 D1 bindings (untouched). R2 unused. |
+| KI-004 | Info     | ESLint not installed     | Vite 8 scaffold uses Oxlint; Prettier covers formatting. Recommendation: keep Oxlint for now (see ADR-006).                                                                                                                                     |
+| KI-005 | Info     | `gh` CLI missing locally | Optional; GitHub work used `git` + REST API.                                                                                                                                                                                                    |
 
 ## Resolved
 

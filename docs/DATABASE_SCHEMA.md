@@ -81,6 +81,6 @@ plus `books.creator_profile_id`.
 | `dev`        | `genova-dev`  | Local + future remote development                           |
 | `production` | `genova-prod` | Production only — never point local tools at it by accident |
 
-`wrangler.jsonc` binds the verified remote UUIDs for both environments. Apply
+`workers/api/wrangler.jsonc` binds the verified remote UUIDs for both environments. Apply
 further migrations to `genova-dev` first; never migrate `genova-prod` without
 explicit approval.

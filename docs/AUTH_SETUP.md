@@ -11,8 +11,12 @@ Do not put secrets in `VITE_*` variables.
   **illustrative preview session** via `/preview-ack`.
 - The “Continue with Google” control remains **disabled**.
 - No emails are sent.
-- Worker code (undeployed) exposes local identity routes documented below;
-  `/health` reports `auth: identity_local`.
+- Worker code exposes identity routes documented below, but they are **off by
+  default**: `AUTH_ENABLED="false"` in `workers/api/wrangler.jsonc` (both
+  environments), and the deploy guard refuses configs with it set to anything
+  else. When disabled the routes return 404; when enabled but D1 is missing they
+  return 503. `/health` reports `auth: disabled|enabled` and `d1: bound|missing`
+  (503 when missing).
 
 ## Milestone 3A Worker endpoints (local / undeployed)
 

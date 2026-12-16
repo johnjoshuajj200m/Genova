@@ -1,9 +1,9 @@
-# Historical example — active config is repo-root wrangler.jsonc (ADR-015).
+# Historical example — active config is workers/api/wrangler.jsonc (ADR-015, ADR-017).
 # Do not commit secrets. Use .dev.vars locally and Worker secrets in deploy.
 
 name = "genova-api"
 main = "workers/api/src/index.ts"
 compatibility_date = "2026-12-15"
 
-# See wrangler.jsonc env.dev / env.production for D1 bindings.
+# See workers/api/wrangler.jsonc env.dev / env.production for D1 bindings.
 # R2 remains deferred until Phase 5.

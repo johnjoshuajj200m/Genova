@@ -13,14 +13,16 @@ approval.
 
 ## Checkpoints
 
-| Item                                            | Status                         |
-| ----------------------------------------------- | ------------------------------ |
-| Remote `genova-dev` schema `0001_init`          | Done                           |
-| Identity foundation (local Worker code + tests) | Done — pending commit approval |
-| Deploy `genova-api-dev`                         | Blocked                        |
-| SPA live auth cutover                           | Blocked                        |
-| Google OAuth / email delivery                   | Out of scope (3A)              |
-| `genova-prod` migrate                           | Blocked                        |
+| Item                                            | Status                          |
+| ----------------------------------------------- | ------------------------------- |
+| Remote `genova-dev` schema `0001_init`          | Done                            |
+| Identity foundation (local Worker code + tests) | Done — pending commit approval  |
+| Deployment config repair (ADR-017)              | Done locally — pending review   |
+| Deploy `genova-api-dev`                         | Blocked (needs approval)        |
+| Stray top-level Worker `genova-api` (0 D1)      | Exists; untouched; decide later |
+| SPA live auth cutover                           | Blocked                         |
+| Google OAuth / email delivery                   | Out of scope (3A)               |
+| `genova-prod` migrate                           | Blocked                         |
 
 ## Resources
 

@@ -10,6 +10,7 @@ function envWith(db: D1Database, overrides: Partial<GenovaEnv> = {}): GenovaEnv 
   return {
     DB: db,
     APP_ENV: 'development',
+    AUTH_ENABLED: 'true',
     CORS_ORIGINS: 'http://localhost:5173',
     SESSION_TTL_SECONDS: '3600',
     ...overrides,

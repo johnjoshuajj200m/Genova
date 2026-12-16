@@ -35,6 +35,9 @@ jobs:
           name: Typecheck
           command: npm run typecheck
       - run:
+          name: Typecheck Worker
+          command: npm run typecheck:worker
+      - run:
           name: Unit tests
           command: npm run test
       - run:

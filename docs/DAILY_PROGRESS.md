@@ -1,5 +1,26 @@
 ﻿# Daily Progress — GENOVA
 
+## 2026-12-16 — Deployment configuration repair (local, uncommitted)
+
+### Incident (record)
+
+- The Cloudflare Worker `genova` is Git-connected to this repository (Workers Builds, `npm run build` then `npx wrangler deploy` from `/`). Earlier notes saying `genova` was "untouched" were **wrong**.
+- Root `wrangler.jsonc` (added in `6e41cc8`) had a deployable top-level `name`/`main`, so Git builds deployed the API source under the Worker name `genova` (name overridden by Cloudflare). Auto-builds for `genova` were then disabled manually in the dashboard.
+- A later manual `wrangler deploy` (no `-e`) created a stray top-level Worker `genova-api` with **0 D1 bindings**; `/health` still said `"d1":"bound"` (hardcoded). It has not been modified or deleted.
+
+### Repair (ADR-017)
+
+- API config moved to `workers/api/wrangler.jsonc`: only explicit `dev` / `production` environments; no top-level `name`/`main`/bindings. `dev` binds `DB` to `genova-dev` (`9b1d1da9-…`). UUIDs unchanged.
+- Root `wrangler.jsonc` is now a non-deployable tripwire (also stops Wrangler auto-configuring this Vite project under the name `genova`).
+- `AUTH_ENABLED="false"` in both environments; auth routes return 404 unless it is exactly `"true"`, and 503 when D1 is missing. `/health` checks the real `env.DB` and returns 503 when absent.
+- `scripts/worker-deploy.mjs` + `scripts/worker-guard.mjs`: only `genova-api-dev` / `genova-api-production`; no `--name`; refuses CI/Git-build env; production needs an explicit confirmation variable.
+- A local dry-run (`npm run worker:dry-run`) proves bundling and config only. It does **not** prove a remote deploy would succeed.
+- No deploy, no remote D1 writes, no migrations, no `genova-prod` access, no change to `genova` or `genova-api`.
+
+### STOP
+
+Await review before commit/push. Deploying `genova-api-dev` needs separate approval.
+
 ## 2026-12-16 — Milestone 3A: identity foundation (local, uncommitted)
 
 ### Implemented (Worker source only)

@@ -1,53 +1,15 @@
 /**
- * Genova API Worker — Milestone 3 Phase 1 scaffolding.
- * Remote D1 database_id values are the verified Cloudflare UUIDs for
- * genova-dev / genova-prod (Workers Free). Secrets: use .dev.vars /
- * `wrangler secret put` — never commit them.
+ * DEPLOY TRIPWIRE — this file is deliberately NOT deployable (ADR-017).
+ *
+ * It declares no `name`, no `main` and no `assets`, so `wrangler deploy` run from
+ * the repository root fails. It also exists so Wrangler does not auto-detect this
+ * Vite project and auto-configure a deploy named after package.json ("genova"),
+ * which is how the existing Worker `genova` was reached from Git builds.
+ *
+ * The API configuration lives in workers/api/wrangler.jsonc and is deployed only
+ * through scripts/worker-deploy.mjs. Do not add a name, entry point or assets
+ * here without an approved decision (see docs/DECISIONS.md ADR-017).
  */
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "genova-api",
-  "main": "workers/api/src/index.ts",
   "compatibility_date": "2026-12-15",
-  "compatibility_flags": [],
-  "observability": {
-    "enabled": true,
-    "traces": {
-      "enabled": true,
-    },
-  },
-  "env": {
-    "dev": {
-      "name": "genova-api-dev",
-      "vars": {
-        "APP_ENV": "development",
-        "CORS_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
-        "SESSION_TTL_SECONDS": "604800",
-      },
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "genova-dev",
-          "database_id": "9b1d1da9-6536-4104-afae-e6cae24a85c8",
-          "migrations_dir": "workers/api/migrations",
-        },
-      ],
-    },
-    "production": {
-      "name": "genova-api-production",
-      "vars": {
-        "APP_ENV": "production",
-        "CORS_ORIGINS": "",
-        "SESSION_TTL_SECONDS": "604800",
-      },
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "genova-prod",
-          "database_id": "17ccbdc6-38c8-4bb6-ba50-2054d4585bda",
-          "migrations_dir": "workers/api/migrations",
-        },
-      ],
-    },
-  },
 }

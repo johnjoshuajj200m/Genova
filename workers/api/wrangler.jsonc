@@ -1,0 +1,68 @@
+/**
+ * Genova API Worker — ACTIVE deployment configuration (ADR-017).
+ *
+ * Always select an environment explicitly. This file intentionally has NO
+ * top-level `name`, `main` or bindings, so a deploy without `-e` fails instead
+ * of creating a stray Worker. Use the guarded scripts:
+ *
+ *   npm run worker:dry-run          (local build check only; proves nothing remote)
+ *   npm run worker:deploy:dev       (genova-api-dev only)
+ *   npm run worker:deploy:production (genova-api-production; extra confirmation)
+ *
+ * Worker names are fixed here and re-checked by scripts/worker-guard.mjs.
+ * Never override them with `--name`. The separate Worker `genova` must never be
+ * targeted from this repository's API config.
+ *
+ * Paths below are relative to THIS file. D1 database_id values are the verified
+ * Cloudflare UUIDs. AUTH_ENABLED stays "false" until live auth is approved.
+ * Secrets: use .dev.vars / `wrangler secret put` — never commit them.
+ */
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": [],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+    },
+  },
+  "env": {
+    "dev": {
+      "name": "genova-api-dev",
+      "main": "src/index.ts",
+      "vars": {
+        "APP_ENV": "development",
+        "AUTH_ENABLED": "false",
+        "CORS_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
+        "SESSION_TTL_SECONDS": "604800",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "genova-dev",
+          "database_id": "9b1d1da9-6536-4104-afae-e6cae24a85c8",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+    "production": {
+      "name": "genova-api-production",
+      "main": "src/index.ts",
+      "vars": {
+        "APP_ENV": "production",
+        "AUTH_ENABLED": "false",
+        "CORS_ORIGINS": "",
+        "SESSION_TTL_SECONDS": "604800",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "genova-prod",
+          "database_id": "17ccbdc6-38c8-4bb6-ba50-2054d4585bda",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+  },
+}

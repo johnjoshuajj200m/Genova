@@ -69,7 +69,7 @@ Private identity vs public face remains separated:
 
 ## Implementation increments (this boundary)
 
-1. **Scaffold** — install Wrangler, `wrangler.jsonc`, health-only Worker, ADR-015, this plan.
+1. **Scaffold** — install Wrangler, `workers/api/wrangler.jsonc`, health-only Worker, ADR-015, this plan.
 2. **Schema** — versioned SQL migrations, apply **locally**, update `DATABASE_SCHEMA` + security notes.
 3. **Docs / CI** — verify → commit → push → green CircleCI → **STOP**.
 
@@ -78,7 +78,7 @@ Private identity vs public face remains separated:
 Remote `wrangler d1 create` / deploy requires authenticated Cloudflare access.
 
 **Completed:** Account authenticated; `genova-dev` and `genova-prod` created on
-Workers Free; `wrangler.jsonc` UUIDs bound; `0001_init` applied **only** on
+Workers Free; `workers/api/wrangler.jsonc` UUIDs bound; `0001_init` applied **only** on
 remote `genova-dev` (verified 2026-12-16).
 
 **Still blocked without approval:** remote migrate `genova-prod`, deploy

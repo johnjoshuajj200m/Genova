@@ -256,3 +256,39 @@ without breaking existing accounts once the platform allows it.
 
 **Exit:** Identity API remains local/un-deployed until approved; frontend preview
 sessions unchanged.
+
+## ADR-017 — Isolated, guarded API Worker deployment configuration
+
+**Date:** 2026-12-16  
+**Status:** Accepted (implemented locally; pending review)
+
+**Context:** The Worker `genova` is Git-connected to this repository. Root
+`wrangler.jsonc` (ADR-015) had a deployable top-level `name`/`main`, so Git builds
+(`npx wrangler deploy` from `/`) deployed the API source under `genova`
+(Cloudflare overrides the name in Workers Builds). A manual `wrangler deploy`
+without `-e` then created a top-level `genova-api` Worker with no D1 binding,
+and `/health` falsely reported `d1: "bound"`.
+
+**Decision:**
+
+1. API config lives only in `workers/api/wrangler.jsonc`: explicit `dev`
+   (`genova-api-dev`, D1 `genova-dev`) and `production` (`genova-api-production`,
+   D1 `genova-prod`) environments; no top-level `name`, `main` or bindings.
+2. Root `wrangler.jsonc` is a **non-deployable tripwire** (no name/entry/assets).
+   Any config file at the root also stops Wrangler's autoconfig from detecting the
+   Vite app and deploying it under the package name `genova`. It does not stop a
+   deliberate `wrangler deploy <entry>` with explicit arguments.
+3. Deploys go through `scripts/worker-deploy.mjs` using only the stable Wrangler
+   CLI (no unstable APIs). The guard allows exactly the two Worker names and D1
+   UUIDs, rejects `--name`/`-c`/`-e`/`--assets`, refuses CI/Git-build variables
+   and `WRANGLER_CI_OVERRIDE_NAME`, requires `AUTH_ENABLED="false"`, and requires
+   `GENOVA_CONFIRM_PRODUCTION=genova-api-production` for production.
+4. Authentication is off by default (`AUTH_ENABLED`); auth routes fail closed
+   (404 disabled, 503 no D1). `/health` verifies the real binding.
+5. CircleCI tests and builds only; it never deploys and holds no Cloudflare
+   credentials.
+6. A local dry-run is a bundling/config check only, never proof of a remote deploy.
+
+**Consequence:** If `genova` Git builds are ever re-enabled they must use a
+dedicated SPA configuration approved separately; they will not find a deployable
+root config.

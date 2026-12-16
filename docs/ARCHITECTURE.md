@@ -45,7 +45,7 @@ Clients (SPA — preview sessions until approved cutover)
               └── genova-prod       (exists; not migrated)
 ```
 
-Active config: root `wrangler.jsonc`. Migrations: `workers/api/migrations/`.
+Active config: `workers/api/wrangler.jsonc` (explicit `dev` / `production` environments only; no top-level name). Root `wrangler.jsonc` is a non-deployable tripwire (ADR-017). Deploys go only through `scripts/worker-deploy.mjs`. Migrations: `workers/api/migrations/`.
 R2 deferred. Stay on Workers Free. Do not modify the separate Worker named `genova`.
 
 ## Boundaries

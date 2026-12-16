@@ -21,7 +21,7 @@ community. **Never assume frontend restrictions provide security.**
 
 - Secrets are not embedded in frontend source.
 - `.env` files and `.dev.vars` are gitignored; `.env.example` contains non-secret placeholders only.
-- Worker `genova-api` exists as **health-only** scaffolding (`wrangler.jsonc`, ADR-015).
+- Worker config lives in `workers/api/wrangler.jsonc` (ADR-015, ADR-017). Auth routes fail closed: 404 unless `AUTH_ENABLED` is exactly `"true"` (set `"false"` in both environments), 503 when D1 is missing. A stray top-level `genova-api` Worker (no D1) exists from an earlier mistaken deploy; it is not modified here.
 - D1 schema migration `0001_init.sql` is applied locally in verify and on remote
   **`genova-dev` only**. `genova-prod` remains unmigrated until approved.
 - No live authentication. Member UI still uses labelled **illustrative preview sessions**
