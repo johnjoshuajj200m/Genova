@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ButtonLink } from '@/components/ui/Button'
 import { SampleNotice } from '@/components/ui/SampleNotice'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
+import { usePreviewSession } from '@/features/auth/usePreviewSession'
 import { MEMBER_SAMPLE_DISCLAIMER } from '@/lib/sampleMemberData'
 import { routes } from '@/lib/routes'
 

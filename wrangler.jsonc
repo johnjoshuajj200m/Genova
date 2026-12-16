@@ -1,8 +1,8 @@
 /**
  * Genova API Worker — Milestone 3 Phase 1 scaffolding.
- * Remote D1 IDs below are local placeholders until `wrangler login` +
- * `wrangler d1 create` (see docs/INFRASTRUCTURE_PLAN.md).
- * Secrets: use .dev.vars / `wrangler secret put` — never commit them.
+ * Remote D1 database_id values are the verified Cloudflare UUIDs for
+ * genova-dev / genova-prod (Workers Free). Secrets: use .dev.vars /
+ * `wrangler secret put` — never commit them.
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -26,8 +26,7 @@
         {
           "binding": "DB",
           "database_name": "genova-dev",
-          // Local-only placeholder UUID — replace after remote `wrangler d1 create genova-dev`
-          "database_id": "00000000-0000-4000-8000-000000000001",
+          "database_id": "9b1d1da9-6536-4104-afae-e6cae24a85c8",
           "migrations_dir": "workers/api/migrations",
         },
       ],
@@ -41,8 +40,7 @@
         {
           "binding": "DB",
           "database_name": "genova-prod",
-          // Local-only placeholder UUID — replace after remote `wrangler d1 create genova-prod`
-          "database_id": "00000000-0000-4000-8000-000000000002",
+          "database_id": "17ccbdc6-38c8-4bb6-ba50-2054d4585bda",
           "migrations_dir": "workers/api/migrations",
         },
       ],

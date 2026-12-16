@@ -16,7 +16,7 @@ import {
   IconUsers,
 } from '@/components/ui/icons'
 import { PreviewBanner } from '@/features/auth/PreviewBanner'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
+import { usePreviewSession } from '@/features/auth/usePreviewSession'
 import { NotificationsPanel } from '@/features/member/NotificationsPanel'
 import { MemberSearchResults } from '@/features/member/MemberSearchResults'
 import {

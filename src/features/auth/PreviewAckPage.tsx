@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { AuthLayout } from '@/features/auth/AuthLayout'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
+import { usePreviewSession } from '@/features/auth/usePreviewSession'
 import { clearPreviewPending, readPreviewPending, type PreviewPending } from '@/lib/previewSession'
 import { routes } from '@/lib/routes'
 

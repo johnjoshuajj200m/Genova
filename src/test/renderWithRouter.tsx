@@ -1,7 +1,7 @@
 import { render, type RenderOptions } from '@testing-library/react'
 import type { ReactElement, ReactNode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { PreviewSessionProvider } from '@/features/auth/PreviewSessionContext'
+import { PreviewSessionProvider } from '@/features/auth/PreviewSessionProvider'
 import {
   clearPreviewPending,
   clearPreviewSession,

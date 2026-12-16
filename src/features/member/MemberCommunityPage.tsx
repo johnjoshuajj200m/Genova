@@ -4,7 +4,7 @@ import { PostActions } from '@/components/social/PostActions'
 import { Button } from '@/components/ui/Button'
 import { SampleNotice } from '@/components/ui/SampleNotice'
 import { TextArea } from '@/components/ui/TextArea'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
+import { usePreviewSession } from '@/features/auth/usePreviewSession'
 import {
   bookById,
   MEMBER_SAMPLE_DISCLAIMER,

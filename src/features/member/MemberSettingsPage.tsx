@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { SampleNotice } from '@/components/ui/SampleNotice'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
+import { usePreviewSession } from '@/features/auth/usePreviewSession'
 import { routes } from '@/lib/routes'
 
 export function MemberSettingsPage() {

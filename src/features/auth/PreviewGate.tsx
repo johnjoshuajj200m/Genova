@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { usePreviewSession } from '@/features/auth/PreviewSessionContext'
+import { usePreviewSession } from '@/features/auth/usePreviewSession'
 import { routes } from '@/lib/routes'
 
 /** Requires an illustrative preview session — not real auth. */
