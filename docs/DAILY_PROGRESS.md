@@ -1,5 +1,19 @@
 ﻿# Daily Progress — GENOVA
 
+## 2026-12-16 — Milestone 3A: identity foundation (local, uncommitted)
+
+### Implemented (Worker source only)
+
+- PBKDF2-SHA-256 password hashing (ADR-016); opaque hashed sessions; secure cookies.
+- Endpoints: `POST /auth/register|login|logout`, `GET /me`.
+- CORS allow-list via `CORS_ORIGINS`; roles from `user_roles` only.
+- Tests: 44 total passing under `npm run verify` (identity unit + integration).
+- No deploy, no remote migrate, no SPA auth cutover, no schema migration.
+
+### STOP
+
+Await approval before commit/push/deploy.
+
 ## 2026-12-16 — Milestone 4: remote `genova-dev` migration verified
 
 ### Remote schema

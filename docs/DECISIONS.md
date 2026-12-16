@@ -227,3 +227,32 @@ credentials, creating paid plans, or deleting unknown existing resources.
 
 **Exit:** Stop before live auth; stop before remote D1 create if account access
 is missing.
+
+## ADR-016 — PBKDF2-SHA-256 for Workers Free password hashing (Milestone 3A)
+
+**Date:** 2026-12-16  
+**Status:** Accepted (amended — versioned hash format)
+
+**Decision:**
+
+1. Hash passwords with Web Crypto **PBKDF2-HMAC-SHA-256** at **100,000**
+   iterations temporarily. Hosted Cloudflare Workers currently **reject**
+   PBKDF2 iteration counts above 100,000 (`NotSupportedError`). OWASP recommends
+   600,000 for PBKDF2-HMAC-SHA-256 — Genova is below that floor while the
+   platform cap and Workers Free **10 ms CPU** limit remain.
+2. Store a **versioned** `password_hash`:
+   `pbkdf2-sha256$v1$<iterations>$<saltHex>$<hashHex>`.
+   Verification reads algorithm/version/iterations from the stored string.
+   Legacy `saltHex:hashHex` (implied 100k) remains verifiable.
+3. `password_algo` column remains `pbkdf2-sha256` for indexing/docs; the
+   versioned string is authoritative for work-factor upgrades.
+4. **Do not deploy** identity hashing to production traffic until either the
+   platform raises the PBKDF2 cap / CPU budget is validated on Paid, or an
+   approved Argon2id path exists. Local tests and undeployed Worker source only.
+
+**Why:** Argon2id is preferred but impractical on Workers Free without paid WASM
+CPU. Versioning the hash enables raising iterations (or switching algorithms)
+without breaking existing accounts once the platform allows it.
+
+**Exit:** Identity API remains local/un-deployed until approved; frontend preview
+sessions unchanged.

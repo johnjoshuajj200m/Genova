@@ -30,13 +30,24 @@ community. **Never assume frontend restrictions provide security.**
 - R2 is not activated; `media_objects` reserves private-by-default metadata.
 - CircleCI must stay green; do not store production secrets in CI yet.
 
-## Authentication & sessions (planned)
+## Authentication & sessions
 
-1. Passwords hashed with a modern KDF (e.g. Argon2id) on the server only.
-2. Session identifiers stored server-side; rotatable on privilege change.
-3. Email verification before elevated social/publishing powers.
-4. Password reset and recovery tokens hashed at rest, single-use, short TTL.
-5. Neutral responses on login/reset to reduce account enumeration where practical.
+1. Passwords hashed on the server with **PBKDF2-SHA-256** at **100k iterations**
+   (temporary). Format:
+   `pbkdf2-sha256$v1$<iterations>$<saltHex>$<hashHex>` (ADR-016). Verification
+   uses the **stored** iteration count. Legacy `salt:hash` remains accepted.
+2. **Security limitation:** 100k is below OWASP’s 600k PBKDF2-HMAC-SHA-256
+   recommendation; hosted Workers currently cap PBKDF2 at 100k, and Workers Free
+   has a **10 ms CPU** limit that may not absorb stronger KDFs. Prefer Argon2id
+   or a higher PBKDF2 work factor when the platform/plan allows.
+3. **Deployment restriction:** Do not serve production auth traffic on this KDF
+   until the limitation is accepted explicitly or upgraded.
+4. Opaque session tokens in `HttpOnly; Secure; SameSite=None` cookies; only
+   SHA-256 token hashes stored in `sessions`.
+5. Email verification before elevated social/publishing powers (delivery not in 3A).
+6. Password reset token tables exist; reset/email flows not activated in 3A.
+7. Neutral login failures (`Invalid email or password.`) to reduce enumeration.
+8. Roles from `user_roles` only — never from client headers/body.
 
 ## Authorization
 

@@ -1,35 +1,35 @@
 ﻿# Project Status — GENOVA
 
-**Current milestone:** Milestone 4 — remote D1 development schema  
-**Status:** `0001_init` applied on remote `genova-dev`; verified; **STOP** before prod migrate / auth  
+**Current milestone:** Milestone 3A — identity foundation (local)  
+**Status:** Implemented + local `npm run verify` green; **STOP** — not committed/deployed  
 **Last updated:** 2026-12-16
 
 ## Active assignment
 
-Development D1 schema is live on Cloudflare (Workers Free). Do **not** migrate
-`genova-prod`, deploy `genova-api-*`, activate authentication, or create R2
-without explicit approval. Do **not** modify the existing Worker named `genova`.
+Worker identity module (register/login/logout/me, PBKDF2, hashed sessions) for
+**local development and tests only**. Do **not** deploy Workers, migrate
+`genova-prod`, wire the SPA to live auth, or touch Worker `genova` without
+approval.
 
 ## Checkpoints
 
-| Item                                           | Status                               |
-| ---------------------------------------------- | ------------------------------------ |
-| Remote D1 `genova-dev` / `genova-prod` created | Done                                 |
-| `wrangler.jsonc` real UUIDs                    | Done — pipeline **#23** `5657690`    |
-| Remote migrate `0001_init` on `genova-dev`     | Done — applied `2026-12-16 00:12:12` |
-| Post-migration verification (22 tables)        | Done                                 |
-| Remote migrate `genova-prod`                   | Blocked — needs approval             |
-| Live auth / OAuth                              | Blocked                              |
-| R2 / Workers Paid                              | Not started                          |
+| Item                                            | Status                         |
+| ----------------------------------------------- | ------------------------------ |
+| Remote `genova-dev` schema `0001_init`          | Done                           |
+| Identity foundation (local Worker code + tests) | Done — pending commit approval |
+| Deploy `genova-api-dev`                         | Blocked                        |
+| SPA live auth cutover                           | Blocked                        |
+| Google OAuth / email delivery                   | Out of scope (3A)              |
+| `genova-prod` migrate                           | Blocked                        |
 
 ## Resources
 
-| Resource      | ID                                                           |
-| ------------- | ------------------------------------------------------------ |
-| Account       | `a8095668d26a41271e86e73a776f6abe`                           |
-| `genova-dev`  | `9b1d1da9-6536-4104-afae-e6cae24a85c8`                       |
-| `genova-prod` | `17ccbdc6-38c8-4bb6-ba50-2054d4585bda` (empty; not migrated) |
+| Resource      | ID                                                  |
+| ------------- | --------------------------------------------------- |
+| Account       | `a8095668d26a41271e86e73a776f6abe`                  |
+| `genova-dev`  | `9b1d1da9-6536-4104-afae-e6cae24a85c8`              |
+| `genova-prod` | `17ccbdc6-38c8-4bb6-ba50-2054d4585bda` (unmigrated) |
 
 ## Next
 
-Await approval before production migration or Phase 3 authentication.
+Await approval to commit/push 3A, then separately approve deploy or SPA wiring.

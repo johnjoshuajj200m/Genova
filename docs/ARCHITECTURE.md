@@ -34,20 +34,19 @@ sample covers/authors/hero art under `public/images/`. Build output is `dist/`.
 Authenticated product architecture (modules, schema, security, roadmap) is
 documented in `docs/PRODUCT_ARCHITECTURE.md`. Wireframes: `/wireframes`.
 
-## Backend (Milestone 3 Phase 1–2 scaffolding)
+## Backend (Milestone 3A identity foundation — local)
 
 ```text
-Clients (SPA — preview sessions until Phase 6)
-  └── workers/api  (Cloudflare Worker: health-only for now)
+Clients (SPA — preview sessions until approved cutover)
+  └── workers/api  (source: health + identity routes; not deployed in 3A)
+        ├── /auth/register | /auth/login | /auth/logout | /me
         └── D1 binding DB
-              ├── genova-dev        (Wrangler env: dev)
-              └── genova-prod       (Wrangler env: production)
+              ├── genova-dev        (schema applied; identity writes when API runs)
+              └── genova-prod       (exists; not migrated)
 ```
 
 Active config: root `wrangler.jsonc`. Migrations: `workers/api/migrations/`.
-R2 and live authentication are deferred (see `docs/INFRASTRUCTURE_PLAN.md`,
-ADR-015). Stay on Workers Free; do not create paid resources without approval.
-Remote D1 create requires authenticated `wrangler login`.
+R2 deferred. Stay on Workers Free. Do not modify the separate Worker named `genova`.
 
 ## Boundaries
 

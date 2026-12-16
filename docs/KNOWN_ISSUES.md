@@ -2,12 +2,12 @@
 
 ## Open
 
-| ID     | Severity | Issue                    | Notes                                                                                                       |
-| ------ | -------- | ------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| KI-002 | Info     | Playwright not installed | Original roadmap lists Playwright; deferred until UI flows exist. Recommendation: Milestone 1+.             |
-| KI-003 | Info     | Cloudflare not activated | Example config only; no Workers/D1/R2 resources created.                                                    |
-| KI-004 | Info     | ESLint not installed     | Vite 8 scaffold uses Oxlint; Prettier covers formatting. Recommendation: keep Oxlint for now (see ADR-006). |
-| KI-005 | Info     | `gh` CLI missing locally | Optional; GitHub work used `git` + REST API.                                                                |
+| ID     | Severity | Issue                    | Notes                                                                                                                                |
+| ------ | -------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| KI-002 | Info     | Playwright not installed | Original roadmap lists Playwright; deferred until UI flows exist. Recommendation: Milestone 1+.                                      |
+| KI-003 | Info     | Cloudflare partial       | D1 `genova-dev` migrated; `genova-api` identity code local-only (not deployed). R2 unused. Worker `genova` separate — do not modify. |
+| KI-004 | Info     | ESLint not installed     | Vite 8 scaffold uses Oxlint; Prettier covers formatting. Recommendation: keep Oxlint for now (see ADR-006).                          |
+| KI-005 | Info     | `gh` CLI missing locally | Optional; GitHub work used `git` + REST API.                                                                                         |
 
 ## Resolved
 

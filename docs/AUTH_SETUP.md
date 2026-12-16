@@ -1,18 +1,39 @@
 # Authentication setup — GENOVA
 
-**Status:** Not activated. UI preview only. Infrastructure scaffolding in progress (ADR-015).
+**Status:** Milestone 3A identity API implemented in Worker **source** (local tests).
+Not deployed. SPA still uses preview sessions only.
 
-This document lists what is required before Google OAuth or email/password
-sessions can work. Do not put secrets in `VITE_*` variables.
+Do not put secrets in `VITE_*` variables.
 
 ## Current product behaviour
 
-- `/signup` and `/login` validate forms in the browser.
-- Successful validation opens an **illustrative preview session** (`sessionStorage`)
-  via `/preview-ack`.
-- The “Continue with Google” control is **disabled** until the items below exist.
-- No passwords are hashed or stored. No emails are sent.
-- Worker health endpoint reports `auth: not_activated`.
+- `/signup` and `/login` (SPA) still validate in the browser and open an
+  **illustrative preview session** via `/preview-ack`.
+- The “Continue with Google” control remains **disabled**.
+- No emails are sent.
+- Worker code (undeployed) exposes local identity routes documented below;
+  `/health` reports `auth: identity_local`.
+
+## Milestone 3A Worker endpoints (local / undeployed)
+
+| Method | Path             | Purpose                                                   |
+| ------ | ---------------- | --------------------------------------------------------- |
+| POST   | `/auth/register` | Create user + profile + `member` role; set session cookie |
+| POST   | `/auth/login`    | Verify password; set session cookie                       |
+| POST   | `/auth/logout`   | Revoke session; clear cookie                              |
+| GET    | `/me`            | Authenticated profile + **DB-derived** roles              |
+
+Passwords: Web Crypto PBKDF2-SHA-256 at **100,000** iterations (temporary;
+ADR-016). Stored as `pbkdf2-sha256$v1$<iterations>$<saltHex>$<hashHex>`;
+legacy `salt:hash` still verifies. **Below OWASP 600k** because hosted Workers
+cap PBKDF2 iterations at 100k and Workers Free CPU is 10 ms/request.
+
+**Deployment restriction:** Identity routes are for local/tests until hashing
+limits are upgraded or explicitly accepted for a controlled deploy. Do not point
+production traffic at this KDF without approval.
+
+Sessions: opaque token cookie; only SHA-256 token hashes in D1. Cookie:
+`HttpOnly; Secure; SameSite=None`.
 
 ## Required for real email/password auth
 

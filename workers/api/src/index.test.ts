@@ -19,7 +19,7 @@ describe('genova-api health Worker', () => {
     expect(response.status).toBe(200)
     const body = (await response.json()) as { status: string; auth: string }
     expect(body.status).toBe('ok')
-    expect(body.auth).toBe('not_activated')
+    expect(body.auth).toBe('identity_local')
   })
 
   it('returns 404 for unknown routes', async () => {
