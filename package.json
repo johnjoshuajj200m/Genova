@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -b --pretty false",
     "typecheck:worker": "tsc -p workers/api/tsconfig.json --pretty false",
+    "typecheck:functions": "tsc -p functions/tsconfig.json --pretty false",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -25,7 +26,7 @@
     "worker:deploy:production": "node scripts/worker-deploy.mjs production",
     "db:migrations:list": "wrangler d1 migrations list genova-dev --local -c workers/api/wrangler.jsonc -e dev",
     "db:migrate:local": "wrangler d1 migrations apply genova-dev --local -c workers/api/wrangler.jsonc -e dev",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run typecheck:worker && npm run test && npm run build && npm run worker:dry-run && npm run db:migrate:local"
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run typecheck:worker && npm run typecheck:functions && npm run test && npm run build && npm run worker:dry-run && npm run db:migrate:local"
   },
   "dependencies": {
     "react": "^19.3.1",

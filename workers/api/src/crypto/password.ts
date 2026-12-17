@@ -16,6 +16,15 @@ export const CURRENT_ITERATIONS = 100_000
 /** Legacy hashes created before the versioned format used this fixed work factor. */
 export const LEGACY_ITERATIONS = 100_000
 
+/**
+ * Precomputed PBKDF2-SHA-256 hash used only when login has no usable stored hash.
+ * Same format and 100_000 iterations as current registration hashes (ADR-016).
+ * Not a user credential: never written to D1, and a match must never create a session.
+ * The plaintext used to produce it is not retained.
+ */
+export const DUMMY_PASSWORD_HASH =
+  'pbkdf2-sha256$v1$100000$7a5e8abdd81c4709a04836cabb5940e8$a381c83e1492aa9f19a340b22189308a877e274558f4ffbd2716dc5b8f3826a5'
+
 const SALT_BYTES = 16
 const KEY_BITS = 256
 const VERSIONED_PREFIX = `${PASSWORD_ALGO}$v${PASSWORD_HASH_VERSION}$`

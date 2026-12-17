@@ -34,18 +34,28 @@ sample covers/authors/hero art under `public/images/`. Build output is `dist/`.
 Authenticated product architecture (modules, schema, security, roadmap) is
 documented in `docs/PRODUCT_ARCHITECTURE.md`. Wireframes: `/wireframes`.
 
-## Backend (Milestone 3A identity foundation — local)
+## Backend (development Worker deployed; authentication disabled)
 
 ```text
 Clients (SPA — preview sessions until approved cutover)
-  └── workers/api  (source: health + identity routes; not deployed in 3A)
+  ├── local Vite: browser `/api/*` -> Vite proxy -> genova-api-dev
+  ├── Preview Pages: browser `/api/*` -> Pages Function -> service binding API
+  │     (binding operational on api-proxy-test.genova-web.pages.dev)
+  ├── Production Pages: no API binding; current `/api/*` still returns SPA HTML
+  └── workers/api  (genova-api-dev live; genova-api-production not deployed)
+        ├── /health
         ├── /auth/register | /auth/login | /auth/logout | /me
+        │     (404 while AUTH_ENABLED is not exactly "true")
         └── D1 binding DB
-              ├── genova-dev        (schema applied; identity writes when API runs)
+              ├── genova-dev        (schema applied; bound to genova-api-dev)
               └── genova-prod       (exists; not migrated)
 ```
 
 Active config: `workers/api/wrangler.jsonc` (explicit `dev` / `production` environments only; no top-level name). Root `wrangler.jsonc` is a non-deployable tripwire (ADR-017). Deploys go only through `scripts/worker-deploy.mjs`. Migrations: `workers/api/migrations/`.
+Development Worker `genova-api-dev` is deployed with identity routes, cookie
+policy, Origin/JSON checks, global errors and login/registration rate-limit
+bindings. Authentication remains disabled. Live session issuance, logout and
+429 responses were not tested. Production Worker and D1 remain unchanged.
 R2 deferred. Stay on Workers Free. Do not modify the separate Worker named `genova`.
 
 ## Boundaries

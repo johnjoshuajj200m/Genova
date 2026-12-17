@@ -57,6 +57,28 @@ describe('real configuration files', () => {
     expect(config.env.production.vars.AUTH_ENABLED).toBe('false')
   })
 
+  it('dev declares the approved login and registration rate limits only', () => {
+    const config = realApiConfig()
+    expect(config.env.dev.ratelimits).toEqual([
+      {
+        name: 'LOGIN_IP_LIMITER',
+        namespace_id: '2101',
+        simple: { limit: 10, period: 60 },
+      },
+      {
+        name: 'REGISTER_IP_LIMITER',
+        namespace_id: '2102',
+        simple: { limit: 5, period: 60 },
+      },
+    ])
+    expect(config.env.production).not.toHaveProperty('ratelimits')
+    expect(config.env.dev.ratelimits[0].namespace_id).toBe('2101')
+    expect(config.env.dev.ratelimits[1].namespace_id).toBe('2102')
+    expect(config.env.dev.ratelimits[0].namespace_id).not.toBe(
+      config.env.dev.ratelimits[1].namespace_id,
+    )
+  })
+
   it('has no top-level name/main, so deploying without -e cannot target a Worker', () => {
     const config = realApiConfig()
     expect(config).not.toHaveProperty('name')
@@ -119,10 +141,25 @@ describe('validateApiConfig rejects unsafe configuration', () => {
     ['auth enabled in production', (c) => (c.env.production.vars.AUTH_ENABLED = 'true')],
     ['route added', (c) => (c.env.dev.routes = ['genova.example/*'])],
     ['second database', (c) => c.env.dev.d1_databases.push({ binding: 'X' })],
+    ['dev rate limits removed', (c) => delete c.env.dev.ratelimits],
+    ['login limit changed', (c) => (c.env.dev.ratelimits[0].simple.limit = 100)],
+    ['register period changed', (c) => (c.env.dev.ratelimits[1].simple.period = 10)],
+    ['rate-limit namespace reused', (c) => (c.env.dev.ratelimits[1].namespace_id = '2101')],
+    [
+      'production rate limits added',
+      (c) => (c.env.production.ratelimits = clone(c.env.dev.ratelimits)),
+    ],
+    ['top-level rate limits', (c) => (c.ratelimits = clone(c.env.dev.ratelimits))],
   ])('rejects %s', (_label, mutate) => {
     const config = clone(realApiConfig())
     mutate(config)
     expect(() => validateApiConfig(config)).toThrow(/Deployment guard/)
+  })
+
+  it('rejects duplicate development rate-limit namespace IDs', () => {
+    const config = clone(realApiConfig())
+    config.env.dev.ratelimits[1].namespace_id = config.env.dev.ratelimits[0].namespace_id
+    expect(() => validateApiConfig(config)).toThrow(/namespace_id values must be unique/)
   })
 
   it('rejects a root tripwire that gains a name or entry point', () => {

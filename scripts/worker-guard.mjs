@@ -57,9 +57,24 @@ const FORBIDDEN_TOP_LEVEL_KEYS = [
   'site',
   'pages_build_output_dir',
   'workers_dev',
+  'ratelimits',
 ]
 
-const ALLOWED_ENV_KEYS = ['name', 'main', 'vars', 'd1_databases']
+const ALLOWED_ENV_KEYS = ['name', 'main', 'vars', 'd1_databases', 'ratelimits']
+
+/** Approved development rate-limit bindings. Production must not declare any. */
+export const APPROVED_DEV_RATELIMITS = [
+  {
+    name: 'LOGIN_IP_LIMITER',
+    namespace_id: '2101',
+    simple: { limit: 10, period: 60 },
+  },
+  {
+    name: 'REGISTER_IP_LIMITER',
+    namespace_id: '2102',
+    simple: { limit: 5, period: 60 },
+  },
+]
 
 /**
  * Parses JSONC (comments + trailing commas). String-aware, so `//` inside a URL string is kept.
@@ -241,6 +256,73 @@ export function validateApiConfig(config) {
     if (db.binding !== 'DB') fail(`env.${envName} D1 binding must be named "DB".`)
     if (db.database_name !== target.d1Name || db.database_id !== target.d1Id) {
       fail(`env.${envName} D1 must be ${target.d1Name} (${target.d1Id}).`)
+    }
+
+    if (envName === 'production') {
+      if ('ratelimits' in block) {
+        fail('env.production must not declare ratelimits.')
+      }
+    } else {
+      validateDevRatelimits(block.ratelimits)
+    }
+  }
+}
+
+/**
+ * Development must declare exactly the approved login and registration limiters.
+ * @param {unknown} ratelimits
+ */
+function validateDevRatelimits(ratelimits) {
+  if (!Array.isArray(ratelimits)) {
+    fail('env.dev.ratelimits must be the approved login and registration bindings.')
+  }
+  if (ratelimits.length !== APPROVED_DEV_RATELIMITS.length) {
+    fail('env.dev.ratelimits must contain exactly the approved login and registration bindings.')
+  }
+
+  const seenNames = new Set()
+  const seenNamespaces = new Set()
+  for (const [index, expected] of APPROVED_DEV_RATELIMITS.entries()) {
+    const binding = ratelimits[index]
+    if (!binding || typeof binding !== 'object') {
+      fail(`env.dev.ratelimits[${index}] must be an object.`)
+    }
+    const extra = Object.keys(binding).filter(
+      (key) => !['name', 'namespace_id', 'simple'].includes(key),
+    )
+    if (extra.length > 0) {
+      fail(`env.dev.ratelimits[${index}] has unapproved keys: ${extra.join(', ')}.`)
+    }
+    if (binding.name !== expected.name) {
+      fail(`env.dev.ratelimits[${index}].name must be "${expected.name}".`)
+    }
+    if (typeof binding.namespace_id !== 'string' || binding.namespace_id.length === 0) {
+      fail(`env.dev.ratelimits[${index}].namespace_id must be a non-empty string.`)
+    }
+    if (seenNames.has(binding.name) || seenNamespaces.has(binding.namespace_id)) {
+      fail('env.dev.ratelimits names and namespace_id values must be unique.')
+    }
+    seenNames.add(binding.name)
+    seenNamespaces.add(binding.namespace_id)
+    if (binding.namespace_id !== expected.namespace_id) {
+      fail(`env.dev.ratelimits[${index}].namespace_id must be "${expected.namespace_id}".`)
+    }
+    if (!binding.simple || typeof binding.simple !== 'object') {
+      fail(`env.dev.ratelimits[${index}].simple must be an object.`)
+    }
+    const simpleExtra = Object.keys(binding.simple).filter(
+      (key) => !['limit', 'period'].includes(key),
+    )
+    if (simpleExtra.length > 0) {
+      fail(`env.dev.ratelimits[${index}].simple has unapproved keys: ${simpleExtra.join(', ')}.`)
+    }
+    if (
+      binding.simple.limit !== expected.simple.limit ||
+      binding.simple.period !== expected.simple.period
+    ) {
+      fail(
+        `env.dev.ratelimits[${index}].simple must be limit ${expected.simple.limit} and period ${expected.simple.period}.`,
+      )
     }
   }
 }

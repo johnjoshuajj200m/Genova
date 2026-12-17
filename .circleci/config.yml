@@ -38,6 +38,9 @@ jobs:
           name: Typecheck Worker
           command: npm run typecheck:worker
       - run:
+          name: Typecheck Pages Functions
+          command: npm run typecheck:functions
+      - run:
           name: Unit tests
           command: npm run test
       - run:

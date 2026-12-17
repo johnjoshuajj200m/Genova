@@ -1,7 +1,9 @@
 # Product Architecture — GENOVA
 
-**Status:** Architecture & wireframes only (Phase 2).  
-**Not implemented:** live authentication, Workers API, D1, R2, payments.  
+**Status:** Product architecture remains the target design. Development API
+Worker `genova-api-dev` and D1 `genova-dev` exist. Authentication remains
+disabled. The SPA still uses preview sessions.  
+**Not implemented:** live authentication, R2, payments.  
 **Prerequisite:** CircleCI pipeline #6 green (`3b65640`).
 
 ## Product definition
@@ -31,20 +33,22 @@ publishing studio attached.
 | Creator Studio     | Authors (also full readers)     | Drafts, publish, covers, analytics, future earnings |
 
 Public landing and brand identity remain as shipped in Milestone 1. Phase 2
-adds authenticated product design without activating backend services.
+added authenticated product design. Development backend services now exist:
+`genova-api-dev`, D1 `genova-dev` and the Preview Pages proxy. Live
+authentication is still disabled.
 
 ## Technology evaluation (keep)
 
-| Technology            | Role                                           | Decision                                    |
-| --------------------- | ---------------------------------------------- | ------------------------------------------- |
-| React 19 + TypeScript | SPA UI                                         | Keep                                        |
-| Vite                  | Build / preview                                | Keep                                        |
-| React Router          | Public, auth, app, studio route trees          | Keep; expand route map                      |
-| Tailwind v4           | Brand tokens (Forest / Ivory / Terracotta / …) | Keep                                        |
-| Cloudflare Workers    | Future API + auth edge                         | Planned; do not activate paid resources yet |
-| Cloudflare D1         | Relational data                                | Planned; schema designed before migrations  |
-| Cloudflare R2         | Covers, chapter assets, avatars                | Planned; signed / mediated access           |
-| CircleCI              | Verify gate on every milestone                 | Mandatory                                   |
+| Technology            | Role                                           | Decision                                                                  |
+| --------------------- | ---------------------------------------------- | ------------------------------------------------------------------------- |
+| React 19 + TypeScript | SPA UI                                         | Keep                                                                      |
+| Vite                  | Build / preview                                | Keep                                                                      |
+| React Router          | Public, auth, app, studio route trees          | Keep; expand route map                                                    |
+| Tailwind v4           | Brand tokens (Forest / Ivory / Terracotta / …) | Keep                                                                      |
+| Cloudflare Workers    | API + auth edge                                | Development Worker `genova-api-dev` deployed; production Worker unchanged |
+| Cloudflare D1         | Relational data                                | `genova-dev` migrated and bound; `genova-prod` unmigrated                 |
+| Cloudflare R2         | Covers, chapter assets, avatars                | Planned; signed / mediated access                                         |
+| CircleCI              | Verify gate on every milestone                 | Mandatory                                                                 |
 
 No unnecessary dependencies for this architecture phase.
 
@@ -66,7 +70,7 @@ apps/web (current SPA)
     auth/            Session helpers (client UX only; server is source of truth)
     validation/      Shared Zod (or equivalent) schemas mirrored server-side
 
-workers/api (future)
+workers/api (development Worker deployed; authentication disabled)
   modules/
     identity/        Accounts, credentials, sessions, email verify
     profiles/        Public vs private profile fields
@@ -78,7 +82,7 @@ workers/api (future)
     billing/         Future coins / earnings (not now)
 ```
 
-## API boundaries (future Worker)
+## API boundaries (Worker)
 
 - All mutating and privileged reads require server-side authorization.
 - Public endpoints expose only fields allowed for anonymous or public profiles.
@@ -86,15 +90,18 @@ workers/api (future)
 - Media downloads go through authorization (signed URLs or Worker proxy), not open R2 buckets.
 - Validation: reject unknown fields; enforce size/rate limits at the edge.
 
-## Authentication strategy (planned)
+## Authentication strategy
 
 1. Email + password registration with email verification before full access.
 2. Pseudonymous **public display name / handle** separate from private account email.
 3. HttpOnly, Secure, SameSite session cookies issued by Worker (no tokens in `localStorage`).
 4. Password recovery and account recovery flows with time-limited, single-use tokens.
 5. Onboarding: choose public identity, privacy defaults, content preferences.
-6. Frontend never “fakes” a logged-in state; until the Worker exists, auth screens
-   remain **architecture wireframes** only.
+6. Frontend never “fakes” a logged-in state. Identity routes exist on
+   `genova-api-dev` and return 404 while `AUTH_ENABLED` is not exactly `"true"`.
+   The SPA still uses illustrative preview sessions. Live session issuance and
+   logout have not been tested. Email verification, recovery and OAuth remain
+   outstanding.
 
 ## Authorization policies (planned)
 

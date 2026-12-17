@@ -1,28 +1,55 @@
 ﻿# Project Status — GENOVA
 
-**Current milestone:** Milestone 3A — identity foundation (local)  
-**Status:** Implemented + local `npm run verify` green; **STOP** — not committed/deployed  
-**Last updated:** 2026-12-16
+**Current milestone:** Milestone 2K — final project documentation alignment  
+**Status:** `genova-api-dev` deployed; Preview proxy operational; **STOP** — not committed  
+**Last updated:** 2026-12-17
 
 ## Active assignment
 
-Worker identity module (register/login/logout/me, PBKDF2, hashed sessions) for
-**local development and tests only**. Do **not** deploy Workers, migrate
-`genova-prod`, wire the SPA to live auth, or touch Worker `genova` without
-approval.
+Development API Worker `genova-api-dev` is live with D1 `genova-dev`, the
+Preview Pages `API` binding, and the Milestone 2G rate-limit bindings.
+Authentication remains disabled. Do **not** enable live authentication,
+migrate `genova-prod`, deploy Pages or production, or touch Worker `genova`
+without approval.
 
 ## Checkpoints
 
-| Item                                            | Status                          |
-| ----------------------------------------------- | ------------------------------- |
-| Remote `genova-dev` schema `0001_init`          | Done                            |
-| Identity foundation (local Worker code + tests) | Done — pending commit approval  |
-| Deployment config repair (ADR-017)              | Done locally — pending review   |
-| Deploy `genova-api-dev`                         | Blocked (needs approval)        |
-| Stray top-level Worker `genova-api` (0 D1)      | Exists; untouched; decide later |
-| SPA live auth cutover                           | Blocked                         |
-| Google OAuth / email delivery                   | Out of scope (3A)               |
-| `genova-prod` migrate                           | Blocked                         |
+| Item                                                           | Status                                                 |
+| -------------------------------------------------------------- | ------------------------------------------------------ |
+| Remote `genova-dev` schema `0001_init`                         | Done                                                   |
+| Identity foundation                                            | Deployed to `genova-api-dev`; live auth still disabled |
+| Deployment config repair (ADR-017)                             | Done                                                   |
+| Preview API proxy (ADR-018)                                    | Operational on Preview `api-proxy-test`                |
+| Request security, timing, errors, cookies (ADR-019 to ADR-022) | Deployed to `genova-api-dev`; auth remains disabled    |
+| Development rate limiting (ADR-023)                            | Implemented and deployed to `genova-api-dev`           |
+| `LOGIN_IP_LIMITER` `2101` / `REGISTER_IP_LIMITER` `2102`       | Live on `genova-api-dev`                               |
+| D1 binding                                                     | `genova-dev` bound on `genova-api-dev`                 |
+| Milestone 2H Preview verification                              | Passed                                                 |
+| Milestone 2J documentation reconciliation                      | Done                                                   |
+| Tests                                                          | 279 passed across 29 files                             |
+| Authentication                                                 | Disabled                                               |
+| Live session issuance, logout and 429 behaviour                | Untested while authentication is disabled              |
+| Namespace account-wide uniqueness                              | Unverified                                             |
+| Production Worker, Pages and D1                                | Unchanged; production Pages has no API binding         |
+| Stray top-level Worker `genova-api` (0 D1)                     | Exists; untouched; decide later                        |
+| SPA live auth cutover                                          | Blocked                                                |
+| Google OAuth / email delivery                                  | Out of scope                                           |
+| `genova-prod` migrate                                          | Blocked                                                |
+| Git commit / push                                              | Awaiting review                                        |
+
+## Live development deployment
+
+| Item           | Value                                                   |
+| -------------- | ------------------------------------------------------- |
+| Worker         | `genova-api-dev`                                        |
+| Version ID     | `4c763cc5-d4d6-43e3-9e09-254a9d053814`                  |
+| Deployment ID  | `91d5ab1e-f0c1-4da7-89fc-4e175e85fe12`                  |
+| Preview        | `https://api-proxy-test.genova-web.pages.dev`           |
+| Preview proxy  | Pages `API` binding operational                         |
+| Direct Worker  | `https://genova-api-dev.johnjoshuajj200.workers.dev`    |
+| D1             | `genova-dev`                                            |
+| Rate limits    | `LOGIN_IP_LIMITER` `2101`; `REGISTER_IP_LIMITER` `2102` |
+| `AUTH_ENABLED` | `"false"`                                               |
 
 ## Resources
 
@@ -34,4 +61,5 @@ approval.
 
 ## Next
 
-Await approval to commit/push 3A, then separately approve deploy or SPA wiring.
+Await review of the aligned documentation. Do not enable authentication or
+deploy production without separate approval.

@@ -248,19 +248,22 @@ is missing.
    versioned string is authoritative for work-factor upgrades.
 4. **Do not deploy** identity hashing to production traffic until either the
    platform raises the PBKDF2 cap / CPU budget is validated on Paid, or an
-   approved Argon2id path exists. Local tests and undeployed Worker source only.
+   approved Argon2id path exists. The hashing code is deployed on
+   `genova-api-dev` with authentication still disabled. Production Worker
+   traffic remains unauthorized.
 
 **Why:** Argon2id is preferred but impractical on Workers Free without paid WASM
 CPU. Versioning the hash enables raising iterations (or switching algorithms)
 without breaking existing accounts once the platform allows it.
 
-**Exit:** Identity API remains local/un-deployed until approved; frontend preview
-sessions unchanged.
+**Exit:** Identity hashing remains blocked for production traffic until
+approved. Frontend preview sessions are unchanged. Development Worker deploy
+does not enable authentication or complete live session testing.
 
 ## ADR-017 — Isolated, guarded API Worker deployment configuration
 
 **Date:** 2026-12-16  
-**Status:** Accepted (implemented locally; pending review)
+**Status:** Accepted (implemented; `genova-api-dev` deployed; production Worker unchanged)
 
 **Context:** The Worker `genova` is Git-connected to this repository. Root
 `wrangler.jsonc` (ADR-015) had a deployable top-level `name`/`main`, so Git builds
@@ -292,3 +295,183 @@ and `/health` falsely reported `d1: "bound"`.
 **Consequence:** If `genova` Git builds are ever re-enabled they must use a
 dedicated SPA configuration approved separately; they will not find a deployable
 root config.
+
+## ADR-018 — Development preview API proxy (Pages Function, same-origin)
+
+**Date:** 2026-12-17  
+**Status:** Accepted (Preview proxy live; production Pages unchanged)
+
+**Context:** The SPA (`genova-web.pages.dev`) and API Worker (`workers.dev`) are on
+different public-suffix domains, so cookies would be third-party. Milestone 1A
+verified that a Pages Function can forward same-origin `/api/*` to a Worker through
+a service binding.
+
+**Decision:**
+
+1. `functions/api/[[path]].ts` forwards `/api` and `/api/*` to the service binding
+   named `API`, stripping the `/api` prefix (`/api` -> `/`, `/api/auth/login` ->
+   `/auth/login`). Method, headers, body and query string are preserved and the
+   Pages host stays in the URL. The Worker's response (status, headers, every
+   `Set-Cookie`, body) is returned untouched. Redirects are not followed.
+2. The binding is configured **only in the Cloudflare dashboard, on the Preview
+   environment**, pointing at `genova-api-dev`. It is not declared in any Wrangler
+   file; the Pages project is not configured through Wrangler (a Pages Wrangler
+   config would become the source of truth and lock dashboard settings).
+3. Where `API` is missing (Production, or Preview before it is configured), the
+   Function fails closed: `503 {"error":"service_unavailable"}`. A thrown binding
+   call returns `502 {"error":"bad_gateway"}` with no details. Paths outside `/api`
+   return `404` and never reach the Worker. It never falls back to a public URL.
+4. `public/_routes.json` (copied into `dist`) is `include: ["/api/*"]`, so static
+   assets never invoke the Function. `wrangler pages functions build` generates the
+   same include list, and a test pins the file.
+5. Not changed: the API Worker, its CORS, cookie `SameSite=None`, `AUTH_ENABLED`
+   (still `"false"`), D1, production resources.
+
+**Consequence:** A Pages deploy ships the Function to Production too (Pages deploys
+one bundle per deployment), where `/api/*` returns 503 until a production binding is
+approved. Same-origin cookies (`SameSite=Lax`), an Origin/CSRF check and the
+frontend API client are later milestones.
+
+**Current state (2026-12-17):** The Preview `API` binding is operational on
+`https://api-proxy-test.genova-web.pages.dev`. Production Pages has no API
+binding. The current production Pages deployment is unchanged and does not
+include the Function, so `/api/*` there still returns SPA HTML. Later
+milestones deployed Origin/JSON checks and development `SameSite=Lax` cookie
+code to `genova-api-dev`. Authentication remains disabled. The SPA still uses
+preview sessions.
+
+## ADR-019 — Origin and JSON checks on authentication POSTs
+
+**Date:** 2026-12-17  
+**Status:** Accepted (deployed to `genova-api-dev`; authentication remains disabled)
+
+**Context:** At the time of this decision, session cookies were still
+`SameSite=None`. CORS does not stop a cross-site form or another
+non-preflighted request from being sent with those cookies. The preview SPA
+calls the API through the same-origin Pages Function, which forwards the
+browser `Origin` header. ADR-022 later set development cookie `SameSite` to
+`Lax`.
+
+**Decision:**
+
+1. After the auth gate, `POST /auth/register`, `POST /auth/login` and
+   `POST /auth/logout` require an `Origin` header. The value must be a well-formed
+   origin and an exact member of the same allow-list used for CORS
+   (`CORS_ORIGINS`). Missing, `null`, malformed, wildcard and untrusted origins
+   return `403 {"error":"forbidden_origin"}`.
+2. Those requests must use `Content-Type: application/json` (an optional charset
+   is allowed). Other types, including `text/plain` and form encodings, return
+   `415 {"error":"unsupported_media_type"}` before the body is read.
+3. The development allow-list keeps the approved localhost origins and adds
+   `https://api-proxy-test.genova-web.pages.dev`. The production frontend origin
+   is not added. Production `CORS_ORIGINS` stays empty.
+4. While `AUTH_ENABLED` is not exactly `"true"`, these routes still return 404
+   and the new checks do not run. `GET /me` and `/health` are unchanged.
+5. Cookie `SameSite` is unchanged in this milestone.
+
+**Consequence:** The checks are deployed on `genova-api-dev`. While
+`AUTH_ENABLED` is not exactly `"true"`, live authentication POSTs still return
+404 and the Origin/JSON checks are not reached.
+
+## ADR-020 — Dummy password verification on login failure
+
+**Date:** 2026-12-17  
+**Status:** Accepted (deployed to `genova-api-dev`; authentication remains disabled)
+
+**Context:** Login returned the generic error immediately when the account was
+missing, suspended or deleted, and only then ran PBKDF2 for other failures. That
+timing difference can reveal whether an email is registered.
+
+**Decision:**
+
+1. Every login that passes input validation runs `verifyPassword` once.
+2. A missing account, or a stored value that is not a parseable password hash,
+   is verified against a precomputed dummy hash. The dummy hash uses
+   PBKDF2-SHA-256 at the current 100,000 iterations and the versioned format.
+   It is not generated per request and is never stored in D1.
+3. A suspended or deleted account with a parseable hash is verified against that
+   stored hash, then rejected with the same generic error, even if the password
+   matches.
+4. `pending_verification` and `active` remain the only statuses that can create
+   a session, matching the previous login rule.
+5. The public failure stays `401 {"error":"Invalid email or password."}`.
+6. Password-hashing parameters are unchanged.
+
+**Limitations:** This removes the early return that skipped PBKDF2. It is not a
+guarantee of constant time. D1 lookup time, a stored hash with a different
+iteration count, session creation on success, Worker scheduling and the Workers
+Free CPU limit can still differ. Unit tests show that derivation runs; they do
+not measure response time.
+
+## ADR-021 — Central API error boundary
+
+**Date:** 2026-12-17  
+**Status:** Accepted (deployed to `genova-api-dev`; authentication remains disabled)
+
+**Decision:**
+
+1. The Worker `fetch` handler catches unexpected exceptions from routing,
+   including D1 failures that handlers rethrow.
+2. Clients receive `500 {"error":"internal_server_error"}` with
+   `Cache-Control: no-store`. The body does not include the exception message,
+   stack, SQL text or internal paths.
+3. CORS headers are applied to that 500 only for an allow-listed Origin.
+   Untrusted origins receive no `Access-Control-Allow-Origin`.
+4. Expected application errors keep their existing status codes and bodies:
+   400, 401, 403, 404, 409 and 415.
+5. Successful `OPTIONS` preflight stays `204` with the existing CORS headers.
+6. Server logs record request id, method, route, error category and timestamp.
+   They do not record exception messages, stacks, cookies, passwords or request
+   bodies.
+
+**Consequence:** The boundary is deployed on `genova-api-dev`. Production Worker
+and Pages remain unchanged.
+
+## ADR-022 — Host-prefixed session cookie and local same-origin proxy
+
+**Date:** 2026-12-17  
+**Status:** Accepted (cookie code deployed to `genova-api-dev`; live issuance untested)
+
+**Decision:**
+
+1. The session cookie name is `__Host-genova_session`. Issue and clear paths set
+   `Path=/`, `HttpOnly`, `Secure`, no `Domain`, and the configured `SameSite`.
+2. `SESSION_COOKIE_SAMESITE` accepts only the exact values `None`, `Lax` and
+   `Strict`. Any other value fails closed with `500 internal_server_error` and
+   sets no cookie.
+3. Development Worker config uses `Lax`. Production config is not changed here;
+   the intended production value is `Lax` after same-origin routing.
+4. Vite proxies `/api` and `/api/*` to the development API Worker so local
+   browser calls stay on the frontend origin. The Pages Function proxy and the
+   Preview-only service binding are unchanged.
+5. Authentication remains disabled. The cookie code is deployed on
+   `genova-api-dev`, but live cookie issuance and logout were not tested.
+
+## ADR-023 — Development Worker IP rate limiting
+
+**Date:** 2026-12-17  
+**Status:** Accepted (deployed to `genova-api-dev`; live 429 untested)
+
+**Decision:**
+
+1. Development Worker `genova-api-dev` binds `LOGIN_IP_LIMITER` (namespace
+   `2101`, 10 requests / 60s) and `REGISTER_IP_LIMITER` (namespace `2102`,
+   5 requests / 60s). Production config declares no rate-limit bindings.
+2. The limiter key is only Cloudflare `CF-Connecting-IP`. `X-Forwarded-For` is
+   ignored.
+3. Login and registration limits run after the auth gate and Origin/JSON checks,
+   and before JSON parsing or password hashing.
+4. An exceeded limit returns `429 {"error":"rate_limited"}`. A missing or
+   invalid IP, a missing binding, or a limiter error returns
+   `503 {"error":"service_unavailable"}`. Both responses use
+   `Cache-Control: no-store` and do not expose the IP, limiter key or internal
+   error.
+5. While `AUTH_ENABLED` is not exactly `"true"`, authentication routes still
+   return 404 and the limiter is not invoked.
+6. The two namespace IDs differ in source. Account-wide uniqueness across the
+   Cloudflare account remains unverified, because no supported read-only
+   namespace inventory exists.
+
+**Consequence:** Bindings are live on `genova-api-dev` version
+`4c763cc5-d4d6-43e3-9e09-254a9d053814`. Live 429 behaviour remains untested
+while authentication is disabled. Limits stay approximate and location-local.

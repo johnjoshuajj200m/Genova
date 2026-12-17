@@ -81,8 +81,14 @@ Remote `wrangler d1 create` / deploy requires authenticated Cloudflare access.
 Workers Free; `workers/api/wrangler.jsonc` UUIDs bound; `0001_init` applied **only** on
 remote `genova-dev` (verified 2026-12-16).
 
+**Development Worker deployed (2026-12-17):** `genova-api-dev` version
+`4c763cc5-d4d6-43e3-9e09-254a9d053814` is live with D1 `genova-dev`.
+Authentication remains disabled. Session issuance, logout and live 429
+behaviour were not tested.
+
 **Still blocked without approval:** remote migrate `genova-prod`, deploy
-`genova-api-*`, live auth, R2, touching Worker `genova`.
+`genova-api-production`, live auth, R2, touching Worker `genova`. Production
+Worker and D1 remain unchanged.
 
 ## Explicitly deferred
 
@@ -90,3 +96,56 @@ remote `genova-dev` (verified 2026-12-16).
 - Role enforcement on API routes (Phase 4)
 - R2 buckets and uploads (Phase 5)
 - Removing preview-session UI (Phase 6 — only after real auth works)
+
+## Development preview API proxy (Milestone 1B)
+
+Same-origin routing for the SPA: browser -> `https://<pages host>/api/*` -> Pages
+Function `functions/api/[[path]].ts` -> service binding `API` -> `genova-api-dev`
+-> D1 `genova-dev`. See ADR-018.
+
+- `/api/*` only is routed to the Function (`public/_routes.json`); static assets are
+  served without invoking it, so they stay free and unlimited.
+- Each API call counts as one Pages Function request against the Workers Free quota
+  (100,000/day, shared); the bound Worker call adds no request fee.
+- The `API` service binding is configured on the Pages Preview environment and
+  points at `genova-api-dev`. Preview
+  `https://api-proxy-test.genova-web.pages.dev` `/api/health` returns Worker
+  JSON with `auth: disabled` and `d1: bound`.
+- Production Pages has no API binding. The current production Pages deployment
+  is unchanged and does not include the Pages Function, so `/api/*` there still
+  returns SPA HTML. If a later Pages deploy ships the Function to Production
+  without a binding, `/api/*` fails closed with `503 service_unavailable`.
+
+## Local same-origin API proxy (Milestone 2D)
+
+`npm run dev` proxies `/api` and `/api/*` from the Vite origin to
+`https://genova-api-dev.johnjoshuajj200.workers.dev`, stripping the `/api`
+prefix. `/apiary` is not proxied. This proxy is local only. It does not replace
+the Pages Function, and it does not change Preview or Production bindings.
+
+Development Worker config sets `SESSION_COOKIE_SAMESITE=Lax`. Production config
+is unchanged; the intended production value is `Lax` once same-origin routing
+exists there. Authentication remains disabled. The cookie code is deployed on
+`genova-api-dev`. Live cookie issuance and logout were not tested.
+
+Local check (no remote resources; local D1 only):
+
+```bash
+npx wrangler dev -c workers/api/wrangler.jsonc -e dev --port 8787
+npm run build
+npx wrangler pages dev dist --service API=genova-api-dev --port 8788
+curl http://127.0.0.1:8788/api/health
+```
+
+## Development rate limiting (Milestone 2G)
+
+`genova-api-dev` binds `LOGIN_IP_LIMITER` (namespace `2101`, 10 requests / 60s)
+and `REGISTER_IP_LIMITER` (namespace `2102`, 5 requests / 60s). Production
+config declares no rate-limit bindings. Account-wide uniqueness of `2101` and
+`2102` remains unverified. While authentication is disabled, login and
+registration return 404 and live 429 behaviour is not exercised.
+
+Preview deploy remains gated on approval:
+`npx wrangler pages deploy dist --project-name genova-web --branch <preview-branch>`.
+The existing Preview at `https://api-proxy-test.genova-web.pages.dev` already
+has the operational `API` binding. Production Pages has no API binding.

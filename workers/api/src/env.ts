@@ -9,4 +9,10 @@ export type GenovaEnv = {
   CORS_ORIGINS?: string
   /** Session lifetime in seconds (default 7 days). */
   SESSION_TTL_SECONDS?: string
+  /** Session cookie SameSite. Only the exact values None, Lax and Strict are accepted. */
+  SESSION_COOKIE_SAMESITE?: string
+  /** Development login limiter: 10 requests per CF-Connecting-IP per 60 seconds. */
+  LOGIN_IP_LIMITER?: RateLimit
+  /** Development registration limiter: 5 requests per CF-Connecting-IP per 60 seconds. */
+  REGISTER_IP_LIMITER?: RateLimit
 }

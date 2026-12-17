@@ -1,5 +1,89 @@
 ﻿# Daily Progress — GENOVA
 
+## 2026-12-17 — Milestone 2K: final project documentation alignment
+
+- Current milestone is 2K. Project status, architecture, roadmap and known-issues docs now match the live development deployment.
+- `genova-api-dev` remains deployed with D1 `genova-dev`, Preview `API` binding, and rate-limit bindings `LOGIN_IP_LIMITER` `2101` / `REGISTER_IP_LIMITER` `2102`.
+- Authentication remains disabled. Live session issuance, logout and 429 testing have not occurred.
+- Namespace account-wide uniqueness remains unverified. Production Worker, Pages and D1 remain unchanged.
+- Historical milestone records are preserved. No commit, push, Pages deploy, D1 change or authentication enablement.
+
+## 2026-12-17 — Milestone 2J: final documentation reconciliation and verification
+
+- Stale current-state docs were updated for the deployed development Worker, Preview proxy, disabled authentication and untested live session/429 behaviour.
+- `typecheck:functions` was added to `npm run verify`.
+- Authentication remains disabled. Production Worker, Pages and D1 were unchanged.
+
+## 2026-12-17 — Milestone 2I: documentation reconciliation and commit preparation
+
+- Status documents now record the approved `genova-api-dev` deploy and the Milestone 2H Preview verification.
+- Authentication remains disabled. Live 429 responses and live session-cookie issuance were not tested.
+- Account-wide uniqueness of rate-limit namespace IDs `2101` and `2102` remains unverified.
+- No commit, push, Pages deploy, D1 change or authentication enablement.
+
+## 2026-12-17 — Milestone 2H: live Preview integration verification
+
+- Preview `https://api-proxy-test.genova-web.pages.dev` was verified against the existing Pages Preview. Pages was not redeployed.
+- `GET /api/health` returned `200` JSON: `service: genova-api`, `status: ok`, `env: development`, `auth: disabled`, `d1: bound`, with `Cache-Control: no-store`.
+- `/`, `/login` and `/app/community` loaded the frontend. Unknown frontend routes received the SPA fallback. `/apiary` stayed on the SPA.
+- API errors through the proxy remained JSON (`404 {"error":"not_found"}`) and did not become SPA HTML.
+- Login and registration through Preview returned 404 while authentication is disabled. Repeated login attempts stayed 404 and did not return 429.
+- Production Worker `genova-api-production` remains undeployed. Production Pages deployment `779a433c-32da-46be-a4f3-5d330fe6cd56` was unchanged.
+- Local checks: format, lint, typechecks, 29 files / 279 tests, production build, Worker dry-run and deployment-guard tests passed.
+
+## 2026-12-17 — Milestone 2G: development Worker rate limiting
+
+- Development Worker config adds login (10/IP/60s) and registration (5/IP/60s) rate-limit bindings keyed only on `CF-Connecting-IP`.
+- Bindings: `LOGIN_IP_LIMITER` namespace `2101`, `REGISTER_IP_LIMITER` namespace `2102`. Production config has no rate-limit bindings.
+- Limits run after the auth gate and Origin/JSON checks, and before password hashing. Exceeded limits return 429. Missing or invalid IP, missing binding, or limiter errors fail closed with 503.
+- Missing or invalid `CF-Connecting-IP` returns `503 {"error":"service_unavailable"}` with `Cache-Control: no-store`. Responses do not expose the IP, limiter key or internal error.
+- Approved deploy to `genova-api-dev` only: deployment `91d5ab1e-f0c1-4da7-89fc-4e175e85fe12`, version `4c763cc5-d4d6-43e3-9e09-254a9d053814`.
+- Both development rate-limit bindings are live on that Worker. D1 remains `genova-dev`. `AUTH_ENABLED` remains `"false"`.
+- Direct Worker `/health` returned `auth: disabled` and `d1: bound`. Auth-disabled login and registration returned 404, so live 429 limiting was not exercised.
+- Production Worker and Pages were unchanged. Account-wide uniqueness of `2101` and `2102` remains unverified.
+
+## 2026-12-17 — Milestone 2D: cookie hardening and local same-origin proxy
+
+- Session cookie renamed to `__Host-genova_session`. `SESSION_COOKIE_SAMESITE` accepts only `None`, `Lax` and `Strict`.
+- Development config uses `Lax`. Production Worker config was not changed. Authentication remains disabled.
+- Vite proxies `/api` and `/api/*` to `genova-api-dev`. The Pages Function proxy is unchanged.
+- No deploy, no Cloudflare dashboard change, no D1 change. Rate limiting and Turnstile were not added.
+
+## 2026-12-17 — Milestone 2D: logging correction and cookie/rate-limit design
+
+- Unexpected-error logs no longer include exception messages. They record request id, method, route, error category and timestamp.
+- Cookie and rate-limit recommendations are design only. Cookie `SameSite`, auth, D1 and Cloudflare settings are unchanged.
+
+## 2026-12-17 — Milestone 2C: global API error handling (local, uncommitted)
+
+- Worker `fetch` catches unexpected exceptions and returns `500 {"error":"internal_server_error"}` with `Cache-Control: no-store`.
+- Client responses do not include exception messages, stacks or SQL details. CORS still applies for allowed origins.
+- Expected 400/401/403/404/409/415 responses and OPTIONS preflight are unchanged.
+- `AUTH_ENABLED` remains `"false"`. Milestones 1B, 2A and 2B preserved. No deploy or Cloudflare changes.
+
+## 2026-12-17 — Milestone 2B: login timing-attack protection (local, uncommitted)
+
+- Login now verifies a password hash for unknown, suspended and deleted accounts before returning the generic 401.
+- Precomputed dummy hash uses PBKDF2-SHA-256 at 100,000 iterations. It is not stored in D1 and cannot create a session.
+- Hashing parameters unchanged. `AUTH_ENABLED` remains `"false"`. Milestones 1B and 2A preserved.
+- No deploy, no Cloudflare changes, no D1 changes.
+
+## 2026-12-17 — Milestone 2A: backend request security (local, uncommitted)
+
+- Authentication POST routes now require an exact allow-listed `Origin` (403) and `Content-Type: application/json` (415) after the auth gate. Invalid JSON stays 400.
+- Development allow-list: existing localhost origins plus `https://api-proxy-test.genova-web.pages.dev`. Production frontend origin not added. Production `CORS_ORIGINS` unchanged.
+- `AUTH_ENABLED` remains `"false"`. Disabled auth still returns 404. Cookie `SameSite=None` unchanged.
+- Milestone 1B proxy files preserved. No deploy, no Cloudflare changes, no D1 changes.
+
+## 2026-12-17 — Milestone 1B: development preview API proxy (local, uncommitted)
+
+- Added `functions/api/[[path]].ts`: forwards `/api` and `/api/*` to service binding `API`, stripping the prefix; preserves method, headers, body, query; returns the Worker response untouched (including `Set-Cookie`). Missing binding -> 503, binding error -> 502, non-`/api` path -> 404.
+- Added `public/_routes.json` (`include: ["/api/*"]`); verified identical to Wrangler's generated routes.
+- Added `tests/functions/` (proxy + routes tests), `functions/tsconfig.json`, `npm run typecheck:functions` (also in `verify` and CircleCI).
+- Verified locally with `wrangler dev` (API) + `wrangler pages dev --service API=genova-api-dev`: `/api`, `/api/`, `/api/health` proxied; static paths and `/apiary` served by the SPA.
+- Unchanged: API Worker, CORS, cookies, auth (still disabled), D1, production settings. No deploy, no Cloudflare changes.
+- Next (needs approval): add the Preview-only `API` binding in the dashboard, then a preview deploy.
+
 ## 2026-12-16 — Deployment configuration repair (local, uncommitted)
 
 ### Incident (record)

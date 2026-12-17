@@ -5,6 +5,7 @@ import { createMemoryD1 } from '../test/memoryD1'
 import type { GenovaEnv } from '../env'
 import { createSessionRecord, findValidSession, revokeSession } from './sessions'
 import { hashToken } from '../crypto/tokens'
+import { TEST_CLIENT_IP, rateLimitBindings } from '../test/rateLimit'
 
 function envWith(db: D1Database, overrides: Partial<GenovaEnv> = {}): GenovaEnv {
   return {
@@ -13,6 +14,8 @@ function envWith(db: D1Database, overrides: Partial<GenovaEnv> = {}): GenovaEnv 
     AUTH_ENABLED: 'true',
     CORS_ORIGINS: 'http://localhost:5173',
     SESSION_TTL_SECONDS: '3600',
+    SESSION_COOKIE_SAMESITE: 'Lax',
+    ...rateLimitBindings(),
     ...overrides,
   }
 }
@@ -24,6 +27,7 @@ async function register(env: GenovaEnv, body: Record<string, string>): Promise<R
       headers: {
         'content-type': 'application/json',
         Origin: 'http://localhost:5173',
+        'CF-Connecting-IP': TEST_CLIENT_IP,
       },
       body: JSON.stringify(body),
     }),
@@ -59,7 +63,10 @@ describe('identity foundation integration', () => {
     const attrs = assertSecureCookieAttributes(setCookie)
     expect(attrs.httpOnly).toBe(true)
     expect(attrs.secure).toBe(true)
-    expect(attrs.sameSite?.toLowerCase()).toBe('none')
+    expect(attrs.sameSite).toBe('Lax')
+    expect(setCookie.startsWith(`${SESSION_COOKIE}=`)).toBe(true)
+    expect(attrs.path).toBe('/')
+    expect(attrs.hasDomain).toBe(false)
   })
 
   it('rejects duplicate email and duplicate handle registration', async () => {
@@ -90,7 +97,11 @@ describe('identity foundation integration', () => {
     const bad = await worker.fetch(
       new Request('https://api.example/auth/login', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          Origin: 'http://localhost:5173',
+          'CF-Connecting-IP': TEST_CLIENT_IP,
+        },
         body: JSON.stringify({ email: baseUser.email, password: 'wrong-password' }),
       }),
       env,
@@ -102,7 +113,11 @@ describe('identity foundation integration', () => {
     const ok = await worker.fetch(
       new Request('https://api.example/auth/login', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          Origin: 'http://localhost:5173',
+          'CF-Connecting-IP': TEST_CLIENT_IP,
+        },
         body: JSON.stringify({ email: baseUser.email, password: baseUser.password }),
       }),
       env,
@@ -139,7 +154,7 @@ describe('identity foundation integration', () => {
 
     const registered = await register(env, baseUser)
     const setCookie = cookieFrom(registered)
-    const token = /genova_session=([^;]+)/.exec(setCookie)?.[1]
+    const token = /__Host-genova_session=([^;]+)/.exec(setCookie)?.[1]
     expect(token).toBeTruthy()
 
     // Client cannot escalate role via header — roles come from user_roles only.
@@ -163,12 +178,16 @@ describe('identity foundation integration', () => {
     const db = createMemoryD1()
     const env = envWith(db)
     const registered = await register(env, baseUser)
-    const token = /genova_session=([^;]+)/.exec(cookieFrom(registered))?.[1]
+    const token = /__Host-genova_session=([^;]+)/.exec(cookieFrom(registered))?.[1]
 
     const logout = await worker.fetch(
       new Request('https://api.example/auth/logout', {
         method: 'POST',
-        headers: { Cookie: `${SESSION_COOKIE}=${token}` },
+        headers: {
+          Cookie: `${SESSION_COOKIE}=${token}`,
+          'content-type': 'application/json',
+          Origin: 'http://localhost:5173',
+        },
       }),
       env,
     )

@@ -1,7 +1,8 @@
 # Authentication setup — GENOVA
 
-**Status:** Milestone 3A identity API implemented in Worker **source** (local tests).
-Not deployed. SPA still uses preview sessions only.
+**Status:** Identity API code is deployed to development Worker `genova-api-dev`.
+Authentication remains disabled (`AUTH_ENABLED="false"`). The SPA still uses
+preview sessions only. Live session issuance and logout were not tested.
 
 Do not put secrets in `VITE_*` variables.
 
@@ -11,14 +12,17 @@ Do not put secrets in `VITE_*` variables.
   **illustrative preview session** via `/preview-ack`.
 - The “Continue with Google” control remains **disabled**.
 - No emails are sent.
-- Worker code exposes identity routes documented below, but they are **off by
-  default**: `AUTH_ENABLED="false"` in `workers/api/wrangler.jsonc` (both
-  environments), and the deploy guard refuses configs with it set to anything
-  else. When disabled the routes return 404; when enabled but D1 is missing they
-  return 503. `/health` reports `auth: disabled|enabled` and `d1: bound|missing`
-  (503 when missing).
+- Worker identity routes are deployed on `genova-api-dev` and remain **off**:
+  `AUTH_ENABLED="false"` in `workers/api/wrangler.jsonc` (both environments),
+  and the deploy guard refuses configs with it set to anything else. When
+  disabled the routes return 404; when enabled but D1 is missing they return 503. `/health` reports `auth: disabled|enabled` and `d1: bound|missing`
+  (503 when missing). Live `/health` on `genova-api-dev` reports
+  `auth: disabled` and `d1: bound`.
+- Preview `https://api-proxy-test.genova-web.pages.dev` reaches that Worker
+  through the Pages `API` binding. Production Pages has no API binding.
+  Production Worker `genova-api-production` and D1 `genova-prod` are unchanged.
 
-## Milestone 3A Worker endpoints (local / undeployed)
+## Identity Worker endpoints (deployed on `genova-api-dev`; authentication disabled)
 
 | Method | Path             | Purpose                                                   |
 | ------ | ---------------- | --------------------------------------------------------- |
@@ -27,17 +31,48 @@ Do not put secrets in `VITE_*` variables.
 | POST   | `/auth/logout`   | Revoke session; clear cookie                              |
 | GET    | `/me`            | Authenticated profile + **DB-derived** roles              |
 
+While authentication is disabled, these routes return 404 on the live
+development Worker. Session issuance and logout are covered by local tests
+only and were not live-tested.
+
 Passwords: Web Crypto PBKDF2-SHA-256 at **100,000** iterations (temporary;
 ADR-016). Stored as `pbkdf2-sha256$v1$<iterations>$<saltHex>$<hashHex>`;
 legacy `salt:hash` still verifies. **Below OWASP 600k** because hosted Workers
 cap PBKDF2 iterations at 100k and Workers Free CPU is 10 ms/request.
 
-**Deployment restriction:** Identity routes are for local/tests until hashing
-limits are upgraded or explicitly accepted for a controlled deploy. Do not point
-production traffic at this KDF without approval.
+**Deployment restriction:** Do not point production traffic at this KDF without
+approval. The development Worker deploy does not enable authentication or
+authorize production use.
 
-Sessions: opaque token cookie; only SHA-256 token hashes in D1. Cookie:
-`HttpOnly; Secure; SameSite=None`.
+Sessions: opaque token cookie; only SHA-256 token hashes in D1. Cookie name:
+`__Host-genova_session`, with `Path=/`, `HttpOnly`, `Secure`, no `Domain`, and
+`SameSite` from `SESSION_COOKIE_SAMESITE`. Only the exact values `None`, `Lax`
+and `Strict` are accepted. Development Worker config uses `Lax`. Production
+Worker config is unchanged. Clearing a cookie repeats the same name and
+attributes with `Max-Age=0`. The cookie code is deployed on `genova-api-dev`.
+Live cookie issuance and logout were not tested.
+
+When authentication is enabled, `POST /auth/register`, `/auth/login` and
+`/auth/logout` require an exact allow-listed `Origin` and
+`Content-Type: application/json` (ADR-019). A rejected origin returns 403; an
+unsupported content type returns 415. The development allow-list is the
+localhost origins plus `https://api-proxy-test.genova-web.pages.dev`. The
+production frontend origin is not included yet. These checks are deployed on
+`genova-api-dev`. While authentication is disabled they are not reached,
+because the routes return 404 first.
+
+Login always runs password verification after input validation, including for
+unknown, suspended and deleted accounts (ADR-020). Failures share one public
+error. The dummy hash is precomputed, uses the current 100,000-iteration
+PBKDF2 parameters, and is never stored as a user credential. Timing
+equalization is partial: it is not a constant-time guarantee.
+
+Development Worker `genova-api-dev` also binds login and registration IP rate
+limits (ADR-023): `LOGIN_IP_LIMITER` namespace `2101` (10 requests / 60s) and
+`REGISTER_IP_LIMITER` namespace `2102` (5 requests / 60s), keyed only on
+`CF-Connecting-IP`. Account-wide uniqueness of those namespace IDs remains
+unverified. While authentication is disabled the limiter is not invoked, so
+live 429 behaviour was not tested.
 
 ## Required for real email/password auth
 
@@ -49,6 +84,10 @@ Sessions: opaque token cookie; only SHA-256 token hashes in D1. Cookie:
 5. D1 tables from `0001_init.sql` (`users`, `user_profiles`, `sessions`, token tables).
 6. Transactional email provider for verification and password reset.
 7. Frontend talks only to the Worker API — never stores session tokens in `localStorage`.
+
+Items 1, 2 and 5 are in place for development. Identity routes and cookie code
+exist on `genova-api-dev`, with authentication still disabled. Email delivery
+and SPA cutover remain outstanding. Live session issuance is not yet tested.
 
 ## Required for Google OAuth
 

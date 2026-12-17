@@ -44,16 +44,24 @@ route map, user flows and `/wireframes/*`.
 `/preview-ack`, illustrative preview sessions, coherent MemberShell, literary
 discovery home, separate Community vs Following, bookshelf + reader, search,
 messaging/notifications UI, creator studio upgrade, separate admin console UI.
-No live auth; no Workers/D1/R2. Public landing preserved.
+At that UI exit, live auth and Workers/D1/R2 were not yet activated. Public
+landing preserved.
 
 **Later (requires approval):** Secure authentication implementation,
 pseudonymous-capable accounts and server-side authorization boundaries.
 
 ## Milestone 3 — Real backend, Cloudflare infrastructure & authentication (in progress)
 
-**Phase 1–2 + M4 schema:** Workers health scaffold (`genova-api`), Wrangler
+**Phase 1–2 + M4 schema:** Initial Workers health scaffold, Wrangler
 `dev`/`production` D1 bindings, versioned `0001_init.sql` applied on remote
-`genova-dev` (Workers Free). `genova-prod` not migrated. Live auth still deferred.
+`genova-dev` (Workers Free). `genova-prod` not migrated.
+
+**Current development state (Milestone 2K):** `genova-api-dev` is deployed with
+identity routes, D1 `genova-dev`, Preview Pages proxy and login/registration
+rate-limit bindings. Authentication remains disabled. Live session issuance,
+logout and 429 testing have not occurred. Namespace account-wide uniqueness
+remains unverified. Production Worker, Pages and D1 remain unchanged. Live
+auth and SPA cutover still deferred.
 
 **Later phases (require approval):** Phase 3 auth, Phase 4 authorization,
 Phase 5 R2, Phase 6 frontend session switch-over.

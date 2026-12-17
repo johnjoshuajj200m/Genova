@@ -5,17 +5,22 @@ const DEFAULT_DEV_ORIGINS = [
   'http://127.0.0.1:5173',
   'http://localhost:4173',
   'http://127.0.0.1:4173',
+  'https://api-proxy-test.genova-web.pages.dev',
 ]
 
+/**
+ * Explicit browser-origin allow-list. Used for credentialed CORS and for the
+ * authentication Origin check. Entries are exact origins; wildcards are ignored.
+ */
 export function parseAllowedOrigins(env: GenovaEnv): string[] {
   const raw = env.CORS_ORIGINS?.trim()
   if (!raw) {
-    return env.APP_ENV === 'production' ? [] : DEFAULT_DEV_ORIGINS
+    return env.APP_ENV === 'production' ? [] : [...DEFAULT_DEV_ORIGINS]
   }
   return raw
     .split(',')
     .map((origin) => origin.trim())
-    .filter(Boolean)
+    .filter((origin) => origin.length > 0 && origin !== '*')
 }
 
 export function corsHeaders(request: Request, env: GenovaEnv): Headers {

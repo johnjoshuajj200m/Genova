@@ -1,5 +1,11 @@
 import type { GenovaEnv } from '../env'
-import { buildClearedSessionCookie, buildSessionCookie, readSessionToken } from '../http/cookies'
+import {
+  buildClearedSessionCookie,
+  buildSessionCookie,
+  parseSessionSameSite,
+  readSessionToken,
+  type SessionSameSite,
+} from '../http/cookies'
 import { json, readJsonBody } from '../http/json'
 import { authenticateUser } from './login'
 import { loadMe } from './me'
@@ -17,6 +23,15 @@ function sessionTtl(env: { SESSION_TTL_SECONDS?: string }): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_SESSION_TTL_SECONDS
 }
 
+/** Fail closed when SameSite is missing or not one of the three allowed values. */
+function sessionSameSite(env: GenovaEnv): SessionSameSite | null {
+  return parseSessionSameSite(env.SESSION_COOKIE_SAMESITE)
+}
+
+function invalidCookieConfig(): Response {
+  return json({ error: 'internal_server_error' }, { status: 500 })
+}
+
 export async function handleRegister(request: Request, env: GenovaEnv): Promise<Response> {
   const body = await readJsonBody<{
     email?: string
@@ -27,6 +42,9 @@ export async function handleRegister(request: Request, env: GenovaEnv): Promise<
   if (!body) {
     return json({ error: 'invalid_json' }, { status: 400 })
   }
+
+  const sameSite = sessionSameSite(env)
+  if (!sameSite) return invalidCookieConfig()
 
   const result = await registerUser(env.DB, {
     email: body.email ?? '',
@@ -56,7 +74,7 @@ export async function handleRegister(request: Request, env: GenovaEnv): Promise<
       headers: {
         'Set-Cookie': buildSessionCookie(session.token, {
           maxAgeSeconds: sessionTtl(env),
-          sameSite: 'None',
+          sameSite,
         }),
       },
     },
@@ -68,6 +86,9 @@ export async function handleLogin(request: Request, env: GenovaEnv): Promise<Res
   if (!body) {
     return json({ error: 'invalid_json' }, { status: 400 })
   }
+
+  const sameSite = sessionSameSite(env)
+  if (!sameSite) return invalidCookieConfig()
 
   const result = await authenticateUser(env.DB, {
     email: body.email ?? '',
@@ -88,7 +109,7 @@ export async function handleLogin(request: Request, env: GenovaEnv): Promise<Res
       headers: {
         'Set-Cookie': buildSessionCookie(session.token, {
           maxAgeSeconds: sessionTtl(env),
-          sameSite: 'None',
+          sameSite,
         }),
       },
     },
@@ -96,6 +117,9 @@ export async function handleLogin(request: Request, env: GenovaEnv): Promise<Res
 }
 
 export async function handleLogout(request: Request, env: GenovaEnv): Promise<Response> {
+  const sameSite = sessionSameSite(env)
+  if (!sameSite) return invalidCookieConfig()
+
   const token = readSessionToken(request.headers.get('Cookie'))
   if (token) {
     const session = await findValidSession(env.DB, token)
@@ -108,13 +132,16 @@ export async function handleLogout(request: Request, env: GenovaEnv): Promise<Re
     { ok: true },
     {
       headers: {
-        'Set-Cookie': buildClearedSessionCookie(),
+        'Set-Cookie': buildClearedSessionCookie(sameSite),
       },
     },
   )
 }
 
 export async function handleMe(request: Request, env: GenovaEnv): Promise<Response> {
+  const sameSite = sessionSameSite(env)
+  if (!sameSite) return invalidCookieConfig()
+
   const token = readSessionToken(request.headers.get('Cookie'))
   if (!token) {
     return json({ error: 'unauthorized' }, { status: 401 })
@@ -126,7 +153,7 @@ export async function handleMe(request: Request, env: GenovaEnv): Promise<Respon
       { error: 'unauthorized' },
       {
         status: 401,
-        headers: { 'Set-Cookie': buildClearedSessionCookie() },
+        headers: { 'Set-Cookie': buildClearedSessionCookie(sameSite) },
       },
     )
   }

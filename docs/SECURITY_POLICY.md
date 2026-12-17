@@ -10,18 +10,28 @@ community. **Never assume frontend restrictions provide security.**
 - Pseudonymous public identities
 - Private profile settings and protected personal information
 - Server-side authorization on every privileged API
-- Secure sessions (HttpOnly / Secure / SameSite cookies — planned)
+- Secure sessions (HttpOnly / Secure / SameSite cookies)
 - Rate limiting on auth, messaging, posting, reporting
 - Account deletion
 - Blocking and reporting
 - Moderation tooling
 - Secure file access (no open private R2 buckets)
 
-## Current baseline (Milestone 3 Phase 1–2)
+## Current baseline (development Worker deployed; authentication disabled)
 
 - Secrets are not embedded in frontend source.
 - `.env` files and `.dev.vars` are gitignored; `.env.example` contains non-secret placeholders only.
 - Worker config lives in `workers/api/wrangler.jsonc` (ADR-015, ADR-017). Auth routes fail closed: 404 unless `AUTH_ENABLED` is exactly `"true"` (set `"false"` in both environments), 503 when D1 is missing. A stray top-level `genova-api` Worker (no D1) exists from an earlier mistaken deploy; it is not modified here.
+- Development Worker `genova-api-dev` is deployed with D1 `genova-dev`.
+  Identity, cookie, Origin/JSON, error-boundary and rate-limit code is live
+  there. Authentication remains disabled. Session issuance and logout were not
+  live-tested.
+- Login and registration IP rate-limit bindings are deployed on
+  `genova-api-dev`. Live 429 behaviour was not tested, because disabled auth
+  routes return 404 before the limiter runs. Account-wide uniqueness of
+  namespaces `2101` and `2102` remains unverified.
+- Preview Pages API binding is operational. Production Pages has no API
+  binding. Production Worker and D1 remain unchanged.
 - D1 schema migration `0001_init.sql` is applied locally in verify and on remote
   **`genova-dev` only**. `genova-prod` remains unmigrated until approved.
 - No live authentication. Member UI still uses labelled **illustrative preview sessions**
@@ -42,12 +52,28 @@ community. **Never assume frontend restrictions provide security.**
    or a higher PBKDF2 work factor when the platform/plan allows.
 3. **Deployment restriction:** Do not serve production auth traffic on this KDF
    until the limitation is accepted explicitly or upgraded.
-4. Opaque session tokens in `HttpOnly; Secure; SameSite=None` cookies; only
-   SHA-256 token hashes stored in `sessions`.
+4. Opaque session tokens in `__Host-genova_session` cookies (`Path=/`,
+   `HttpOnly`, `Secure`, no `Domain`); only SHA-256 token hashes stored in
+   `sessions`. `SameSite` comes from `SESSION_COOKIE_SAMESITE` and must be
+   exactly `None`, `Lax` or `Strict`. Development Worker config uses `Lax`.
+   Authentication POSTs also require an exact allow-listed `Origin` and
+   `Content-Type: application/json` (ADR-019). CORS and `SameSite` alone are not
+   treated as CSRF protection. Cookie code is deployed on `genova-api-dev`.
+   Live cookie issuance and logout were not tested.
 5. Email verification before elevated social/publishing powers (delivery not in 3A).
 6. Password reset token tables exist; reset/email flows not activated in 3A.
 7. Neutral login failures (`Invalid email or password.`) to reduce enumeration.
+   Unknown, suspended and otherwise ineligible logins still run password
+   verification, using a precomputed dummy hash when no usable stored hash
+   exists (ADR-020). This narrows a timing oracle; it is not constant-time.
 8. Roles from `user_roles` only — never from client headers/body.
+9. Unexpected API failures return a generic 500. Logs record request id, method,
+   route, error category and timestamp, without exception messages, cookies,
+   passwords or request bodies (ADR-021).
+10. Development login and registration are IP-limited after the auth gate
+    (ADR-023). Bindings are live on `genova-api-dev`. Live 429 behaviour was
+    not tested while authentication is disabled. Messaging, posting and
+    reporting limits are not implemented.
 
 ## Authorization
 
@@ -83,7 +109,9 @@ user’s private inbox without permission.
 
 ## Abuse & safety
 
-- Rate limits on auth, post, comment, reaction, message request, report.
+- Development auth IP limits are deployed on `genova-api-dev` and are not
+  live-tested for 429 responses. Rate limits on post, comment, reaction,
+  message request and report remain outstanding.
 - Block lists enforced server-side.
 - Reports create moderation queue items; retain audit trail.
 - Threat-relevant decisions recorded in `docs/DECISIONS.md`.
